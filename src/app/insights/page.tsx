@@ -34,8 +34,8 @@ const getCachedSiteStructure = () =>
 
 const getCachedAllPosts = () =>
   unstable_cache(
-    async () => await api.getAllPosts(150).catch(() => []),
-    ['all-posts-150'],
+    async () => await api.getAllPosts().catch(() => []),
+    ['all-posts'],
     { revalidate: 60 }
   )();
 

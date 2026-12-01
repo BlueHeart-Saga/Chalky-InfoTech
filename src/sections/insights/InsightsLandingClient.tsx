@@ -23,7 +23,7 @@ export default function InsightsLandingClient() {
       try {
         setLoading(true);
         const [fetchedPosts, fetchedStructure] = await Promise.all([
-          api.getAllPosts(150).catch(() => []),
+          api.getAllPosts().catch(() => []),
           api.getFullSiteStructure().catch(() => [])
         ]);
         if (isMounted) {

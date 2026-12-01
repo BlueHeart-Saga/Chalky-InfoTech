@@ -303,15 +303,19 @@ class ApiService {
     }
   }
 
-  // Get all posts across all categories in single or paginated fast queries (max limit per backend query is 50)
-  async getAllPosts(limit = 100) {
+  // Get all posts across all categories in single or paginated fast queries (max limit per backend query is 50).
+  // Omit limit (or pass <= 0 / Infinity) to fetch all published posts without a cap.
+  async getAllPosts(limit?: number) {
     try {
+      const hasLimit = typeof limit === "number" && Number.isFinite(limit) && limit > 0;
       let allPosts: any[] = [];
       let skip = 0;
       const MAX_PAGE_SIZE = 50;
 
-      while (allPosts.length < limit) {
-        const fetchLimit = Math.min(limit - allPosts.length, MAX_PAGE_SIZE);
+      while (!hasLimit || allPosts.length < limit) {
+        const fetchLimit = hasLimit
+          ? Math.min(limit - allPosts.length, MAX_PAGE_SIZE)
+          : MAX_PAGE_SIZE;
         const response = await this.getContent({ skip, limit: fetchLimit });
         if (!response || !response.items || response.items.length === 0) {
           break;
@@ -328,24 +332,29 @@ class ApiService {
         skip += response.items.length;
       }
 
-      return allPosts
-        .sort((a: any, b: any) => new Date(b.date).getTime() - new Date(a.date).getTime())
-        .slice(0, limit);
+      const sorted = allPosts.sort(
+        (a: any, b: any) => new Date(b.date).getTime() - new Date(a.date).getTime()
+      );
+      return hasLimit ? sorted.slice(0, limit) : sorted;
     } catch (err) {
       console.error("Error fetching all posts:", err);
       return [];
     }
   }
 
-  // Get posts for a specific section in a single or paginated fast query (max limit per backend query is 50)
-  async getSectionPosts(sectionSlug: string, limit = 100) {
+  // Get posts for a specific section in a single or paginated fast query (max limit per backend query is 50).
+  // Omit limit (or pass <= 0 / Infinity) to fetch all published posts in the section without a cap.
+  async getSectionPosts(sectionSlug: string, limit?: number) {
     try {
+      const hasLimit = typeof limit === "number" && Number.isFinite(limit) && limit > 0;
       let allPosts: any[] = [];
       let skip = 0;
       const MAX_PAGE_SIZE = 50;
 
-      while (allPosts.length < limit) {
-        const fetchLimit = Math.min(limit - allPosts.length, MAX_PAGE_SIZE);
+      while (!hasLimit || allPosts.length < limit) {
+        const fetchLimit = hasLimit
+          ? Math.min(limit - allPosts.length, MAX_PAGE_SIZE)
+          : MAX_PAGE_SIZE;
         const response = await this.getContent({ section_slug: sectionSlug, skip, limit: fetchLimit });
         if (!response || !response.items || response.items.length === 0) {
           break;
@@ -364,9 +373,10 @@ class ApiService {
         skip += response.items.length;
       }
 
-      return allPosts
-        .sort((a: any, b: any) => new Date(b.date).getTime() - new Date(a.date).getTime())
-        .slice(0, limit);
+      const sorted = allPosts.sort(
+        (a: any, b: any) => new Date(b.date).getTime() - new Date(a.date).getTime()
+      );
+      return hasLimit ? sorted.slice(0, limit) : sorted;
     } catch (err) {
       console.error(`Error fetching section posts for ${sectionSlug}:`, err);
       return [];

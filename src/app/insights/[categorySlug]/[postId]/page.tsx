@@ -105,7 +105,7 @@ async function findPostByMultiTier(rawParam: string, categorySlug?: string) {
 
   // Tier 5: Fallback search in getAllPosts list
   try {
-    const allPosts = await api.getAllPosts(200).catch(() => []);
+    const allPosts = await api.getAllPosts().catch(() => []);
     const found = allPosts.find((p: any) => {
       const postSlug = getPostSlug(p);
       const titleSlug = slugify(p.title || '');
@@ -133,7 +133,7 @@ async function findPostByMultiTier(rawParam: string, categorySlug?: string) {
 
 export async function generateStaticParams() {
   try {
-    const posts = await api.getAllPosts(50);
+    const posts = await api.getAllPosts();
     const staticParams: { categorySlug: string; postId: string }[] = [];
 
     (posts ?? []).forEach((post: any) => {

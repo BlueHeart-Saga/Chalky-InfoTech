@@ -17,7 +17,7 @@ export default function InsightsGrid({ categorySlug }: { categorySlug?: string }
       try {
         setLoading(true);
         // We fetch all posts and then filter by category if needed
-        const allPosts = await api.getAllPosts(100);
+        const allPosts = await api.getAllPosts();
         
         if (categorySlug) {
           setPosts(allPosts.filter((p: any) => p.category?.slug === categorySlug));

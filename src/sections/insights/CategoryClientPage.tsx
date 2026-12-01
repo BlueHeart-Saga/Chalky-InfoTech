@@ -65,7 +65,7 @@ export default function CategoryClientPage({ categorySlug }: { categorySlug: str
         setLoading(true);
         const [fetchedStructure, fetchedPosts] = await Promise.all([
           api.getFullSiteStructure().catch(() => []),
-          api.getAllPosts(150).catch(() => [])
+          api.getAllPosts().catch(() => [])
         ]);
         if (isMounted) {
           setSiteStructure(fetchedStructure || []);

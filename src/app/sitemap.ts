@@ -79,7 +79,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   try {
     const [fetchedStructure, fetchedPosts] = await Promise.all([
       api.getFullSiteStructure().catch(() => []),
-      api.getAllPosts(500).catch(() => [])
+      api.getAllPosts().catch(() => [])
     ]);
     structure = fetchedStructure || [];
     allPosts = fetchedPosts || [];
