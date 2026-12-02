@@ -114,6 +114,7 @@ export default function ServiceOverview({
   const { intro, bullets } = parseDesc(description);
 
   const cardIcons = [Zap, Target, ShieldCheck];
+  const cardHrefs = ['/about#philosophy', '/services#success', '/verification'];
 
   return (
     <article className="bg-white overflow-hidden">
@@ -231,7 +232,7 @@ export default function ServiceOverview({
       {...fadeUp(0.1 + i * 0.08)}
       role="listitem"
     >
-                <Link href="/services" className="block h-[420px]">
+                <Link href={cardHrefs[i % cardHrefs.length]} className="block h-[420px]">
                   <div className="group relative overflow-hidden rounded-3xl bg-[#F5F0E8] h-full cursor-pointer shadow-sm hover:shadow-2xl transition-all duration-500">
                     <div className="absolute top-0 left-0 w-full h-[60%] overflow-hidden">
                       <Image

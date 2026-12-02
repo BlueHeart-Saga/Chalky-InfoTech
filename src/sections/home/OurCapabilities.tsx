@@ -102,7 +102,7 @@ export default function OurCapabilities() {
                     <div className="relative w-8 h-8 flex-shrink-0">
                       <Image
                         src="/icon.png"
-                        alt="Chalky InfoTech"
+                        alt={`Chalky Infotech - ${item.title}`}
                         fill
                         className="object-contain"
                       />

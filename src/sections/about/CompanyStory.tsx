@@ -110,7 +110,7 @@ export default function CompanyStory() {
                     <div className="relative w-full h-full overflow-hidden rounded-tl-[40px] md:rounded-tl-[50px] rounded-br-[40px] md:rounded-br-[50px] rounded-tr-2xl rounded-bl-2xl border-2 border-white shadow-md">
                       <Image 
                         src={Story1} 
-                        alt="Collaborative Space" 
+                        alt="Chalky Infotech collaborative co-creation workspace" 
                         fill 
                         className="object-cover"
                         sizes="(max-width: 768px) 50vw, 30vw"
@@ -137,7 +137,7 @@ export default function CompanyStory() {
                     <div className="relative w-full h-full overflow-hidden rounded-tl-[40px] md:rounded-tl-[50px] rounded-br-[40px] md:rounded-br-[50px] rounded-tr-2xl rounded-bl-2xl border-2 border-white shadow-md">
                       <Image 
                         src={Story3} 
-                        alt="Strategic Alignment" 
+                        alt="Strategic recruitment consultation and client alignment" 
                         fill 
                         className="object-cover"
                         sizes="(max-width: 768px) 50vw, 30vw"
@@ -164,7 +164,7 @@ export default function CompanyStory() {
                     <div className="relative w-full h-full overflow-hidden rounded-tl-[40px] md:rounded-tl-[50px] rounded-br-[40px] md:rounded-br-[50px] rounded-tr-2xl rounded-bl-2xl border-2 border-white shadow-md">
                       <Image 
                         src={Story6} 
-                        alt="Visionary Roadmaps" 
+                        alt="Workforce strategy and visionary hiring roadmaps" 
                         fill 
                         className="object-cover"
                         sizes="(max-width: 768px) 50vw, 30vw"
@@ -199,7 +199,7 @@ export default function CompanyStory() {
                     <div className="relative w-full h-full overflow-hidden rounded-tr-[40px] md:rounded-tr-[50px] rounded-bl-[40px] md:rounded-bl-[50px] rounded-tl-2xl rounded-br-2xl border-2 border-white shadow-md">
                       <Image 
                         src={Story2} 
-                        alt="Sprint Executions" 
+                        alt="Agile recruitment delivery and sprint execution" 
                         fill 
                         className="object-cover"
                         sizes="(max-width: 768px) 50vw, 30vw"
@@ -226,7 +226,7 @@ export default function CompanyStory() {
                     <div className="relative w-full h-full overflow-hidden rounded-tr-[40px] md:rounded-tr-[50px] rounded-bl-[40px] md:rounded-bl-[50px] rounded-tl-2xl rounded-br-2xl border-2 border-white shadow-md">
                       <Image 
                         src={Story5} 
-                        alt="Workforce Intelligence" 
+                        alt="Data-driven workforce intelligence and talent insights" 
                         fill 
                         className="object-cover"
                         sizes="(max-width: 768px) 50vw, 30vw"
@@ -253,7 +253,7 @@ export default function CompanyStory() {
                     <div className="relative w-full h-full overflow-hidden rounded-tr-[40px] md:rounded-tr-[50px] rounded-bl-[40px] md:rounded-bl-[50px] rounded-tl-2xl rounded-br-2xl border-2 border-white shadow-md">
                       <Image 
                         src={Story7} 
-                        alt="Enterprise Growth" 
+                        alt="Enterprise recruitment solutions for global growth" 
                         fill 
                         className="object-cover"
                         sizes="(max-width: 768px) 50vw, 30vw"

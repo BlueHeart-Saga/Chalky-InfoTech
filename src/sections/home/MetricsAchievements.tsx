@@ -2,7 +2,6 @@
 
 import { motion } from 'framer-motion';
 import Link from 'next/link';
-import CountUp from '@/components/CountUp';
 
 const STATS = [
   { value: 98, suffix: "%", label: "Placement Success Rate" },
@@ -27,10 +26,7 @@ export default function MetricsAchievements() {
               transition={{ delay: i * 0.1 }}
             >
               <p className="text-4xl md:text-6xl font-bold mb-4">
-                <CountUp
-                  to={stat.value}
-                  duration={2}
-                />
+                {stat.value}
                 {stat.suffix}
               </p>
               <div className="h-1 w-12 bg-[#D14D72] mx-auto mb-4" />

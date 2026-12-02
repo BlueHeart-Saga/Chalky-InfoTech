@@ -846,7 +846,7 @@ footerNewsletter: {
   badge: 'Specialized Technology Talent',
   ctaLabel: 'Hire Cloud & DevOps Talent',
   secondaryLabel: 'Explore Cloud & DevOps Roles',
-  imageAlt: 'Chalky Infotech Cloud and DevOps talent recruitment',
+  imageAlt: 'Chalky Infotech Data and Analytics talent recruitment',
 },
 intro: {
   label: 'Executive Overview',
@@ -1072,7 +1072,7 @@ footerNewsletter: {
   badge: 'Specialized Technology Talent',
   ctaLabel: 'Hire Cybersecurity Professionals ',
   secondaryLabel: 'Explore Cybersecurity Roles',
-  imageAlt: 'Chalky Infotech Cloud and DevOps talent recruitment',
+  imageAlt: 'Chalky Infotech Cybersecurity talent recruitment',
 },
 intro: {
   label: 'Executive Overview',
@@ -1299,7 +1299,7 @@ footerNewsletter: {
   badge: 'SPECIALIST TECHNOLOGY PROFESSIONALS',
   ctaLabel: 'Hire Enterprise Technology Experts ',
   secondaryLabel: ' Discover Opportunities',
-  imageAlt: 'Chalky Infotech Cloud and DevOps talent recruitment',
+  imageAlt: 'Chalky Infotech Enterprise Technology talent recruitment',
 },
 intro: {
   label: 'Executive Overview',
@@ -1526,7 +1526,7 @@ footerNewsletter: {
   badge: 'Specialized Technology Talent',
   ctaLabel: 'Hire QA & Testing Professionals ',
   secondaryLabel: 'View Open Positions',
-  imageAlt: 'Chalky Infotech Cloud and DevOps talent recruitment',
+  imageAlt: 'Chalky Infotech Quality Engineering talent recruitment',
 },
 intro: {
   label: 'Executive Overview',
@@ -1752,7 +1752,7 @@ footerNewsletter: {
   badge: 'SPECIALIZED TECHNOLOGY EXPERTISE',
   ctaLabel: 'Hire Product & Technology Leaders ',
   secondaryLabel: 'View Leadership Roles',
-  imageAlt: 'Chalky Infotech Cloud and DevOps talent recruitment',
+  imageAlt: 'Chalky Infotech Product and Technology Leadership talent recruitment',
 },
 intro: {
   label: 'Executive Overview',

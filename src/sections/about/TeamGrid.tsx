@@ -95,7 +95,7 @@ export default function TeamGrid({
               >
                 <Image
                   src={member.img}
-                  alt={member.line1}
+                  alt={`${member.line1} - ${member.line2} at Chalky Infotech`}
                   fill
                   unoptimized
                   className="object-cover filter grayscale brightness-110 group-hover:scale-105 transition-transform duration-700"

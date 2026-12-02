@@ -11,10 +11,9 @@ import {
   Radio, Shield, Brain, Landmark, Activity, 
   ShoppingCart, Factory, BookOpen, Scale, Search, 
   UserCheck, CheckCircle2, Star, HelpCircle, Newspaper, Heart,
-  Podcast, Rss, MapPin
+  Podcast, Rss
 } from 'lucide-react';
 import { SERVICES, INDUSTRIES } from '@/constants';
-import { LOCATIONS } from '@/constants/locationsData';
 
 // --- Components ---
 
@@ -216,12 +215,11 @@ export default function SitemapPage() {
               <DottedLine className="h-16" />
               <DottedLine className="h-16" />
               <DottedLine className="h-16" />
-              <DottedLine className="h-16" />
             </div>
           </div>
 
           {/* Tier 1 Categories Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-8 w-full max-w-[1400px] mb-24 px-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-8 w-full max-w-[1400px] mb-24 px-4">
             
             {/* Company Column */}
             <div className="flex flex-col items-center">
@@ -252,17 +250,6 @@ export default function SitemapPage() {
               <div className="space-y-3 w-full flex flex-col items-center">
                 {INDUSTRIES.map((link, i) => (
                   <Node key={link.slug} label={link.label} href={`/industries/${link.slug}`} variant="ghost" delay={0.9 + (i * 0.05)} />
-                ))}
-              </div>
-            </div>
-
-            {/* Regional Locations Column */}
-            <div className="flex flex-col items-center">
-              <Node label="Regional Offices" href="/contact#locations" variant="default" icon={MapPin} delay={0.82} />
-              <DottedLine className="h-10 my-4" />
-              <div className="space-y-3 w-full flex flex-col items-center">
-                {LOCATIONS.map((link, i) => (
-                  <Node key={link.slug} label={link.city} href={`/locations/${link.slug}`} variant="ghost" delay={0.92 + (i * 0.05)} />
                 ))}
               </div>
             </div>

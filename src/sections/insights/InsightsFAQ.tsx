@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Plus, Minus } from 'lucide-react';
+import FAQSchema from '@/components/FAQSchema';
 
 interface FAQ {
   q: string;
@@ -34,9 +35,14 @@ const INSIGHTS_FAQS: FAQ[] = [
 
 export default function InsightsFAQ() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
+  const schemaItems = INSIGHTS_FAQS.map((faq) => ({
+    question: faq.q,
+    answer: faq.a,
+  }));
 
   return (
     <section className="relative pt-24 pb-32 bg-white overflow-hidden">
+      <FAQSchema items={schemaItems} />
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="text-center mb-16">
           <span className="inline-block px-4 py-1.5 rounded-full bg-[#7A1F5C]/10 text-[#7A1F5C] text-xs font-bold uppercase tracking-widest mb-4">

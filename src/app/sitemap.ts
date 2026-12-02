@@ -1,6 +1,5 @@
 import { MetadataRoute } from 'next';
 import { SERVICES, INDUSTRIES, CAPABILITIES_DATA } from '@/constants';
-import { LOCATIONS } from '@/constants/locationsData';
 import api from '@/services/api';
 import { getPostSlug } from '@/lib/seo-slug';
 
@@ -50,26 +49,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     changeFrequency: 'monthly',
     priority: 0.6,
   }));
-
-  const locationRoutes: MetadataRoute.Sitemap = LOCATIONS.map((l) => ({
-    url: `${base}/locations/${l.slug}`,
-    lastModified: now,
-    changeFrequency: 'monthly',
-    priority: 0.6,
-  }));
-
-  const jobRoutes: MetadataRoute.Sitemap = [];
-  // Skipping dynamic job fetch during build to avoid timeout.
-  // Using a static fallback job route.
-  jobRoutes.push({
-    url: `${base}/jobs/it-staffing`,
-    lastModified: now,
-    changeFrequency: 'weekly',
-    priority: 0.7,
-  });
-
-
-
 
   const categoryRoutesMap = new Map<string, MetadataRoute.Sitemap[0]>();
   const insightRoutesMap = new Map<string, MetadataRoute.Sitemap[0]>();
@@ -179,8 +158,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...serviceRoutes,
     ...capabilityRoutes,
     ...industryRoutes,
-    ...locationRoutes,
-    ...jobRoutes,
     ...categoryRoutes,
     ...insightRoutes,
   ];

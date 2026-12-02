@@ -4,37 +4,37 @@ import { motion } from 'framer-motion';
 import Image from 'next/image';
 
 const CLIENT_LOGOS = [
-  { src: '/clients/c30.png', name: 'c30' },
-  { src: '/clients/c31.png', name: 'c31' },
-  { src: '/clients/c29.png', name: 'c29' },
-  { src: '/clients/c1.png', name: 'c1' },
-  { src: '/clients/c2.png', name: 'c2' },
-  { src: '/clients/c3.png', name: 'c3' },
-  { src: '/clients/c4.png', name: 'c4' },
-  { src: '/clients/c5.png', name: 'c5' },
-  { src: '/clients/c6.jpg', name: 'c6' },
-  { src: '/clients/c7.png', name: 'c7' },
-  { src: '/clients/c8.png', name: 'c8' },
-  { src: '/clients/c9.png', name: 'c9' },
-  { src: '/clients/c10.png', name: 'c10' },
-  { src: '/clients/c11.jpg', name: 'c11' },
-  { src: '/clients/c12.png', name: 'c12' },
-  { src: '/clients/c13.png', name: 'c13' },
-  { src: '/clients/c14.jpg', name: 'c14' },
-  { src: '/clients/c15.png', name: 'c15' },
-  { src: '/clients/c16.png', name: 'c16' },
-  { src: '/clients/c17.png', name: 'c17' },
-  { src: '/clients/c18.png', name: 'c18' },
-  { src: '/clients/c19.png', name: 'c19' },
-  { src: '/clients/c20.png', name: 'c20' },
-  { src: '/clients/c21.webp', name: 'c21' },
-  { src: '/clients/c22.png', name: 'c22' },
-  { src: '/clients/c23.png', name: 'c23' },
-  { src: '/clients/c24.jpg', name: 'c24' },
-  { src: '/clients/c25.png', name: 'c25' },
-  { src: '/clients/c26.png', name: 'c26' },
-  { src: '/clients/c27.png', name: 'c27' },
-  { src: '/clients/c28.jpg', name: 'c28' },
+  { src: '/clients/c30.png', name: 'Mphasis' },
+  { src: '/clients/c31.png', name: 'Codec' },
+  { src: '/clients/c29.png', name: 'Devopstrio' },
+  { src: '/clients/c1.png', name: 'Doitwise' },
+  { src: '/clients/c2.png', name: 'CogniSoft' },
+  { src: '/clients/c3.png', name: 'Muthoot Finance' },
+  { src: '/clients/c4.png', name: 'Paymentology' },
+  { src: '/clients/c5.png', name: 'Katalyst' },
+  { src: '/clients/c6.jpg', name: 'Expert Choice' },
+  { src: '/clients/c7.png', name: 'Danet Technology' },
+  { src: '/clients/c8.png', name: 'Joyway' },
+  { src: '/clients/c9.png', name: 'MedTrainer' },
+  { src: '/clients/c10.png', name: 'Comfort Zone' },
+  { src: '/clients/c11.jpg', name: 'Tech Group' },
+  { src: '/clients/c12.png', name: 'Coeur Business Group' },
+  { src: '/clients/c13.png', name: 'Topland Communications' },
+  { src: '/clients/c14.jpg', name: 'MRC Mediacorp' },
+  { src: '/clients/c15.png', name: 'Auscomp Excellence' },
+  { src: '/clients/c16.png', name: 'Fuel Startup' },
+  { src: '/clients/c17.png', name: 'Zero1Zero' },
+  { src: '/clients/c18.png', name: 'V&D Capital' },
+  { src: '/clients/c19.png', name: 'WhiteMedia' },
+  { src: '/clients/c20.png', name: 'Panhandle Information Technology' },
+  { src: '/clients/c21.webp', name: 'Decisive BI' },
+  { src: '/clients/c22.png', name: 'Universal Health Services' },
+  { src: '/clients/c23.png', name: 'NCPL' },
+  { src: '/clients/c24.jpg', name: 'Captivix' },
+  { src: '/clients/c25.png', name: 'Tech Trends' },
+  { src: '/clients/c26.png', name: 'SPN Networks' },
+  { src: '/clients/c27.png', name: 'Fourth Quadrant Labs' },
+  { src: '/clients/c28.jpg', name: 'IQVIA' },
 ];
 
 export default function TrustedCompanies() {
@@ -73,7 +73,7 @@ export default function TrustedCompanies() {
               <div className="relative w-full h-full">
                 <Image 
                   src={client.src} 
-                  alt={`Client Partner ${client.name}`} 
+                  alt={`${client.name} logo`} 
                   fill 
                   unoptimized
                   className="object-contain group-hover:scale-105 transition-transform duration-500" 

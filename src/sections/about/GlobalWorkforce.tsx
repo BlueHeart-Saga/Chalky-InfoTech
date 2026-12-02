@@ -155,7 +155,7 @@ export default function GlobalWorkforce() {
                   <div className="relative w-full h-full">
                     <Image 
                       src={loc.officeImg} 
-                      alt={`${loc.city} Office`} 
+                      alt={loc.city.endsWith('Office') ? loc.city : `${loc.city} Office`} 
                       fill 
                       className="object-cover opacity-80"
                     />

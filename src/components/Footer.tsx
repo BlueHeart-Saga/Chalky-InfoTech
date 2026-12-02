@@ -129,7 +129,7 @@ const newsletterPrivacyLinkLabel =
               <div className="hidden md:flex flex-col flex-[0.8] justify-center relative items-center min-h-[140px]">
                 <Image
                   src={ctaImage}
-                  alt="Newsletter Graphic"
+                  alt="Chalky Infotech Technology Insights Newsletter"
                   className="absolute -bottom-10 md:-bottom-16 w-full h-auto max-w-[250px] lg:max-w-[300px] object-contain drop-shadow-[0_15px_30px_rgba(0,0,0,0.4)] z-10"
                 />
               </div>
@@ -261,7 +261,7 @@ const newsletterPrivacyLinkLabel =
               <Link href="/" className="flex flex-col items-start gap-4 group mb-8 transition-all">
                 <Image
                   src={logoImage}
-                  alt="Chalky InfoTech"
+                  alt="Chalky InfoTech Footer Logo"
                   width={70}
                   height={70}
                   style={{ height: 'auto' }}

@@ -115,7 +115,7 @@ export const SERVICES_DETAILED: ServiceDetail[] = [
       image: itStaffingImg.src,
     },
     metaInfo: {
-      title: 'IT Recruitment Services UK | Chalky Infotech',
+      title: 'IT Recruitment Services UK',
       description: 'Explore IT recruitment services UK with Chalky Infotech. Connect with skilled technology professionals through flexible recruitment solutions.',
       keywords: 'IT recruitment services UK, IT recruitment UK, IT Recruitment Services services UK, IT talent solutions UK, tech recruitment agency UK, software developer recruitment UK, cloud engineer recruitment UK, DevOps recruitment UK, contract IT recruitment UK, permanent IT recruitment UK, Chalky Infotech',
       ogTitle: 'IT Recruitment Services UK | Chalky Infotech',
@@ -156,7 +156,7 @@ export const SERVICES_DETAILED: ServiceDetail[] = [
       title: 'Quality Assurance',
       headline: 'Zero-Compromise Standards',
       description:
-        'From bacRecruitmentkground checks to multi-stage competency evaluation and cultural fit profiling, our quality assurance process keeps talent standards consistently high across every UK IT Recruitment Services engagement.',
+        'From background checks to multi-stage competency evaluation and cultural fit profiling, our quality assurance process keeps talent standards consistently high across every UK IT Recruitment Services engagement.',
       
       tag: 'Excellence',
     },
@@ -329,7 +329,7 @@ partnerHeadingLabel: "Partner Excellence",
       image: executiveSearchImg.src,
     },
     metaInfo: {
-      title: ' Executive Recruitment Services UK | C-Suite Hiring | Chalky Infotech',
+      title: 'Executive Recruitment Services UK | C-Suite Hiring',
       description: 'Expert executive recruitment services across the UK. We attract and hire top C-suite leaders and senior executives who drive growth and long-term success.',
       keywords: 'executive recruitment UK, C-suite recruitment UK,senior executive hiring UK, CEO recruitment UK,CFO recruitment UK,CTO hiring UK,leadership recruitment UK,headhunting UK,board director recruitment UK,executive search UK',
       ogTitle: 'Executive Search UK | World-Class Leadership Acquisition',
@@ -548,7 +548,7 @@ processDescription:
       image: contractStaffingImg.src,
     },
     metaInfo: {
-      title: 'Contract Recruitment Services UK | Flexible Project-Based Talent | Chalky Infotech',
+      title: 'Contract Recruitment Services UK | Flexible Project-Based Talent',
       description: 'Flexible contract recruitment in the UK. Connect with pre-vetted professionals for project-based roles with full IR35 compliance and fast turnaround.',
       keywords: 'contract recruitment UK,contract recruitment services UK ,project recruitment UK, IR35 compliant recruitment UK, contingent workforce UK,contract hiring UK,flexible recruitment UK,project talent recruitment UK',
       ogTitle: 'Contract Staffing UK | Agile Talent for Project Demands',
@@ -781,7 +781,7 @@ partnerHeadingLabel: "Partner Excellence",
       image: permanentHiringImg.src,
     },
     metaInfo: {
-      title: 'Permanent Recruitment Services UK | Chalky Infotech',
+      title: 'Permanent Recruitment Services UK',
       description: 'Expert permanent recruitment services for UK businesses, backed by global delivery. Precision-vetted, culture-fit talent from graduate to board level.',
       keywords: 'permanent hiring UK, permanent recruitment UK, headhunting UK, direct hire UK, permanent placement UK, full-time recruitment UK, cultural alignment hiring UK, senior permanent recruitment UK',
       ogTitle: 'Permanent Hiring UK | Strategic Talent for Long-Term Success',
@@ -1407,7 +1407,7 @@ processDescription:
       image: managedServicesImg.src,
     },
     metaInfo: {
-      title: 'Managed Recruitment Services UK | MSP & Contingent Hiring | Chalky Infotech ',
+      title: 'Managed Recruitment Services UK | MSP & Contingent Hiring',
       description: 'Streamline hiring with managed recruitment services in the UK. Improve workforce efficiency, simplify contingent recruitment, and control hiring costs. ',
      keywords: 'managed recruitment services UK, managed recruitment provider UK, managed recruitment UK, recruitment services UK, contingent workforce management UK, VMS integration UK, workforce outsourcing UK, talent supply chain UK',
       ogTitle: 'Managed Workforce Solutions UK | Enterprise MSP Partner',

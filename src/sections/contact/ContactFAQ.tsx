@@ -1,8 +1,18 @@
 'use client';
-import { useState } from 'react';
+import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronDown } from 'lucide-react';
 import Link from 'next/link';
+import FAQSchema from '@/components/FAQSchema';
+
+function extractText(node: React.ReactNode): string {
+  if (typeof node === 'string' || typeof node === 'number') return String(node);
+  if (Array.isArray(node)) return node.map(extractText).join('');
+  if (React.isValidElement<{ children?: React.ReactNode }>(node)) {
+    return extractText(node.props.children);
+  }
+  return '';
+}
 
 const faqs = [
   {
@@ -45,9 +55,14 @@ const faqs = [
 
 export default function ContactFAQ() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
+  const schemaItems = faqs.map((faq) => ({
+    question: faq.question,
+    answer: extractText(faq.answer),
+  }));
 
   return (
     <section className="py-24 bg-white">
+      <FAQSchema items={schemaItems} />
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
           <motion.h2 

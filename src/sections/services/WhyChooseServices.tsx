@@ -51,7 +51,7 @@ export default function WhyChooseServices() {
             <div className="relative z-10 p-8 h-full flex flex-col">
               <h3 className="text-2xl font-bold mb-3">Global brands</h3>
               <p className="text-white/80 text-sm leading-relaxed max-w-sm">
-                We bring experience across UK and international markets, connecting businesses with skilled professionals across  <Link href="/industries/retail-ecommerce" className="text-white underline hover:text-[#D14D72] font-semibold">technology</Link>, <Link href="/industries/it-technology" className="text-white underline hover:text-[#D14D72] font-semibold">finance</Link>, <Link href="/industries/manufacturing" className="text-white underline hover:text-[#D14D72] font-semibold">engineering</Link>, and healthcare.
+                We bring experience across UK and international markets, connecting businesses with skilled professionals across <Link href="/industries/it-technology" className="text-white underline hover:text-[#D14D72] font-semibold">technology</Link>, <Link href="/industries/banking-finance" className="text-white underline hover:text-[#D14D72] font-semibold">finance</Link>, <Link href="/industries/engineering-infrastructure" className="text-white underline hover:text-[#D14D72] font-semibold">engineering</Link>, and <Link href="/industries/healthcare-life-sciences" className="text-white underline hover:text-[#D14D72] font-semibold">healthcare</Link>.
               </p>
               
               <div className="flex flex-wrap items-center gap-4 mt-6 opacity-90">
@@ -85,7 +85,7 @@ export default function WhyChooseServices() {
             <div className="relative z-10 p-8 h-full flex flex-col">
               <h3 className="text-2xl font-bold mb-3">Exceptional standards</h3>
               <p className="text-gray-600 text-sm leading-relaxed max-w-sm">
-               From growing businesses to established enterprises, we maintain a high standard of candidate sourcing, screening, and selection to identify  <Link href="/services/it-recruitment-services" className="text-[#7A1F5C] underline hover:text-[#D14D72] font-semibold"></Link><Link href="/services/executive-recruitment-services" className="text-[#7A1F5C] underline hover:text-[#D14D72] font-semibold">qualified talent that fits your requirements. </Link>.
+               From growing businesses to established enterprises, we maintain a high standard of candidate sourcing, screening, and selection to identify <Link href="/services/executive-recruitment-services" className="text-[#7A1F5C] underline hover:text-[#D14D72] font-semibold">qualified talent that fits your requirements. </Link>.
               </p>
               
               <div className="flex flex-wrap items-center gap-4 mt-6 text-gray-800">

@@ -1,5 +1,4 @@
 import { SERVICES, INDUSTRIES } from '@/constants';
-import { LOCATIONS } from '@/constants/locationsData';
 import api from '@/services/api';
 
 export async function GET() {
@@ -57,7 +56,6 @@ export async function GET() {
     ...staticPages.map(p => buildItem(`${base}${p.url}`, p.title, p.desc, now)),
     ...SERVICES.map(s => buildItem(`${base}/services/${s.slug}`, `${s.label} Services`, s.desc, now)),
     ...INDUSTRIES.map(i => buildItem(`${base}/industries/${i.slug}`, `${i.label} Recruitment`, `Recruitment solutions and workforce services for the ${i.label} sector.`, now)),
-    ...LOCATIONS.map(l => buildItem(`${base}/locations/${l.slug}`, `Chalky InfoTech Hub: ${l.city}`, l.description, now)),
     ...posts.map(post => buildItem(`${base}/insights/${post.category?.slug || 'post'}/${post.slug || post.id}`, post.title, post.excerpt, new Date(post.date).toUTCString()))
   ].join('');
 

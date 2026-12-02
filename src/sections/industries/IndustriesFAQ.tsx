@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Plus, Minus } from 'lucide-react';
+import FAQSchema from '@/components/FAQSchema';
 
 const FAQS = [
   {
@@ -48,6 +49,7 @@ export default function IndustriesFAQ() {
 
   return (
     <section className="py-24 bg-[#ffffff]">
+      <FAQSchema items={FAQS} />
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
           <span className="inline-block px-4 py-1.5 rounded-full bg-[#7A1F5C]/10 text-[#7A1F5C] text-xs font-bold uppercase tracking-widest mb-4">
