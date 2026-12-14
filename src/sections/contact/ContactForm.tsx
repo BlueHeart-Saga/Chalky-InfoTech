@@ -4,7 +4,7 @@ import { motion } from 'framer-motion';
 import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowRight, CheckCircle2, Trash2, Upload, MapPin, Building2, User, Mail as MailIcon, Phone as PhoneIcon, MessageSquare } from 'lucide-react';
-import { sendEmail } from '@/services/sendmail';
+import { sendEmail, SendEmailError } from '@/services/sendmail';
 import { validateText, validateEmail, validatePhone, validateFile, showValidationError, showSuccessAlert, showErrorAlert } from '@/lib/validators';
 import formsideimage from '@/assets/contact/formsideimage.png';
 
@@ -197,7 +197,7 @@ export default function ContactForm() {
       );
     } catch (error) {
       console.error(error);
-      showErrorAlert('Failed to send message. Please check your internet connection and try again.');
+      showErrorAlert(error instanceof SendEmailError ? error.message : 'Failed to send message. Please check your internet connection and try again.');
     } finally {
       setIsSubmitting(false);
     }

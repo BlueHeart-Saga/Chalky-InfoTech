@@ -1,5 +1,14 @@
 import Swal from 'sweetalert2';
 
+/** Alert text can include server messages or file names, so it is escaped before going into HTML. */
+const escapeHtml = (value: string) =>
+  value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+
 /**
  * Custom SweetAlert configuration matching Chalky Infotech design theme (#7A1F5C)
  */
@@ -8,7 +17,7 @@ export const showValidationError = (message: string, title = 'Validation Error')
   return Swal.fire({
     icon: 'warning',
     title: `<span style="color: #1A1A1A; font-weight: 700;">${title}</span>`,
-    html: `<p style="color: #555555; font-size: 15px; margin-top: 5px;">${message}</p>`,
+    html: `<p style="color: #555555; font-size: 15px; margin-top: 5px;">${escapeHtml(message)}</p>`,
     confirmButtonText: 'Got it',
     confirmButtonColor: '#7A1F5C',
     customClass: {
@@ -22,7 +31,7 @@ export const showSuccessAlert = (message: string, title = 'Submitted Successfull
   return Swal.fire({
     icon: 'success',
     title: `<span style="color: #1A1A1A; font-weight: 700;">${title}</span>`,
-    html: `<p style="color: #555555; font-size: 15px; margin-top: 5px;">${message}</p>`,
+    html: `<p style="color: #555555; font-size: 15px; margin-top: 5px;">${escapeHtml(message)}</p>`,
     confirmButtonText: 'Great!',
     confirmButtonColor: '#7A1F5C',
     customClass: {
@@ -36,7 +45,7 @@ export const showErrorAlert = (message: string, title = 'Submission Failed') => 
   return Swal.fire({
     icon: 'error',
     title: `<span style="color: #1A1A1A; font-weight: 700;">${title}</span>`,
-    html: `<p style="color: #555555; font-size: 15px; margin-top: 5px;">${message}</p>`,
+    html: `<p style="color: #555555; font-size: 15px; margin-top: 5px;">${escapeHtml(message)}</p>`,
     confirmButtonText: 'Try Again',
     confirmButtonColor: '#7A1F5C',
     customClass: {

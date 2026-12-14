@@ -8,7 +8,7 @@ import {
   Briefcase, Mail as MailIcon, Phone as PhoneIcon, Building2,
   FileText, User, ArrowRight
 } from 'lucide-react';
-import { sendEmail } from '@/services/sendmail';
+import { sendEmail, SendEmailError } from '@/services/sendmail';
 import { validateText, validateEmail, validatePhone, validateFile, showValidationError, showSuccessAlert, showErrorAlert } from '@/lib/validators';
 
 const OFFICES = [
@@ -94,7 +94,7 @@ export default function JobsCVUpload() {
       );
     } catch (error) {
       console.error(error);
-      showErrorAlert('Failed to submit application. Please check your network and try again.');
+      showErrorAlert(error instanceof SendEmailError ? error.message : 'Failed to submit application. Please check your network and try again.');
     } finally {
       setIsSubmitting(false);
     }

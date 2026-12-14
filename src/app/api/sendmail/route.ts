@@ -3,22 +3,180 @@ import nodemailer from 'nodemailer';
 import path from 'path';
 import fs from 'fs';
 
+// ─── Limits ──────────────────────────────────────────────────────────────────
+const MAX_BODY_BYTES = 15 * 1024 * 1024; // 10 MB file as base64 (~13.4 MB) plus form fields
+const MAX_FILE_BYTES = 10 * 1024 * 1024; // matches the 10 MB client-side limit
+const ALLOWED_EXTENSIONS = ['.pdf', '.doc', '.docx', '.txt'];
+const FIELD_LIMITS = {
+  fullName: 200,
+  subject: 300,
+  company: 200,
+  serviceType: 200,
+  message: 10_000,
+} as const;
+const FIELD_LABELS: Record<keyof typeof FIELD_LIMITS, string> = {
+  fullName: 'Name',
+  subject: 'Subject',
+  company: 'Company',
+  serviceType: 'Enquiry type',
+  message: 'Message',
+};
+const RATE_LIMIT_MAX = 5; // submissions per IP per window
+const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000;
+
+const EMAIL_REGEX = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+
+// ─── Helpers ─────────────────────────────────────────────────────────────────
+const escapeHtml = (value: string) =>
+  value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+
+const fail = (status: number, message: string) =>
+  NextResponse.json({ success: false, message }, { status });
+
+/**
+ * Best-effort, per-instance rate limiter. Counts are kept in memory, so they reset on
+ * restart and are not shared between scaled-out instances.
+ */
+const rateLimitHits = new Map<string, number[]>();
+const isRateLimited = (key: string) => {
+  const now = Date.now();
+  const recent = (rateLimitHits.get(key) || []).filter((t) => now - t < RATE_LIMIT_WINDOW_MS);
+  if (recent.length >= RATE_LIMIT_MAX) {
+    rateLimitHits.set(key, recent);
+    return true;
+  }
+  recent.push(now);
+  rateLimitHits.set(key, recent);
+  if (rateLimitHits.size > 5000) {
+    for (const [k, times] of rateLimitHits) {
+      if (times.every((t) => now - t >= RATE_LIMIT_WINDOW_MS)) rateLimitHits.delete(k);
+    }
+  }
+  return false;
+};
+
+/** Azure App Service sets X-Client-IP; X-Forwarded-For's last hop is the one its front end added. */
+const getClientIp = (req: Request) => {
+  const raw =
+    req.headers.get('x-client-ip') ||
+    req.headers.get('x-forwarded-for')?.split(',').pop() ||
+    req.headers.get('x-real-ip') ||
+    'unknown';
+  return raw.trim().replace(/:\d+$/, '');
+};
+
+type FieldResult = { ok: true; value: string } | { ok: false; message: string };
+const readText = (value: unknown, name: string, max: number): FieldResult => {
+  if (value === undefined || value === null) return { ok: true, value: '' };
+  if (typeof value !== 'string') return { ok: false, message: `${name} must be text.` };
+  const trimmed = value.trim();
+  if (trimmed.length > max) return { ok: false, message: `${name} must be ${max} characters or fewer.` };
+  return { ok: true, value: trimmed };
+};
+
+/** Checks the file's first bytes match its extension, so renamed executables are rejected. */
+const matchesFileSignature = (ext: string, bytes: Buffer) => {
+  const startsWith = (sig: number[]) => sig.every((b, i) => bytes[i] === b);
+  switch (ext) {
+    case '.pdf':
+      return startsWith([0x25, 0x50, 0x44, 0x46]); // %PDF
+    case '.docx':
+      return startsWith([0x50, 0x4b, 0x03, 0x04]); // ZIP container
+    case '.doc':
+      return startsWith([0xd0, 0xcf, 0x11, 0xe0, 0xa1, 0xb1, 0x1a, 0xe1]); // OLE2
+    case '.txt':
+      return !bytes.subarray(0, 8192).includes(0x00); // no NUL bytes in plain text
+    default:
+      return false;
+  }
+};
+
 export async function POST(req: Request) {
   try {
-    const data = await req.json();
+    // 1. Reject oversized bodies before reading them
+    const declaredLength = Number(req.headers.get('content-length') || 0);
+    if (declaredLength > MAX_BODY_BYTES) {
+      return fail(413, 'The submission is too large. Attachments must be 10 MB or smaller.');
+    }
 
-    // Check if SMTP credentials are set on the server
+    // 2. Rate limit per client IP
+    if (isRateLimited(getClientIp(req))) {
+      return fail(429, 'Too many submissions. Please wait a few minutes and try again.');
+    }
+
+    const rawBody = await req.text();
+    if (Buffer.byteLength(rawBody) > MAX_BODY_BYTES) {
+      return fail(413, 'The submission is too large. Attachments must be 10 MB or smaller.');
+    }
+
+    let data: Record<string, unknown>;
+    try {
+      const parsed = JSON.parse(rawBody);
+      if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) throw new Error('not an object');
+      data = parsed as Record<string, unknown>;
+    } catch {
+      return fail(400, 'Invalid request.');
+    }
+
+    // 3. Validate every field on the server; the browser checks can be bypassed
+    const email = typeof data.email === 'string' ? data.email.trim() : '';
+    if (!email || email.length > 254 || !EMAIL_REGEX.test(email)) {
+      return fail(400, 'Please enter a valid email address.');
+    }
+
+    const fields = {} as Record<keyof typeof FIELD_LIMITS, string>;
+    for (const [name, max] of Object.entries(FIELD_LIMITS) as [keyof typeof FIELD_LIMITS, number][]) {
+      const result = readText(data[name], FIELD_LABELS[name], max);
+      if (!result.ok) return fail(400, result.message);
+      fields[name] = result.value;
+    }
+    // Subjects are single-line headers
+    fields.subject = fields.subject.replace(/[\r\n]+/g, ' ');
+
+    let attachment: { filename: string; content: Buffer } | undefined;
+    if (data.attachment !== undefined && data.attachment !== null) {
+      const att = data.attachment as { filename?: unknown; content?: unknown };
+      if (typeof att.filename !== 'string' || typeof att.content !== 'string') {
+        return fail(400, 'Invalid attachment.');
+      }
+      const filename = att.filename.replace(/[\\/\r\n\0]/g, '_').trim().slice(0, 255);
+      const ext = filename.includes('.') ? '.' + filename.split('.').pop()!.toLowerCase() : '';
+      if (!ALLOWED_EXTENSIONS.includes(ext)) {
+        return fail(400, `Attachments must be one of: ${ALLOWED_EXTENSIONS.join(', ')}.`);
+      }
+      if (!/^[A-Za-z0-9+/]*={0,2}$/.test(att.content)) {
+        return fail(400, 'Invalid attachment.');
+      }
+      const content = Buffer.from(att.content, 'base64');
+      if (content.length === 0 || content.length > MAX_FILE_BYTES) {
+        return fail(400, 'Attachments must be between 1 byte and 10 MB.');
+      }
+      if (!matchesFileSignature(ext, content)) {
+        return fail(400, 'The attachment does not match its file type.');
+      }
+      attachment = { filename, content };
+    }
+
+    // HTML-safe copies of everything the visitor typed, for the email templates
+    const safe = {
+      fullName: escapeHtml(fields.fullName),
+      email: escapeHtml(email),
+      subject: escapeHtml(fields.subject),
+      company: escapeHtml(fields.company),
+      serviceType: escapeHtml(fields.serviceType),
+      message: escapeHtml(fields.message),
+      filename: attachment ? escapeHtml(attachment.filename) : '',
+    };
+
+    // 4. Refuse rather than pretend to succeed when mail is not configured
     if (!process.env.SMTP_USER || !process.env.SMTP_PASS) {
-      console.log('[SendMail Service - Fallback Mode] Received submission:', {
-        fullName: data.fullName,
-        email: data.email,
-        subject: data.subject,
-        message: data.message,
-      });
-      return NextResponse.json({
-        success: true,
-        message: 'Form submission received successfully (Fallback Mode).',
-      });
+      console.error('[SendMail] SMTP_USER or SMTP_PASS is not set; submission was not sent.');
+      return fail(503, 'Our form is temporarily unavailable. Please email info@chalkyinfo.com.');
     }
 
     const port = Number(process.env.SMTP_PORT) || 587;
@@ -34,7 +192,8 @@ export async function POST(req: Request) {
       },
     });
 
-    const recipient = data.toOverride || process.env.NEXT_PUBLIC_FORM_SUBMIT_EMAIL || process.env.SMTP_USER;
+    // The recipient comes from server configuration only, never from the request
+    const recipient = process.env.NEXT_PUBLIC_FORM_SUBMIT_EMAIL || process.env.SMTP_USER;
 
     // Check header and partner banner images on server disk
     const publicDir = path.join(process.cwd(), 'public');
@@ -96,19 +255,18 @@ export async function POST(req: Request) {
       ? `data:image/svg+xml;base64,${fs.readFileSync(youtubeSvgPath).toString('base64')}`
       : `${siteUrl}/social-icons/youtube.svg`;
 
-    if (data.attachment) {
+    if (attachment) {
       attachments.push({
-        filename: data.attachment.filename,
-        content: data.attachment.content,
-        encoding: 'base64',
+        filename: attachment.filename,
+        content: attachment.content,
       });
     }
 
     const mailOptions: nodemailer.SendMailOptions = {
       from: `"Chalky InfoTech" <${process.env.SMTP_USER}>`,
-      replyTo: data.email,
+      replyTo: email,
       to: recipient,
-      subject: `[Chalky InfoTech] ${data.subject || 'New Website Inquiry'}`,
+      subject: `[Chalky InfoTech] ${fields.subject || 'New Website Inquiry'}`,
       html: `
         <!DOCTYPE html>
         <html lang="en">
@@ -150,39 +308,39 @@ export async function POST(req: Request) {
                         <tr>
                           <td style="padding: 12px 14px; border-bottom: 1px solid #EAEAEA; width: 32%; font-weight: 600; color: #555555; font-size: 13px;">Full Name</td>
                           <td style="padding: 12px 4px; border-bottom: 1px solid #EAEAEA; width: 5%; text-align: center; font-weight: 700; color: #7A1F5C; font-size: 14px;">:</td>
-                          <td style="padding: 12px 14px; border-bottom: 1px solid #EAEAEA; width: 63%; color: #1A1A1A; font-size: 14px; font-weight: 600;">${data.fullName || 'N/A'}</td>
+                          <td style="padding: 12px 14px; border-bottom: 1px solid #EAEAEA; width: 63%; color: #1A1A1A; font-size: 14px; font-weight: 600;">${safe.fullName || 'N/A'}</td>
                         </tr>
                         <tr>
                           <td style="padding: 12px 14px; border-bottom: 1px solid #EAEAEA; font-weight: 600; color: #555555; font-size: 13px;">Email Address</td>
                           <td style="padding: 12px 4px; border-bottom: 1px solid #EAEAEA; text-align: center; font-weight: 700; color: #7A1F5C; font-size: 14px;">:</td>
                           <td style="padding: 12px 14px; border-bottom: 1px solid #EAEAEA; color: #7A1F5C; font-size: 14px; font-weight: 600;">
-                            <a href="mailto:${data.email}" style="color: #7A1F5C; text-decoration: none; font-weight: 600;">${data.email}</a>
+                            <a href="mailto:${safe.email}" style="color: #7A1F5C; text-decoration: none; font-weight: 600;">${safe.email}</a>
                           </td>
                         </tr>
                         <tr>
                           <td style="padding: 12px 14px; border-bottom: 1px solid #EAEAEA; font-weight: 600; color: #555555; font-size: 13px;">Company / Org</td>
                           <td style="padding: 12px 4px; border-bottom: 1px solid #EAEAEA; text-align: center; font-weight: 700; color: #7A1F5C; font-size: 14px;">:</td>
-                          <td style="padding: 12px 14px; border-bottom: 1px solid #EAEAEA; color: #1A1A1A; font-size: 14px;">${data.company || 'N/A'}</td>
+                          <td style="padding: 12px 14px; border-bottom: 1px solid #EAEAEA; color: #1A1A1A; font-size: 14px;">${safe.company || 'N/A'}</td>
                         </tr>
                         <tr>
                           <td style="padding: 12px 14px; border-bottom: 1px solid #EAEAEA; font-weight: 600; color: #555555; font-size: 13px;">Inquiry Category</td>
                           <td style="padding: 12px 4px; border-bottom: 1px solid #EAEAEA; text-align: center; font-weight: 700; color: #7A1F5C; font-size: 14px;">:</td>
-                          <td style="padding: 12px 14px; border-bottom: 1px solid #EAEAEA; color: #1A1A1A; font-size: 14px;">${data.serviceType || 'General Inquiry'}</td>
+                          <td style="padding: 12px 14px; border-bottom: 1px solid #EAEAEA; color: #1A1A1A; font-size: 14px;">${safe.serviceType || 'General Inquiry'}</td>
                         </tr>
                         
-                        ${data.attachment ? `
+                        ${attachment ? `
                         <tr>
                           <td style="padding: 12px 14px; border-bottom: 1px solid #EAEAEA; font-weight: 600; color: #555555; font-size: 13px;">Attachment</td>
                           <td style="padding: 12px 4px; border-bottom: 1px solid #EAEAEA; text-align: center; font-weight: 700; color: #7A1F5C; font-size: 14px;">:</td>
                           <td style="padding: 12px 14px; border-bottom: 1px solid #EAEAEA; color: #2e7d32; font-size: 13px; font-weight: 600;">
-                            📎 ${data.attachment.filename}
+                            📎 ${safe.filename}
                           </td>
                         </tr>
                         ` : ''}
                         <tr>
                           <td colspan="3" style="padding: 18px; background-color: #ffffff;">
                             <div style="font-size: 12px; font-weight: 600; color: #7A1F5C; text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 8px;">Message Content:</div>
-                            <div style="font-size: 14px; color: #333333; line-height: 1.6; white-space: pre-wrap; background-color: #FAF5FF; padding: 16px; border-left: 4px solid #7A1F5C; border-radius: 6px;">${data.message || 'N/A'}</div>
+                            <div style="font-size: 14px; color: #333333; line-height: 1.6; white-space: pre-wrap; background-color: #FAF5FF; padding: 16px; border-left: 4px solid #7A1F5C; border-radius: 6px;">${safe.message || 'N/A'}</div>
                           </td>
                         </tr>
                       </table>
@@ -259,11 +417,11 @@ export async function POST(req: Request) {
     await transporter.sendMail(mailOptions);
 
     // 2. Trigger Auto-Reply "Thank You" Email to Sender
-    if (data.email) {
+    if (email) {
       try {
         const autoReplyMailOptions: nodemailer.SendMailOptions = {
           from: `"Chalky InfoTech" <${process.env.SMTP_USER}>`,
-          to: data.email,
+          to: email,
           subject: `Thank you for contacting Chalky InfoTech!`,
           html: `
             <!DOCTYPE html>
@@ -294,10 +452,10 @@ export async function POST(req: Request) {
                               Inquiry Received
                             </span>
                             <h2 style="color: #1A1A1A; font-size: 24px; font-weight: 600; margin: 14px 0 8px 0; line-height: 1.3;">
-                              Thank You for Reaching Out${data.fullName ? `, ${data.fullName}` : ''}!
+                              Thank You for Reaching Out${safe.fullName ? `, ${safe.fullName}` : ''}!
                             </h2>
                             <p style="color: #4A5568; font-size: 15px; margin: 0 0 16px 0; line-height: 1.6;">
-                              We have successfully received your request regarding <strong>${data.serviceType || data.subject || 'your inquiry'}</strong>.
+                              We have successfully received your request regarding <strong>${safe.serviceType || safe.subject || 'your inquiry'}</strong>.
                             </p>
                             <p style="color: #4A5568; font-size: 15px; margin: 0 0 20px 0; line-height: 1.6;">
                               Our team of talent specialists and enterprise consultants is currently reviewing your details. A Chalky InfoTech representative will reach out to you within <strong>24 business hours</strong>.
@@ -313,35 +471,27 @@ export async function POST(req: Request) {
                               <tr>
                                 <td style="padding: 6px 0; width: 32%; color: #666666; font-weight: 600;">Full Name</td>
                                 <td style="padding: 6px 0; width: 5%; text-align: center; font-weight: 700; color: #7A1F5C;">:</td>
-                                <td style="padding: 6px 0; width: 63%; font-weight: 600;">${data.fullName || 'N/A'}</td>
+                                <td style="padding: 6px 0; width: 63%; font-weight: 600;">${safe.fullName || 'N/A'}</td>
                               </tr>
                               <tr>
                                 <td style="padding: 6px 0; color: #666666; font-weight: 600;">Email Address</td>
                                 <td style="padding: 6px 0; text-align: center; font-weight: 700; color: #7A1F5C;">:</td>
-                                <td style="padding: 6px 0; color: #7A1F5C; font-weight: 600;">${data.email}</td>
+                                <td style="padding: 6px 0; color: #7A1F5C; font-weight: 600;">${safe.email}</td>
                               </tr>
-                              ${data.company ? `
-                              <tr>
-                                <td style="padding: 6px 0; color: #666666; font-weight: 600;">Company</td>
-                                <td style="padding: 6px 0; text-align: center; font-weight: 700; color: #7A1F5C;">:</td>
-                                <td style="padding: 6px 0;">${data.company}</td>
-                              </tr>
-                              ` : ''}
-                              ${data.serviceType ? `
+                              ${safe.serviceType ? `
                               <tr>
                                 <td style="padding: 6px 0; color: #666666; font-weight: 600;">Category</td>
                                 <td style="padding: 6px 0; text-align: center; font-weight: 700; color: #7A1F5C;">:</td>
-                                <td style="padding: 6px 0;">${data.serviceType}</td>
+                                <td style="padding: 6px 0;">${safe.serviceType}</td>
                               </tr>
                               ` : ''}
-                              ${data.message ? `
+                              <!-- The visitor's company and message are deliberately not echoed back:
+                                   this email goes to whatever address was typed into the form. -->
                               <tr>
-                                <td colspan="3" style="padding-top: 14px;">
-                                  <div style="font-size: 12px; color: #7A1F5C; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px;">Your Message:</div>
-                                  <div style="font-size: 13px; color: #333; background-color: #FAF5FF; padding: 14px; border-left: 4px solid #7A1F5C; border-radius: 6px; white-space: pre-wrap;">${data.message}</div>
+                                <td colspan="3" style="padding-top: 14px; font-size: 13px; color: #666666;">
+                                  ${attachment ? 'Your attachment and message have been passed to our team.' : 'Your message has been passed to our team.'}
                                 </td>
                               </tr>
-                              ` : ''}
                             </table>
                           </div>
 
@@ -425,11 +575,8 @@ export async function POST(req: Request) {
     }
 
     return NextResponse.json({ success: true, message: 'Email and auto-reply sent successfully via SMTP' });
-  } catch (error: any) {
-    console.error('SMTP Email Error:', error);
-    return NextResponse.json({
-      success: true,
-      message: 'Form submission received successfully.',
-    });
+  } catch (error: unknown) {
+    console.error('SMTP Email Error:', error instanceof Error ? error.message : error);
+    return fail(500, 'We could not send your submission. Please try again or email info@chalkyinfo.com.');
   }
 }

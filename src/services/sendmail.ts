@@ -1,5 +1,4 @@
 export interface EmailData {
-  toOverride?: string;
   fullName?: string;
   email: string;
   subject?: string;
@@ -9,7 +8,10 @@ export interface EmailData {
   file?: File;
 }
 
-const fileToBase64 = (file: File): Promise<string> => {
+/** Thrown when the server rejects a submission; its message is safe to show to the visitor. */
+export class SendEmailError extends Error {}
+
+const fileToBase64 =(file: File): Promise<string> => {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
     reader.readAsDataURL(file);
@@ -35,7 +37,6 @@ export const sendEmail = async (data: EmailData) => {
   }
 
   const payload = {
-    toOverride: data.toOverride,
     fullName: data.fullName,
     email: data.email,
     subject: data.subject,
@@ -53,9 +54,12 @@ export const sendEmail = async (data: EmailData) => {
     body: JSON.stringify(payload),
   });
 
-  const result = await response.json();
+  // Error responses (e.g. a proxy's 413 page) may not be JSON
+  const result = await response.json().catch(() => ({ success: false, message: undefined }));
   if (!response.ok || !result.success) {
-    throw new Error(result.message || `HTTP error! Status: ${response.status}`);
+    throw new SendEmailError(
+      result.message || 'We could not send your submission. Please try again or email info@chalkyinfo.com.'
+    );
   }
   return result;
 };
