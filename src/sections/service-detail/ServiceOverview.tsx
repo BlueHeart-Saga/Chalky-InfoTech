@@ -1,5 +1,6 @@
 'use client';
 
+import { createElement, Fragment, type CSSProperties, type ReactNode } from 'react';
 import { motion } from 'framer-motion';
 import {
   Target, ShieldCheck, Zap, ArrowRight,
@@ -43,6 +44,381 @@ bottomOutcomesTitle: string;
 bottomOutcomesDescription: string;
   };
   serviceLabel?: string;
+  serviceSlug?: string;
+}
+
+interface InlineLink {
+  text: string;
+  href: string;
+  contextBefore?: string;
+}
+
+type LinkedHtmlField =
+  | 'whyChooseDescription'
+  | 'partnershipDescription'
+  | 'bottomAdvantageDescription'
+  | 'bottomOutcomesDescription';
+
+interface ServiceInlineLinks {
+  intro?: InlineLink[];
+  bullets?: InlineLink[];
+  fields?: Partial<Record<LinkedHtmlField, InlineLink[]>>;
+}
+
+const INLINE_LINK_CLASS = 'text-[#7A1F5C] font-semibold hover:underline transition-all';
+
+const SERVICE_INLINE_LINKS: Record<string, ServiceInlineLinks> = {
+  'it-recruitment-services': {
+    bullets: [
+      { text: 'tech stack', href: '/capabilities/software-engineering' },
+    ],
+    fields: {
+      partnershipDescription: [
+        { text: '12+ industries', href: '/industries' },
+      ],
+      bottomAdvantageDescription: [
+        { text: 'SaaS startups', href: '/industries/it-technology' },
+      ],
+      bottomOutcomesDescription: [
+        { text: 'full recruitment services', href: '/services' },
+        { text: 'Executive Search', href: '/services/executive-recruitment-services' },
+        { text: 'Contract', href: '/services/contract-recruitment-services' },
+        { text: 'Permanent Recruitment', href: '/services/permanent-recruitment-services' },
+        { text: 'Remote Recruitment', href: '/services/remote-hiring-services' },
+        { text: 'Managed Workforce Solutions', href: '/services/managed-recruitment-services' },
+      ],
+    },
+  },
+  'executive-recruitment-services': {
+    fields: {
+      whyChooseDescription: [
+        { text: 'deep industry knowledge', href: '/industries' },
+      ],
+      bottomOutcomesDescription: [
+        { text: 'recruitment services', href: '/services', contextBefore: 'end-to-end' },
+        { text: 'IT Recruitment Services', href: '/services/it-recruitment-services' },
+        { text: 'Contract', href: '/services/contract-recruitment-services' },
+        { text: 'Permanent Hiring', href: '/services/permanent-recruitment-services' },
+        { text: 'Remote Hiring', href: '/services/remote-hiring-services' },
+        { text: 'Managed Workforce Solutions', href: '/services/managed-recruitment-services' },
+        { text: 'leadership teams', href: '/capabilities/product-technology-leadership' },
+      ],
+      bottomAdvantageDescription: [
+        { text: 'partner with Chalky Infotech', href: '/about' },
+      ],
+    },
+  },
+  'contract-recruitment-services': {
+    fields: {
+      whyChooseDescription: [
+        { text: 'deep industry knowledge', href: '/industries' },
+      ],
+      bottomAdvantageDescription: [
+        { text: 'Chalky Infotech', href: '/about' },
+        { text: 'SaaS startups', href: '/industries/it-technology' },
+      ],
+      bottomOutcomesDescription: [
+        { text: 'full recruitment services', href: '/services' },
+        { text: 'IT Recruitment Services', href: '/services/it-recruitment-services' },
+        { text: 'Executive Search', href: '/services/executive-recruitment-services' },
+        { text: 'Permanent Hiring', href: '/services/permanent-recruitment-services' },
+        { text: 'Remote Hiring', href: '/services/remote-hiring-services' },
+        { text: 'Managed Workforce Solutions', href: '/services/managed-recruitment-services' },
+      ],
+    },
+  },
+  'permanent-recruitment-services': {
+    fields: {
+      partnershipDescription: [
+        { text: '12+ industries', href: '/industries' },
+      ],
+      bottomAdvantageDescription: [
+        { text: 'Chalky Infotech', href: '/about' },
+        { text: 'SaaS startups', href: '/industries/it-technology' },
+      ],
+      bottomOutcomesDescription: [
+        { text: 'full recruitment services', href: '/services' },
+        { text: 'IT Recruitment Services', href: '/services/it-recruitment-services' },
+        { text: 'executive search', href: '/services/executive-recruitment-services' },
+        { text: 'contract', href: '/services/contract-recruitment-services' },
+        { text: 'remote hiring', href: '/services/remote-hiring-services' },
+        { text: 'managed workforce solutions', href: '/services/managed-recruitment-services' },
+      ],
+    },
+  },
+  'temporary-recruitment-services': {
+    intro: [
+      { text: 'qualified professionals', href: '/industries' },
+    ],
+    fields: {
+      bottomAdvantageDescription: [
+        { text: 'Chalky Infotech', href: '/about' },
+        { text: 'SaaS startups', href: '/industries/it-technology' },
+      ],
+      bottomOutcomesDescription: [
+        { text: 'IT recruitment', href: '/services/it-recruitment-services' },
+        { text: 'executive search', href: '/services/executive-recruitment-services' },
+        { text: 'contract', href: '/services/contract-recruitment-services' },
+        { text: 'permanent recruitment', href: '/services/permanent-recruitment-services' },
+        { text: 'remote recruitment', href: '/services/remote-hiring-services' },
+        { text: 'managed workforce solutions', href: '/services/managed-recruitment-services' },
+      ],
+    },
+  },
+  'onsite-recruitment-services': {
+    intro: [
+      { text: 'onsite recruitment services', href: '/services' },
+    ],
+    fields: {
+      partnershipDescription: [
+        { text: 'senior-level appointments', href: '/services/executive-recruitment-services' },
+      ],
+      bottomAdvantageDescription: [
+        { text: 'Chalky Infotech', href: '/about' },
+        { text: 'dedicated recruitment support', href: '/services/managed-recruitment-services' },
+        { text: 'industry knowledge', href: '/industries' },
+        { text: 'short-term projects', href: '/services/temporary-recruitment-services' },
+        { text: 'long-term hiring needs', href: '/services/permanent-recruitment-services' },
+      ],
+    },
+  },
+  'managed-recruitment-services': {
+    fields: {
+      whyChooseDescription: [
+        { text: 'multiple industries', href: '/industries' },
+      ],
+      bottomAdvantageDescription: [
+        { text: 'Chalky Infotech', href: '/about' },
+        { text: 'SaaS companies', href: '/industries/it-technology' },
+      ],
+      bottomOutcomesDescription: [
+        { text: 'IT Recruitment Services', href: '/services/it-recruitment-services' },
+        { text: 'executive search', href: '/services/executive-recruitment-services' },
+        { text: 'contract', href: '/services/contract-recruitment-services' },
+        { text: 'permanent recruitment', href: '/services/permanent-recruitment-services' },
+        { text: 'remote hiring', href: '/services/remote-hiring-services' },
+        { text: 'recruitment process outsourcing', href: '/services/onsite-recruitment-services' },
+      ],
+    },
+  },
+  'remote-hiring-services': {
+    intro: [
+      { text: 'Remote hiring', href: '/services' },
+      { text: 'specialised professionals', href: '/industries' },
+    ],
+    fields: {
+      bottomAdvantageDescription: [
+        { text: 'Chalky Infotech', href: '/about' },
+        { text: 'global talent sourcing', href: '/industries' },
+        { text: 'remote-first startups', href: '/industries/it-technology' },
+        { text: 'technology expertise', href: '/capabilities/software-engineering' },
+      ],
+      bottomOutcomesDescription: [
+        { text: 'high-performing distributed teams', href: '/services/managed-recruitment-services' },
+      ],
+    },
+  },
+};
+
+type HtmlProps = Record<string, string | boolean | CSSProperties>;
+
+interface HtmlElementNode {
+  tag: string;
+  props: HtmlProps;
+  children: ReactNode[];
+}
+
+function parseInlineStyle(value: string): CSSProperties {
+  const style: CSSProperties = {};
+  value.split(';').forEach((declaration) => {
+    const separator = declaration.indexOf(':');
+    if (separator < 0) return;
+
+    const property = declaration
+      .slice(0, separator)
+      .trim()
+      .replace(/-([a-z])/g, (_, letter: string) => letter.toUpperCase());
+    const styleValue = declaration.slice(separator + 1).trim();
+    if (property && styleValue) Object.assign(style, { [property]: styleValue });
+  });
+  return style;
+}
+
+function parseHtmlAttributes(source: string): HtmlProps {
+  const props: HtmlProps = {};
+  const attributePattern = /([^\s=/>]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+)))?/g;
+  let match: RegExpExecArray | null;
+
+  while ((match = attributePattern.exec(source)) !== null) {
+    const attribute = match[1].toLowerCase();
+    const value = match[2] ?? match[3] ?? match[4];
+    const property = attribute === 'class'
+      ? 'className'
+      : attribute === 'for'
+        ? 'htmlFor'
+        : attribute;
+    props[property] = attribute === 'style' && value !== undefined
+      ? parseInlineStyle(value)
+      : value ?? true;
+  }
+
+  return props;
+}
+
+function decodeHtmlEntities(text: string): string {
+  return text.replace(/&(#x[\da-f]+|#\d+|amp|lt|gt|quot|apos|nbsp);/gi, (entity, name: string) => {
+    if (name[0] === '#') {
+      const codePoint = name[1].toLowerCase() === 'x'
+        ? Number.parseInt(name.slice(2), 16)
+        : Number.parseInt(name.slice(1), 10);
+      return Number.isFinite(codePoint) && codePoint >= 0 && codePoint <= 0x10ffff
+        ? String.fromCodePoint(codePoint)
+        : entity;
+    }
+
+    const entities: Record<string, string> = {
+      amp: '&',
+      lt: '<',
+      gt: '>',
+      quot: '"',
+      apos: "'",
+      nbsp: '\u00a0',
+    };
+    return entities[name.toLowerCase()] ?? entity;
+  });
+}
+
+function renderTextWithLinks(
+  text: string,
+  links: InlineLink[],
+  precedingText = '',
+  usedLinks = new Set<string>(),
+): ReactNode {
+  if (links.length === 0) return text;
+
+  const nodes: ReactNode[] = [];
+  let cursor = 0;
+
+  while (cursor < text.length) {
+    let nextLink: InlineLink | undefined;
+    let nextIndex = -1;
+
+    for (const link of links) {
+      if (usedLinks.has(link.text)) continue;
+
+      let index = text.indexOf(link.text, cursor);
+      while (
+        index >= 0 &&
+        link.contextBefore &&
+        !`${precedingText}${text.slice(0, index)}`.includes(link.contextBefore)
+      ) {
+        index = text.indexOf(link.text, index + link.text.length);
+      }
+
+      if (index >= 0 && (nextIndex < 0 || index < nextIndex)) {
+        nextLink = link;
+        nextIndex = index;
+      }
+    }
+
+    if (!nextLink) break;
+    if (nextIndex > cursor) {
+      nodes.push(createElement(Fragment, { key: `text-${nodes.length}` }, text.slice(cursor, nextIndex)));
+    }
+    nodes.push(
+      createElement(
+        Link,
+        {
+          key: `link-${nodes.length}`,
+          href: nextLink.href,
+          className: INLINE_LINK_CLASS,
+        },
+        nextLink.text,
+      ),
+    );
+    usedLinks.add(nextLink.text);
+    cursor = nextIndex + nextLink.text.length;
+  }
+
+  if (cursor < text.length) {
+    nodes.push(createElement(Fragment, { key: `text-${nodes.length}` }, text.slice(cursor)));
+  }
+
+  return nodes.length > 0 ? nodes : text;
+}
+
+function renderHtmlWithLinks(html: string, links: InlineLink[]): ReactNode {
+  const root: HtmlElementNode = { tag: '', props: {}, children: [] };
+  const stack = [root];
+  const usedLinks = new Set<string>();
+  const voidElements = new Set(['area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'param', 'source', 'track', 'wbr']);
+  let precedingText = '';
+  let elementKey = 0;
+  const tokens = html.match(/<!--[\s\S]*?-->|<\/?[a-zA-Z][^>]*>|[^<]+/g) ?? [];
+
+  const appendText = (rawText: string) => {
+    const text = decodeHtmlEntities(rawText);
+    stack[stack.length - 1].children.push(renderTextWithLinks(text, links, precedingText, usedLinks));
+    precedingText += text;
+  };
+
+  const closeElement = () => {
+    const element = stack.pop();
+    if (!element || element === root) return;
+    stack[stack.length - 1].children.push(
+      createElement(element.tag, { ...element.props, key: `html-${elementKey++}` }, ...element.children),
+    );
+  };
+
+  for (const token of tokens) {
+    if (token.startsWith('<!--')) continue;
+
+    const closingTag = token.match(/^<\/\s*([a-zA-Z][\w:-]*)\s*>$/);
+    if (closingTag) {
+      let matchingIndex = stack.length - 1;
+      while (matchingIndex > 0 && stack[matchingIndex].tag !== closingTag[1].toLowerCase()) {
+        matchingIndex -= 1;
+      }
+      while (stack.length > matchingIndex && stack.length > 1) closeElement();
+      continue;
+    }
+
+    const openingTag = token.match(/^<\s*([a-zA-Z][\w:-]*)([\s\S]*?)\/?\s*>$/);
+    if (!openingTag) {
+      appendText(token);
+      continue;
+    }
+
+    const tag = openingTag[1].toLowerCase();
+    const props = parseHtmlAttributes(openingTag[2]);
+    const isSelfClosing = /\/\s*>$/.test(token) || voidElements.has(tag);
+    if (isSelfClosing) {
+      stack[stack.length - 1].children.push(
+        createElement(tag, { ...props, key: `html-${elementKey++}` }),
+      );
+    } else {
+      stack.push({ tag, props, children: [] });
+    }
+  }
+
+  while (stack.length > 1) closeElement();
+  return root.children;
+}
+
+function LinkedHtml({
+  className,
+  html,
+  links = [],
+}: {
+  className: string;
+  html: string;
+  links?: InlineLink[];
+}) {
+  return links.length > 0 ? (
+    <div className={className}>{renderHtmlWithLinks(html, links)}</div>
+  ) : (
+    <div className={className} dangerouslySetInnerHTML={{ __html: html }} />
+  );
 }
 
 /* Split "Intro para\n\n• A: desc\n• B: desc" into parts */
@@ -86,8 +462,13 @@ function highlightServiceName(text: string, serviceName: string) {
 export default function ServiceOverview({
   overview,
   serviceLabel,
+  serviceSlug,
 }: Props) {
   const svc = serviceLabel || 'Service';
+  const serviceInlineLinks = SERVICE_INLINE_LINKS[serviceSlug || ''];
+  const introLinks = serviceInlineLinks?.intro ?? [];
+  const htmlLinks = serviceInlineLinks?.fields ?? {};
+  const bulletLinks = serviceInlineLinks?.bullets ?? [];
 
   const {
     headingLabel,
@@ -141,7 +522,7 @@ export default function ServiceOverview({
 
               {/* Intro paragraph */}
               <p className="text-[#4A4A4A] text-base leading-relaxed border-l-4 border-[#7A1F5C] pl-5">
-                {intro}
+                {renderTextWithLinks(intro, introLinks)}
               </p>
 
               {/* Parsed bullet pillars */}
@@ -158,7 +539,7 @@ export default function ServiceOverview({
                         </span>
                         <span className="text-sm text-[#3A3A3A] leading-relaxed">
                           <strong className="font-semibold text-[#1A1A1A]">{label}</strong>
-                          {body ? `: ${body}` : ''}
+                          {body ? <>: {renderTextWithLinks(body, bulletLinks)}</> : ''}
                         </span>
                       </li>
                     );
@@ -174,18 +555,16 @@ export default function ServiceOverview({
   className="text-xl md:text-2xl font-bold text-[#1A1A1A] leading-snug"
   dangerouslySetInnerHTML={{ __html: whyChooseTitle }}
 />
-<div
+<LinkedHtml
   className="text-[#4A4A4A] text-sm leading-relaxed"
-  dangerouslySetInnerHTML={{
-    __html: whyChooseDescription,
-  }}
+  html={whyChooseDescription}
+  links={htmlLinks.whyChooseDescription}
 />
 
-              <div
+              <LinkedHtml
   className="text-[#4A4A4A] text-sm leading-relaxed"
-  dangerouslySetInnerHTML={{
-    __html: partnershipDescription,
-  }}
+  html={partnershipDescription}
+  links={htmlLinks.partnershipDescription}
 />
 
               {/* Differentiators */}
@@ -295,11 +674,10 @@ export default function ServiceOverview({
       {bottomAdvantageTitle}
     </h3>
 
-    <div
+    <LinkedHtml
       className="text-[#555] text-sm leading-relaxed space-y-4"
-      dangerouslySetInnerHTML={{
-        __html: bottomAdvantageDescription,
-      }}
+      html={bottomAdvantageDescription}
+      links={htmlLinks.bottomAdvantageDescription}
     />
   </div>
 
@@ -309,11 +687,10 @@ export default function ServiceOverview({
       {bottomOutcomesTitle}
     </h3>
 
-    <div
+    <LinkedHtml
       className="text-[#555] text-sm leading-relaxed space-y-4"
-      dangerouslySetInnerHTML={{
-        __html: bottomOutcomesDescription,
-      }}
+      html={bottomOutcomesDescription}
+      links={htmlLinks.bottomOutcomesDescription}
     />
   </div>
 </motion.div>

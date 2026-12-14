@@ -323,25 +323,25 @@ hiringModels: [
     type: 'Permanent Recruitment',
     description: 'Find long-term AI and machine learning professionals to strengthen your in-house technical teams.',
     icon: 'Users',
-    href: '/hiring-solutions/permanent-recruitment',
+    href: '/services/permanent-recruitment-services',
   },
   {
     type: 'Contract Recruitment',
     description: 'Hire experienced specialists for specific projects, temporary requirements and short-term technical assignments.',
     icon: 'Clock',
-    href: '/hiring-solutions/contract-recruitment',
+    href: '/services/contract-recruitment-services',
   },
   {
     type: 'Remote Recruitment',
     description: 'Connect with skilled professionals who can work remotely and support distributed technology teams.',
     icon: 'Globe',
-    href: '/hiring-solutions/remote-recruitment',
+    href: '/services/remote-hiring-services',
   },
   {
     type: 'Flexible Recruitment',
     description: 'Choose flexible Machine Learning Recruitment Services UK based on your project scope, timeline, and talent requirements.',
     icon: 'TrendingUp',
-    href: '/hiring-solutions',
+    href: '/services',
   },
 ],
 
@@ -566,28 +566,28 @@ hiringModels: [
     description:
       'Hire experienced software engineers for long-term positions and build stable development teams that support business growth.',
     icon: 'Users',
-    href: '/hiring-solutions/permanent-recruitment',
+    href: '/services/permanent-recruitment-services',
   },
   {
     type: 'Contract Recruitment',
     description:
       'Find skilled software engineering professionals for temporary assignments, specific projects and short-term development requirements.',
     icon: 'Clock',
-    href: '/hiring-solutions/contract-recruitment',
+    href: '/services/contract-recruitment-services',
   },
   {
     type: 'Remote Recruitment',
     description:
       'Connect with experienced software developers and technical specialists who can work remotely across different locations.',
     icon: 'Globe',
-    href: '/hiring-solutions/remote-recruitment',
+    href: '/services/remote-hiring-services',
   },
   {
     type: 'Executive Search',
     description:
       'Identify experienced engineering managers, technical directors and senior technology leaders for strategic positions.',
     icon: 'TrendingUp',
-    href: '/hiring-solutions',
+    href: '/services',
   },
 ],
     features: [
@@ -789,28 +789,28 @@ hiringModels: [
     description:
       'Hire experienced cloud engineers, DevOps specialists and infrastructure professionals for long-term positions.',
     icon: 'Users',
-    href: '/hiring-solutions/permanent-recruitment',
+    href: ' /services/permanent-recruitment-services',
   },
   {
     type: 'Contract Recruitment',
     description:
       'Find specialist cloud professionals for infrastructure projects, cloud migration assignments and short-term technical requirements.',
     icon: 'Clock',
-    href: '/hiring-solutions/contract-recruitment',
+    href: '/services/contract-recruitment-services',
   },
   {
     type: 'Remote Recruitment',
     description:
       'Connect with skilled cloud engineering professionals who can support your technology operations through flexible remote working arrangements.',
     icon: 'Globe',
-    href: '/hiring-solutions/remote-recruitment',
+    href: '/services/remote-hiring-services',
   },
   {
     type: 'Executive Search',
     description:
       'Identify experienced cloud architects, engineering managers and senior technology leaders for critical leadership positions.',
     icon: 'TrendingUp',
-    href: '/hiring-solutions',
+    href: '/services',
   },
 ],
 
@@ -1015,28 +1015,28 @@ hiringModels: [
     description:
       'Hire experienced data analysts, engineers and analytics professionals for long-term positions and strengthen your in-house teams.',
     icon: 'Users',
-    href: '/hiring-solutions/permanent-recruitment',
+    href: '/services/permanent-recruitment-services',
   },
   {
     type: 'Contract Recruitment',
     description:
       'Find specialist data professionals for temporary assignments, defined projects and short-term technical requirements.',
     icon: 'Clock',
-    href: '/hiring-solutions/contract-recruitment',
+    href: '/services/contract-recruitment-services',
   },
   {
     type: 'Remote Recruitment',
     description:
       'Connect with skilled data and analytics professionals across different locations through flexible remote hiring.',
     icon: 'Globe',
-    href: '/hiring-solutions/remote-recruitment',
+    href: '/services/remote-hiring-services',
   },
   {
     type: 'Executive Search',
     description:
       'Identify experienced data leaders, analytics managers and senior technology professionals for strategic positions.',
     icon: 'TrendingUp',
-    href: '/hiring-solutions',
+    href: '/services',
   },
 ],
 
@@ -1242,28 +1242,28 @@ hiringModels: [
     description:
       'Hire experienced cybersecurity professionals for long-term positions and build dedicated security teams.',
     icon: 'Users',
-    href: '/hiring-solutions/permanent-recruitment',
+    href: '/services/permanent-recruitment-services',
   },
   {
     type: 'Contract Recruitment',
     description:
       'Find specialist security professionals for temporary assignments, security projects and urgent technical requirements.',
     icon: 'Clock',
-    href: '/hiring-solutions/contract-recruitment',
+    href: '/services/contract-recruitment-services',
   },
   {
     type: 'Remote Recruitment',
     description:
       'Connect with skilled cybersecurity professionals across different locations through flexible remote hiring.',
     icon: 'Globe',
-    href: '/hiring-solutions/remote-recruitment',
+    href: '/services/remote-hiring-services',
   },
   {
     type: 'Executive Search',
     description:
       'Identify experienced CISOs, cybersecurity directors, security managers and senior information security leaders for strategic positions.',
     icon: 'TrendingUp',
-    href: '/hiring-solutions',
+    href: '/services',
   },
 ],
 
@@ -1469,28 +1469,28 @@ hiringModels: [
     description:
       'Hire experienced enterprise technology consultants, developers and architects for long-term positions and strengthen your internal teams.',
     icon: 'Users',
-    href: '/hiring-solutions/permanent-recruitment',
+    href: '/services/permanent-recruitment-services',
   },
   {
     type: 'Contract Recruitment',
     description:
       'Find specialist enterprise technology professionals for implementation projects, system upgrades and short-term technical assignments.',
     icon: 'Clock',
-    href: '/hiring-solutions/contract-recruitment',
+    href: '/services/contract-recruitment-services',
   },
   {
     type: 'Remote Recruitment',
     description:
       'Connect with skilled enterprise technology professionals across different locations through flexible remote hiring.',
     icon: 'Globe',
-    href: '/hiring-solutions/remote-recruitment',
+    href: '/services/remote-hiring-services',
   },
   {
     type: 'Executive Search',
     description:
       'Identify experienced CIOs, CTOs, enterprise architects and senior technology leaders for strategic positions.',
     icon: 'TrendingUp',
-    href: '/hiring-solutions',
+    href: '/services',
   },
 ],
 
@@ -1695,28 +1695,28 @@ hiringModels: [
     description:
       'Build your long-term technology team with experienced QA engineers, test automation specialists, SDETs, and quality assurance professionals.',
     icon: 'Users',
-    href: '/hiring-solutions/permanent-recruitment',
+    href: '/services/permanent-recruitment-services',
   },
   {
     type: 'Contract Recruitment',
     description:
       'Find contract QA and testing professionals to support project deadlines, temporary workloads, software releases, and specialist testing requirements.',
     icon: 'Clock',
-    href: '/hiring-solutions/contract-recruitment',
+    href: '/services/contract-recruitment-services',
   },
   {
     type: 'Remote Recruitment',
     description:
       'Access qualified quality engineering professionals from wider talent markets through flexible remote hiring arrangements.',
     icon: 'Globe',
-    href: '/hiring-solutions/remote-recruitment',
+    href: '/services/remote-hiring-services',
   },
   {
     type: 'Executive Search',
     description:
       'Recruit experienced QA managers, quality engineering leaders, test directors, and senior technology professionals for strategic positions.',
     icon: 'TrendingUp',
-    href: '/hiring-solutions',
+    href: '/services',
   },
 ],
 
@@ -1922,28 +1922,28 @@ hiringModels: [
     description:
       'Build a long-term product team with experienced product managers, product owners, and senior product professionals who can support ongoing business growth.',
     icon: 'Users',
-    href: '/hiring-solutions/permanent-recruitment',
+    href: '/services/permanent-recruitment-services',
   },
   {
     type: 'Contract Recruitment',
     description:
       'Hire contract product management professionals to support specific projects, product launches, transformation programmes, and temporary resource requirements.',
     icon: 'Clock',
-    href: '/hiring-solutions/contract-recruitment',
+    href: '/services/contract-recruitment-services',
   },
   {
     type: 'Remote Recruitment',
     description:
       'Access qualified product management professionals from wider talent markets through flexible remote hiring arrangements.',
     icon: 'Globe',
-    href: '/hiring-solutions/remote-recruitment',
+    href: '/services/remote-hiring-services',
   },
   {
     type: 'Executive Search',
     description:
       'Identify experienced Heads of Product, Product Directors, Chief Product Officers, and other senior leaders for strategic appointments.',
     icon: 'TrendingUp',
-    href: '/hiring-solutions',
+    href: '/services',
   },
 ],
 

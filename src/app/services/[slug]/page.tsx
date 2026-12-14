@@ -144,7 +144,7 @@ export default async function ServiceDetailPage({ params }: Props) {
 
       <AnchorJumpLinks links={jumpLinks} />
 
-      <section id="overview"><ServiceOverview overview={service.overview}  serviceLabel={service.label} /></section>
+      <section id="overview"><ServiceOverview overview={service.overview} serviceLabel={service.label} serviceSlug={service.slug} /></section>
       <section id="benefits"><ServiceBenefits
   benefits={service.benefits}
   serviceLabel={service.label}
@@ -190,7 +190,7 @@ export default async function ServiceDetailPage({ params }: Props) {
 
       <section id="cta">
         <CTASection 
-          title={`Scale Your Team with ${service.label} Services`}
+          title={`Scale Your Team with ${service.label} `}
           subtitle={`Partner with our ${service.label.toLowerCase()} experts to access flexible workforce solutions and top-tier talent tailored to your project needs.`}
           primaryLabel="Hire Talent"
           primaryHref="/contact"

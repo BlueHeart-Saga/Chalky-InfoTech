@@ -275,13 +275,7 @@ async function InsightDetailPageContent({
 
 export default function InsightDetailPage({ params }: Props) {
   return (
-    <Suspense
-      fallback={
-        <div className="min-h-screen bg-white py-24 flex justify-center items-center">
-          <div className="w-10 h-10 border-4 border-[#7A1F5C]/20 border-t-[#7A1F5C] rounded-full animate-spin" />
-        </div>
-      }
-    >
+    <Suspense fallback={null}>
       <InsightDetailPageContent params={params} />
     </Suspense>
   );

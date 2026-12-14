@@ -329,7 +329,7 @@ partnerHeadingLabel: "Partner Excellence",
       image: executiveSearchImg.src,
     },
     metaInfo: {
-      title: 'Executive Recruitment Services UK | C-Suite Hiring',
+      title: 'Executive Recruitment Services UK ',
       description: 'Expert executive recruitment services across the UK. We attract and hire top C-suite leaders and senior executives who drive growth and long-term success.',
       keywords: 'executive recruitment UK, C-suite recruitment UK,senior executive hiring UK, CEO recruitment UK,CFO recruitment UK,CTO hiring UK,leadership recruitment UK,headhunting UK,board director recruitment UK,executive search UK',
       ogTitle: 'Executive Search UK | World-Class Leadership Acquisition',
@@ -548,7 +548,7 @@ processDescription:
       image: contractStaffingImg.src,
     },
     metaInfo: {
-      title: 'Contract Recruitment Services UK | Flexible Project-Based Talent',
+      title: 'Contract Recruitment Services UK ',
       description: 'Flexible contract recruitment in the UK. Connect with pre-vetted professionals for project-based roles with full IR35 compliance and fast turnaround.',
       keywords: 'contract recruitment UK,contract recruitment services UK ,project recruitment UK, IR35 compliant recruitment UK, contingent workforce UK,contract hiring UK,flexible recruitment UK,project talent recruitment UK',
       ogTitle: 'Contract Staffing UK | Agile Talent for Project Demands',
@@ -1407,7 +1407,7 @@ processDescription:
       image: managedServicesImg.src,
     },
     metaInfo: {
-      title: 'Managed Recruitment Services UK | MSP & Contingent Hiring',
+      title: 'Managed Recruitment Services UK',
       description: 'Streamline hiring with managed recruitment services in the UK. Improve workforce efficiency, simplify contingent recruitment, and control hiring costs. ',
      keywords: 'managed recruitment services UK, managed recruitment provider UK, managed recruitment UK, recruitment services UK, contingent workforce management UK, VMS integration UK, workforce outsourcing UK, talent supply chain UK',
       ogTitle: 'Managed Workforce Solutions UK | Enterprise MSP Partner',
