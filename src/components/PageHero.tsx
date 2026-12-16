@@ -135,8 +135,10 @@ export default function PageHero({
       )}
 
       {/* ═══════════════ LEFT  Text Content (constrained, sits above image via z-index) ═══════════════ */}
+      {/* Same box as the fixed navbar (inset 0.5rem / 1rem, max 1400px, 1px border + 16px/32px padding),
+          so the hero text starts exactly where the logo does at every screen width. */}
       <div
-        className="relative w-full max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 pt-28 pb-16 lg:pt-36 lg:pb-20"
+        className="relative w-[calc(100%-1rem)] md:w-[calc(100%-2rem)] max-w-[1400px] mx-auto px-[17px] md:px-[33px] pt-28 pb-16 lg:pt-36 lg:pb-20"
         style={{ zIndex: 2 }}
       >
         {/* Limit left text to ~54% so it doesn't overlap the image */}
