@@ -7,6 +7,7 @@ import Image from 'next/image';
 import { ArrowRight, Search, UserCheck, Briefcase, Trophy, Globe, Zap, Heart, Shield } from 'lucide-react';
 import api from '@/services/api';
 import { getPostSlug } from '@/lib/seo-slug';
+import { InlineLink, RichText } from '@/components/InlineLink';
 
 // ── WhyWorkWithChalky ────────────────────────────────────────────────────────
 import imgSpecializedNetwork from '@/assets/Find-Jobs/1.png';
@@ -19,7 +20,7 @@ const CANDIDATE_REASONS = [
     image: imgSpecializedNetwork,
     title: "Specialized Career Network", 
     tag: "Network",
-    desc: "Access exclusive, high-impact roles across cloud, DevOps, AI, and software engineering domains at top-tier global firms." 
+    desc: "Access exclusive, high-impact roles across [cloud, DevOps](/capabilities/cloud-devops), AI, and [software engineering](/capabilities/software-engineering) domains at top-tier global firms." 
   },
   { 
     image: imgEndToEnd,
@@ -51,7 +52,7 @@ export function WhyWorkWithChalky() {
             Elevating Your <span className="text-[#7A1F5C]">Career Potential</span>
           </h2>
           <p className="text-[#8A8A8A] text-lg mt-6 max-w-2xl mx-auto leading-relaxed">
-            Partner with a recruitment team focused on delivering exceptional talent solutions and scalable career strategies for the world's best professionals.
+            Partner with a <InlineLink href="/about">recruitment team</InlineLink> focused on delivering exceptional <InlineLink href="/services">talent solutions</InlineLink> and scalable <InlineLink href="/insights/blogs">career strategies</InlineLink> for the world's best professionals.
           </p>
         </div>
 
@@ -75,7 +76,7 @@ export function WhyWorkWithChalky() {
                     {/* Text content box (Deep Purple) */}
                     <div className="absolute top-10 bottom-10 left-6 right-[42%] bg-[#7A1F5C] text-white p-5 rounded-[24px] z-10 shadow-lg flex flex-col justify-center">
                       <h4 className="text-xs font-extrabold mb-2 leading-snug">{reason.title}</h4>
-                      <p className="text-[9px] text-white/85 leading-relaxed font-medium">{reason.desc}</p>
+                      <p className="text-[9px] text-white/85 leading-relaxed font-medium"><RichText tone="light" text={reason.desc} /></p>
                     </div>
 
                     {/* Candidate Image (Larger) */}
@@ -99,7 +100,7 @@ export function WhyWorkWithChalky() {
                     {/* Text content box (Deep Purple) - Right Aligned */}
                     <div className="absolute top-10 bottom-10 right-6 left-[42%] bg-[#7A1F5C] text-white p-5 rounded-[24px] z-10 shadow-lg flex flex-col justify-center">
                       <h4 className="text-xs font-extrabold mb-2 leading-snug">{reason.title}</h4>
-                      <p className="text-[9px] text-white/85 leading-relaxed font-medium">{reason.desc}</p>
+                      <p className="text-[9px] text-white/85 leading-relaxed font-medium"><RichText tone="light" text={reason.desc} /></p>
                     </div>
 
                     {/* Candidate Image (Larger) */}
@@ -123,7 +124,7 @@ export function WhyWorkWithChalky() {
                     {/* Text content box (Deep Purple) */}
                     <div className="absolute top-10 bottom-10 left-6 right-[42%] bg-[#7A1F5C] text-white p-5 rounded-[24px] z-10 shadow-lg flex flex-col justify-center">
                       <h4 className="text-xs font-extrabold mb-2 leading-snug">{reason.title}</h4>
-                      <p className="text-[9px] text-white/85 leading-relaxed font-medium">{reason.desc}</p>
+                      <p className="text-[9px] text-white/85 leading-relaxed font-medium"><RichText tone="light" text={reason.desc} /></p>
                     </div>
 
                     {/* Candidate Image (Larger) */}
@@ -147,7 +148,7 @@ export function WhyWorkWithChalky() {
                     {/* Text content box (Deep Purple) */}
                     <div className="absolute top-10 bottom-10 left-6 right-[42%] bg-[#7A1F5C] text-white p-5 rounded-[24px] z-10 shadow-lg flex flex-col justify-center">
                       <h4 className="text-xs font-extrabold mb-2 leading-snug">{reason.title}</h4>
-                      <p className="text-[9px] text-white/85 leading-relaxed font-medium">{reason.desc}</p>
+                      <p className="text-[9px] text-white/85 leading-relaxed font-medium"><RichText tone="light" text={reason.desc} /></p>
                     </div>
 
                     {/* Candidate Image (Larger) */}
@@ -182,7 +183,7 @@ export function WhyWorkWithChalky() {
 const STEPS = [
   { 
     title: 'Profile Analysis', 
-    desc: 'Our experts evaluate your technical expertise and career aspirations to find the perfect fit.',
+    desc: 'Our experts evaluate your [technical expertise](/capabilities) and career aspirations to find the perfect fit.',
     icon: Search
   },
   { 
@@ -192,12 +193,12 @@ const STEPS = [
   },
   { 
     title: 'Direct Connection', 
-    desc: 'Get exclusive access to top-tier hiring managers at global leaders and high-growth startups.',
+    desc: 'Get exclusive access to top-tier hiring managers at [global leaders](/industries) and high-growth startups.',
     icon: Briefcase
   },
   { 
     title: 'Offer Management', 
-    desc: 'We handle negotiations and onboarding to ensure you get the best possible career transition.',
+    desc: 'We handle negotiations and onboarding to ensure you get the best possible [career transition](/insights/blogs).',
     icon: Trophy
   }
 ];
@@ -213,7 +214,7 @@ export function CandidateJourney() {
           </h2>
           <div className="w-20 h-1 bg-[#7A1F5C] mx-auto mb-8 rounded-full" />
           <p className="text-gray-600 text-lg leading-relaxed max-w-2xl mx-auto">
-            Our candidate-centric lifecycle ensures precision, quality, and a premium experience at every stage.
+            Our <InlineLink href="/about">candidate-centric lifecycle</InlineLink> ensures precision, quality, and a premium experience at every stage.
           </p>
         </div>
 
@@ -250,7 +251,7 @@ export function CandidateJourney() {
                 <div className="px-4">
                   <h4 className="font-bold text-xl text-[#1A1A1A] mb-4 group-hover:text-[#7A1F5C] transition-colors">{step.title}</h4>
                   <p className="text-[#8A8A8A] text-sm leading-relaxed max-w-[200px] mx-auto">
-                    {step.desc}
+                    <RichText text={step.desc} />
                   </p>
                 </div>
               </motion.div>

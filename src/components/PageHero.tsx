@@ -4,6 +4,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
 import { ChevronRight, ArrowUpRight } from 'lucide-react';
+import { RichText } from '@/components/InlineLink';
 
 export interface BreadcrumbItem {
   label: string;
@@ -34,6 +35,8 @@ export interface PageHeroProps {
   imageAlt?: string;
   /** Small badge shown above the title */
   badge?: string;
+  /** Render the title as a paragraph when the page has its own <h1> (e.g. a post title) */
+  titleAsParagraph?: boolean;
 }
 
 export default function PageHero({
@@ -49,7 +52,9 @@ export default function PageHero({
   imageSrc,
   imageAlt = 'Hero image',
   badge,
+  titleAsParagraph = false,
 }: PageHeroProps) {
+  const TitleTag = titleAsParagraph ? motion.p : motion.h1;
   const breadcrumbJsonLd = breadcrumbs.length > 0 ? {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
@@ -180,7 +185,7 @@ export default function PageHero({
           )}
 
           {/* Title */}
-          <motion.h1
+          <TitleTag
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, delay: 0.15 }}
@@ -192,7 +197,7 @@ export default function PageHero({
                 {titleHighlight}
               </span>
             )}
-          </motion.h1>
+          </TitleTag>
 
           {/* Subtitle */}
           {subtitle && (
@@ -202,7 +207,7 @@ export default function PageHero({
               transition={{ duration: 0.65, delay: 0.25 }}
               className="text-white/65 text-base leading-relaxed mb-8 max-w-xl"
             >
-              {subtitle}
+              <RichText text={subtitle} tone="light" />
             </motion.p>
           )}
 

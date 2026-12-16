@@ -1,6 +1,7 @@
 'use client';
 
 import { motion } from 'framer-motion';
+import { InlineLink } from '@/components/InlineLink';
 import { BarChart3, Recycle, Users2, HeartHandshake, Globe2, Sprout } from 'lucide-react';
 
 const METRICS = [
@@ -137,7 +138,7 @@ export default function CSRImpactMetrics() {
           transition={{ delay: 0.5 }}
           className="text-center text-gray-400 text-xs mt-10 font-medium"
         >
-          All metrics reflect Chalky Infotech's internal reporting for FY2024. Updated annually. Full methodology available on request.
+          All metrics reflect <InlineLink href="/about">Chalky Infotech</InlineLink>'s internal reporting for FY2024. Updated annually. Full methodology available <InlineLink href="/contact">on request</InlineLink>.
         </motion.p>
       </div>
     </section>

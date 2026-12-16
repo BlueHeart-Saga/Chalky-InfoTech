@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { InlineLink } from '@/components/InlineLink';
 import { ArrowRight } from 'lucide-react';
 import api from '@/services/api';
 import LatestInsightsClient from './LatestInsightsClient';
@@ -26,10 +27,10 @@ export default async function LatestInsights() {
               <span className="text-[#7A1F5C]">Latest</span> Insights & Market Intelligence
             </h2>
             <p className="text-[#666] text-base md:text-lg mt-3 max-w-2xl leading-relaxed">
-              Stay ahead with expert perspectives on global recruitment, tech trends, and{' '}
-              <Link href="/services" className="text-[#7A1F5C] font-semibold hover:underline transition-all">
+              Stay ahead with expert perspectives on <InlineLink href="/services/remote-hiring-services">global recruitment</InlineLink>, <InlineLink href="/insights/blogs">tech trends</InlineLink>, and{' '}
+              <InlineLink href="/services">
                 workforce solutions
-              </Link>
+              </InlineLink>
               .
             </p>
           </div>

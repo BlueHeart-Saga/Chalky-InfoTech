@@ -63,7 +63,7 @@ export default function IndustriesPage() {
           badge="Industry Recruitment Expertise"
           title="Specialized Workforce"
           titleHighlight="Across Diverse Industries"
-          subtitle="Chalky Infotech supports organizations across technology, healthcare, finance, education, retail, manufacturing, and emerging sectors through scalable recruitment and workforce solutions tailored to industry-specific needs."
+          subtitle="Chalky Infotech supports organizations across [technology](/industries/it-technology), [healthcare](/industries/healthcare-life-sciences), [finance](/industries/banking-finance), education, [retail](/industries/retail-ecommerce), [manufacturing](/industries/manufacturing), and emerging sectors through scalable recruitment and workforce solutions tailored to industry-specific needs."
           ctaLabel="Explore Industries"
           ctaHref="#featured"
           secondaryLabel="Talk To Our Team"
@@ -89,7 +89,7 @@ export default function IndustriesPage() {
       <section id="cta">
         <CTASection 
           title="Build Industry-Ready Teams"
-          subtitle="Partner with our recruitment specialists to access scalable workforce solutions tailored to your industry and business growth objectives."
+          subtitle="Partner with our [recruitment specialists](/about) to access [scalable workforce solutions](/services) tailored to your industry and [business growth objectives](/insights/client-transformations)."
           primaryLabel="Contact Our Team"
           primaryHref="/contact"
           secondaryLabel="Explore Services"

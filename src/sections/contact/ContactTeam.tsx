@@ -1,7 +1,8 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { ShieldCheck, Sparkles, Mail } from 'lucide-react';
+import { ShieldCheck, Sparkles } from 'lucide-react';
+import { InlineLink } from '@/components/InlineLink';
 
 const team = [
   {
@@ -88,7 +89,7 @@ export default function ContactTeam() {
             transition={{ delay: 0.1 }}
             className="text-[#555555] text-base md:text-lg leading-relaxed font-medium max-w-2xl mx-auto"
           >
-            Reach out directly to our leadership team for specialised inquiries, strategic partnerships, and talent solutions.
+            Reach out directly to our <InlineLink href="/about">leadership team</InlineLink> for specialised inquiries, <InlineLink href="/services/managed-recruitment-services">strategic partnerships</InlineLink>, and <InlineLink href="/services">talent solutions</InlineLink>.
           </motion.p>
         </div>
 
@@ -144,14 +145,6 @@ export default function ContactTeam() {
                 </div>
               )}
 
-              {/* Action Button */}
-              <a
-                href={`mailto:${member.email}`}
-                className="inline-flex items-center justify-center gap-2.5 px-8 py-3.5 rounded-full bg-[#7A1F5C] text-white font-bold text-xs sm:text-sm uppercase tracking-wider shadow-lg shadow-[#7A1F5C]/20 hover:bg-[#5E1847] hover:shadow-xl hover:scale-105 transition-all duration-300"
-              >
-                <Mail size={16} />
-                Contact {member.name.split(' ')[0]} Directly
-              </a>
             </motion.div>
           ))}
         </div>

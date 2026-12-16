@@ -2,6 +2,7 @@
 
 import { motion } from 'framer-motion';
 import Link from 'next/link';
+import { InlineLink } from '@/components/InlineLink';
 import Image from 'next/image';
 import { ArrowRight } from 'lucide-react';
 
@@ -81,7 +82,7 @@ export default function OurCapabilities() {
               transition={{ duration: 0.4, delay: 0.2 }}
               className="text-gray-500 text-xs sm:text-sm md:text-base leading-relaxed max-w-2xl font-normal"
             >
-              We connect ambitious organizations with highly skilled technology professionals who drive innovation, digital transformation, and sustainable business growth.
+              We connect ambitious organizations with highly skilled <InlineLink href="/capabilities">technology professionals</InlineLink> who drive <InlineLink href="/capabilities/ai-machine-learning">innovation</InlineLink>, <InlineLink href="/capabilities/enterprise-technology">digital transformation</InlineLink>, and sustainable <InlineLink href="/services">business growth</InlineLink>.
             </motion.p>
           </div>
 

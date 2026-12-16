@@ -2,6 +2,7 @@
 
 import { motion } from 'framer-motion';
 import Link from 'next/link';
+import { InlineLink } from '@/components/InlineLink';
 import Image from 'next/image';
 import { ArrowUpRight, FileText, Users, Clock, Target, CheckCircle2, ArrowRight } from 'lucide-react';
 
@@ -108,7 +109,7 @@ export default function ServicesSection() {
               </h2>
               
               <p className="text-lg text-gray-700 leading-relaxed mb-10">
-                We offer flexible and scalable <Link href="/services" className="text-[#7A1F5C] font-semibold hover:underline transition-all">IT recruitment services</Link> tailored to your business needs. Whether you need <Link href="/services/temporary-recruitment-services" className="text-[#7A1F5C] font-semibold hover:underline transition-all">short-term specialists</Link>, <Link href="/services/permanent-recruitment-services" className="text-[#7A1F5C] font-semibold hover:underline transition-all">long-term employees</Link>, or dedicated hiring support, our solutions are designed to deliver the right talent with speed and precision.
+                We offer flexible and scalable <InlineLink href="/services/it-recruitment-services">IT recruitment services</InlineLink> tailored to your business needs. Whether you need <InlineLink href="/services/temporary-recruitment-services">short-term specialists</InlineLink>, <InlineLink href="/services/permanent-recruitment-services">long-term employees</InlineLink>, or <InlineLink href="/services/onsite-recruitment-services">dedicated hiring support</InlineLink>, our solutions are designed to deliver the right talent with speed and precision.
               </p>
               
               <div className="flex flex-col gap-5">

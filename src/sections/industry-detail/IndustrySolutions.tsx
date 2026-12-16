@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import * as LucideIcons from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
+import { RichText } from '@/components/InlineLink';
 import trustedImg from '@/assets/homepage/TESTIMONIALS/image.png';
 
 interface Props {
@@ -97,9 +98,9 @@ function getServiceDetail(service: string, index: number) {
 
 export default function IndustrySolutions({ services, sourcingCopy }: Props) {
   const firstParagraph = sourcingCopy?.paragraphs[0]
-    ?? 'We use targeted sourcing and a network of professionals to help financial organisations identify candidates with the right experience, qualifications, and industry knowledge.';
+    ?? 'We use targeted sourcing and a [network of professionals](/about) to help [financial organisations](/industries/banking-finance) identify candidates with the right experience, qualifications, and industry knowledge.';
   const secondParagraph = sourcingCopy?.paragraphs[1]
-    ?? 'Our recruitment approach considers technical skills, financial expertise, professional background, and organisational fit. Whether you need to fill a specialist compliance vacancy, recruit financial analysts, or expand a fintech team, we work to identify candidates who match your requirements.';
+    ?? 'Our recruitment approach considers technical skills, financial expertise, professional background, and organisational fit. Whether you need to fill a [specialist compliance vacancy](/services/contract-recruitment-services), recruit [financial analysts](/capabilities/data-analytics), or expand a fintech team, we work to identify candidates who match your requirements.';
 
   return (
     <section className="py-24 bg-[#FAF8F5] overflow-hidden relative">
@@ -158,11 +159,11 @@ export default function IndustrySolutions({ services, sourcingCopy }: Props) {
             </h2>
 
             <p className="text-[#4A4A4A] text-lg leading-relaxed mb-5 font-medium">
-              {firstParagraph}
+              <RichText text={firstParagraph} />
             </p>
 
             <p className="text-[#6A6A6A] text-sm leading-relaxed mb-10">
-              {secondParagraph}
+              <RichText text={secondParagraph} />
             </p>
 
             <div className="flex flex-wrap gap-4">

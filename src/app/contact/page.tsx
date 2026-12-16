@@ -85,7 +85,7 @@ export default function ContactPage() {
       <section id="cta">
         <CTASection
           title="Ready to Connect with Our Team?"
-          subtitle="Whether you're hiring top talent or searching for your next role, Chalky Infotech is here to make it happen."
+          subtitle="Whether you're [hiring top talent](/services) or searching for your [next role](/jobs), [Chalky Infotech](/about) is here to make it happen."
           primaryLabel="Start a Conversation"
           primaryHref="#contact"
           secondaryLabel="Explore Services"

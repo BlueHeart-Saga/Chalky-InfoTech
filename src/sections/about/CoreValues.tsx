@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { ShieldCheck, Lightbulb, Activity, HeartHandshake, TrendingUp, Users } from 'lucide-react';
+import { RichText } from '@/components/InlineLink';
 
 interface Value {
   icon: React.ElementType;
@@ -31,14 +32,14 @@ const values: Value[] = [
   {
     icon: Lightbulb,
     title: 'Innovation',
-    desc: 'Continuously refining our search methodologies with data-driven insights.',
+    desc: 'Continuously refining our [search methodologies](/services/executive-recruitment-services) with data-driven insights.',
     image: InnovationImg,
     hex: '#C2185B', accent: '#E91E8C', variant: 'pink',
   },
   {
     icon: Activity,
     title: 'Transparency',
-    desc: 'Clear, open communication throughout the entire recruitment lifecycle.',
+    desc: 'Clear, open communication throughout the entire [recruitment lifecycle](/services).',
     image: TransparencyImg,
     hex: '#5A1040', accent: '#7A1F5C', variant: 'dark',
   },
@@ -52,14 +53,14 @@ const values: Value[] = [
   {
     icon: TrendingUp,
     title: 'Speed',
-    desc: 'Agile delivery of top-tier talent without compromising on quality.',
+    desc: 'Agile delivery of [top-tier talent](/capabilities) without compromising on quality.',
     image: SpeedImg,
     hex: '#5A1040', accent: '#7A1F5C', variant: 'dark',
   },
   {
     icon: Users,
     title: 'Collaboration',
-    desc: 'Working as a seamless extension of your internal HR and technical teams.',
+    desc: 'Working as a seamless extension of your [internal HR and technical teams](/services/onsite-recruitment-services).',
     image: CollaborationImg,
     hex: '#9B3B7A', accent: '#C2185B', variant: 'light',
   },
@@ -145,7 +146,7 @@ export default function CoreValues() {
                     />
                   </div>
                   <h3 className="text-sm md:text-base font-bold text-[#1A1A1A] mb-1 leading-snug">{v.title}</h3>
-                  <p className="text-xs text-[#8A8A8A] leading-relaxed px-1">{v.desc}</p>
+                  <p className="text-xs text-[#8A8A8A] leading-relaxed px-1"><RichText text={v.desc} /></p>
                 </div>
               ))}
             </div>
@@ -247,7 +248,7 @@ export default function CoreValues() {
                       <active.icon className="text-white w-6 h-6" strokeWidth={1.5} />
                     </div>
                     <h3 className="text-white text-3xl font-extrabold mb-2 drop-shadow">{active.title}</h3>
-                    <p className="text-white/80 text-base leading-relaxed max-w-md drop-shadow">{active.desc}</p>
+                    <p className="text-white/80 text-base leading-relaxed max-w-md drop-shadow"><RichText text={active.desc} tone="light" /></p>
                   </div>
                 </div>
               </>

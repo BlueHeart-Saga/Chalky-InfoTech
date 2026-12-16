@@ -161,7 +161,7 @@ export default async function IndustryDetailPage({ params }: Props) {
       <section id="cta">
         <CTASection 
           title={`Build Your ${industry.label} Team`}
-          subtitle={`Partner with our ${industry.label.toLowerCase()} specialists to access scalable workforce solutions and exceptional talent tailored to your sector goals.`}
+          subtitle={`Partner with our ${industry.label.toLowerCase()} [specialists](/about) to access [scalable workforce solutions](/services) and [exceptional talent](/capabilities) tailored to your sector goals.`}
           primaryLabel="Contact Our Team"
           primaryHref="/contact"
           secondaryLabel="Talk To Our Team"

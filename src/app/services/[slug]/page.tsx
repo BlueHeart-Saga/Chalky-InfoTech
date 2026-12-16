@@ -13,6 +13,7 @@ import RelatedServices from '@/sections/service-detail/RelatedServices';
 import SectionNavbar from '@/components/SectionNavbar';
 import AnchorJumpLinks from '@/components/AnchorJumpLinks';
 import FAQSchema from '@/components/FAQSchema';
+import { stripLinks } from '@/components/InlineLink';
 
 import { buildPageMetadataWithImage } from '@/lib/seo-images';
 
@@ -79,11 +80,12 @@ export default async function ServiceDetailPage({ params }: Props) {
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
       name: service.label,
-      itemListElement: service.benefits.map((benefit, index) => ({
+      itemListElement: service.benefits.map((benefit) => ({
         '@type': 'Offer',
         itemOffered: {
           '@type': 'Service',
-          name: benefit
+          name: benefit.title,
+          description: stripLinks(benefit.description)
         }
       }))
     }
@@ -155,6 +157,7 @@ export default async function ServiceDetailPage({ params }: Props) {
       <section id="industries"><IndustrySupport
   industries={service.overview.industries}
   serviceLabel={service.label}
+  serviceSlug={service.slug}
   supportHeadingLabel={service.overview.supportHeadingLabel}
   supportTitle={service.overview.supportTitle}
   supportDescription={service.overview.supportDescription}
@@ -166,6 +169,7 @@ export default async function ServiceDetailPage({ params }: Props) {
       <section id="process"><ServiceProcess
   steps={service.process}
   serviceLabel={service.label}
+  serviceSlug={service.slug}
   processHeadingLabel={service.overview.processHeadingLabel}
   processTitle={service.overview.processTitle}
   processDescription={service.overview.processDescription}
@@ -173,6 +177,7 @@ export default async function ServiceDetailPage({ params }: Props) {
       <section id="why-choose">
  <WhyChooseService
   serviceLabel={service.label}
+  serviceSlug={service.slug}
   features={service.features}
   advantageHeadingLabel={service.overview.advantageHeadingLabel}
   advantageTitle={service.overview.advantageTitle}
@@ -191,7 +196,7 @@ export default async function ServiceDetailPage({ params }: Props) {
       <section id="cta">
         <CTASection 
           title={`Scale Your Team with ${service.label} `}
-          subtitle={`Partner with our ${service.label.toLowerCase()} experts to access flexible workforce solutions and top-tier talent tailored to your project needs.`}
+          subtitle={`Partner with our ${service.label.toLowerCase()} experts to access flexible [workforce solutions](/services) and [top-tier talent](/capabilities) tailored to your [project needs](/contact).`}
           primaryLabel="Hire Talent"
           primaryHref="/contact"
           secondaryLabel="Talk To Our Team"

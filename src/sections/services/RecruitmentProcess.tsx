@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import { RECRUITMENT_STEPS } from '@/constants';
 import * as LucideIcons from 'lucide-react';
 import { ChevronRight } from 'lucide-react';
+import { InlineLink } from '@/components/InlineLink';
 
 export default function RecruitmentProcess() {
   return (
@@ -17,7 +18,7 @@ export default function RecruitmentProcess() {
             A Seamless <span className="text-[#7A1F5C]">Recruitment Journey</span>
           </h2>
           <p className="text-[#8A8A8A] max-w-2xl mx-auto text-lg leading-relaxed">
-           Our end-to-end recruitment process combines structured talent acquisition with careful evaluation to deliver quality candidates at every stage.
+           Our <InlineLink href="/services/managed-recruitment-services">end-to-end recruitment process</InlineLink> combines structured <InlineLink href="/services/permanent-recruitment-services">talent acquisition</InlineLink> with careful evaluation to deliver <InlineLink href="/jobs">quality candidates</InlineLink> at every stage.
           </p>
         </div>
 

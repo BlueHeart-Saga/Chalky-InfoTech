@@ -128,7 +128,7 @@ hiringSection: {
 intro: {
   label: 'Executive Overview',
   heading: 'Specialist Machine Learning Recruitment Services for UK Businesses',
-  content: "As artificial intelligence and machine learning continue to transform industries, businesses need professionals with the right technical knowledge and practical experience. However, finding candidates with specialised AI and machine learning skills can be challenging.\n\nChalky's Machine Learning Recruitment Services UK help organisations connect with qualified professionals across Artificial Intelligence, Machine Learning, Deep Learning, Generative AI, Large Language Models, Natural Language Processing, and Computer Vision.\n\nWhether you are hiring an individual machine learning engineer, expanding an AI department, or building a specialist technical team, we support your recruitment requirements by identifying candidates whose skills and experience align with your business objectives.",
+  content: "As artificial intelligence and machine learning continue to [transform industries](/industries), businesses need professionals with the right technical knowledge and practical experience. However, finding candidates with specialised AI and machine learning skills can be challenging.\n\nChalky's Machine Learning Recruitment Services UK help organisations connect with [qualified professionals](/services/it-recruitment-services) across Artificial Intelligence, Machine Learning, Deep Learning, Generative AI, Large Language Models, Natural Language Processing, and Computer Vision.\n\nWhether you are hiring an individual [machine learning engineer](/jobs), expanding an AI department, or building a [specialist technical team](/services), we support your [recruitment requirements](/contact) by identifying candidates whose skills and experience align with your business objectives.",
 },
     title: 'AI & Machine Learning Recruitment Services UK',
 
@@ -153,19 +153,19 @@ seoKeywords: [
     subtitle: 'Specialized AI, Deep Learning & LLM Talent',
     icon: 'Cpu ',
     positioning: 'AI & Machine Learning Talent',
-    heroDesc: 'Connect with skilled AI and machine learning professionals through specialist recruitment solutions. Chalky helps UK businesses find experienced talent to support AI projects, machine learning initiatives, and technology team expansion',
+    heroDesc: 'Connect with skilled AI and machine learning professionals through [specialist recruitment solutions](/services/it-recruitment-services). Chalky helps UK businesses find experienced talent to support [AI projects](/insights/case-studies), machine learning initiatives, and [technology team expansion](/services/managed-recruitment-services)',
     
     roles: {
   label: 'Specialized Roles',
   heading: 'AI & Machine Learning Professionals We Recruit',
-  description: 'We help businesses find experienced AI and machine learning professionals for specialist technical positions, permanent opportunities, and contract-based requirements.'
+  description: 'We help businesses find experienced AI and machine learning professionals for [specialist technical positions](/services/it-recruitment-services), [permanent opportunities](/services/permanent-recruitment-services), and [contract-based requirements](/services/contract-recruitment-services).'
 },
 rolesDetailed: [
       { title: 'AI Engineer', focus: 'AI applications & intelligent systems' },
       { title: 'Machine Learning Engineer', focus: 'ML models & production systems' },
       { title: 'Generative AI Engineer', focus: 'GenAI applications & solutions' }, 
       { title: 'LLM Engineer', focus: 'Large language models & AI applications' },
-      { title: 'Data Scientist', focus: 'Predictive analytics & ML' },
+      { title: 'Data Scientist', focus: '[Predictive analytics](/capabilities/data-analytics) & ML' },
       { title: 'NLP Engineer', focus: 'Natural language processing' },
       { title: 'Computer Vision Engineer', focus: 'Image & video intelligence' },
       { title: 'MLOps Engineer', focus: 'AI/ML deployment & infrastructure' },
@@ -174,17 +174,17 @@ rolesDetailed: [
 domainCompetencies: {
   label: 'Domain Competencies',
   heading: 'Specialist Skills Across AI & Machine Learning',
-  description: 'Bring together point-of-sale, e-commerce, inventory and customer data. Create a unified view of business performance to support reporting and demand planning.'
+  description: 'Bring together point-of-sale, [e-commerce](/industries/retail-ecommerce), inventory and [customer data](/capabilities/data-analytics). Create a unified view of business performance to support reporting and demand planning.'
 },
 technologyStack: {
   label: 'Technology Stack',
   heading: 'Technologies Our AI & Machine Learning Professionals Work With',
-  description: 'We source professionals with experience in the programming languages, frameworks, platforms, and tools commonly used across AI and machine learning environments.'
+  description: 'We source professionals with experience in the [programming languages, frameworks, platforms, and tools](/services/it-recruitment-services) commonly used across AI and machine learning environments.'
 },
 businessImpact: {
   label: 'Real-World Impact',
   heading: 'Machine Learning Recruitment Across Business Applications',
-  description: 'We help organisations recruit professionals with the skills required to support different AI and machine learning applications.',
+  description: 'We help organisations recruit professionals with the skills required to support different [AI and machine learning applications](/services).',
  items: [
   {
     title: 'Generative AI Recruitment',
@@ -199,7 +199,7 @@ businessImpact: {
   {
     title: 'Intelligent Chatbot & Assistant Recruitment',
     description:
-      'Connect with conversational AI developers and NLP specialists.',
+      'Connect with [conversational AI developers](/capabilities/software-engineering) and NLP specialists.',
   },
   {
     title: 'Recommendation System Recruitment',
@@ -209,7 +209,7 @@ businessImpact: {
   {
     title: 'Predictive Analytics Recruitment',
     description:
-      'Hire data scientists and machine learning engineers with forecasting and predictive modelling expertise.',
+      'Hire [data scientists](/capabilities/data-analytics) and machine learning engineers with forecasting and predictive modelling expertise.',
   },
   {
     title: 'Document Intelligence Recruitment',
@@ -229,12 +229,12 @@ businessImpact: {
   {
     title: 'Enterprise AI Recruitment',
     description:
-      'Identify AI professionals who can support enterprise technology teams and large-scale AI initiatives.',
+      'Identify AI professionals who can support [enterprise technology teams](/capabilities/enterprise-technology) and large-scale AI initiatives.',
   },
   {
     title: 'AI Product Development Recruitment',
     description:
-      'Connect with technical talent experienced in developing and supporting AI-powered products.',
+      'Connect with technical talent experienced in developing and supporting [AI-powered products](/capabilities/product-technology-leadership).',
   },
 ],
 },
@@ -257,14 +257,14 @@ businessImpact: {
       'Computer Vision & OCR', 'Natural Language Processing', 'Enterprise AI Integration', 'AI-Powered Products'
     ],
     whyChooseList: [
-      'Recruitment support focused on AI, machine learning and emerging technology positions.',
+      'Recruitment support focused on AI, machine learning and [emerging technology positions](/jobs).',
       'Connect with professionals across machine learning, deep learning, NLP, computer vision and AI engineering.',
       'We consider the technical skills, experience and responsibilities required for each position.',
       'Identify candidates based on their qualifications, technical capabilities and role suitability.',
-      'Permanent, contract and remote hiring options to support different business requirements.',
+      'Permanent, contract and [remote hiring options](/services/remote-hiring-services) to support different business requirements.',
       'Recruitment assistance for niche technical positions and growing AI teams.',
-      'Access talent across the UK and international recruitment markets, including the EU, US and Asia.',
-      'Build a reliable recruitment partnership to support your organisation\'s changing talent requirements.'
+      'Access talent across the UK and [international recruitment markets](/about), including the EU, US and Asia.',
+      'Build a reliable [recruitment partnership](/services/managed-recruitment-services) to support your organisation\'s changing talent requirements.'
     ],
      features: [
       { title: 'Generative AI & LLM Specialists', desc: 'Engineers experienced in fine-tuning foundation models, RAG pipelines, and enterprise AI integration.' },
@@ -275,7 +275,7 @@ businessImpact: {
   label: 'Our Recruitment Process',
   heading: 'Our Machine Learning Recruitment Process',
   description:
-    'Our structured recruitment approach helps businesses identify, assess and hire suitable AI and machine learning professionals.',
+    'Our [structured recruitment approach](/about) helps businesses identify, assess and hire suitable AI and machine learning professionals.',
   steps: [
     {
       step: '01',
@@ -285,7 +285,7 @@ businessImpact: {
     {
       step: '02',
       name: 'Identify',
-      desc: 'Source suitable AI and machine learning candidates through our recruitment networks and talent search process.',
+      desc: 'Source suitable AI and machine learning candidates through our [recruitment networks](/services/it-recruitment-services) and talent search process.',
     },
     {
       step: '03',
@@ -295,7 +295,7 @@ businessImpact: {
     {
       step: '04',
       name: 'Match',
-      desc: 'Shortlist and present candidates who align with your role requirements, technology environment and team expectations.',
+      desc: 'Shortlist and present candidates who align with your role requirements, [technology environment](/industries/it-technology) and team expectations.',
     },
     {
       step: '05',
@@ -308,26 +308,26 @@ whyChoose: {
   label: 'Why Partner With Chalky',
   heading: 'Your Recruitment Partner for Machine Learning Talent in the UK',
   description:
-    'Finding the right machine learning professionals requires an understanding of both technical roles and business hiring requirements. Chalky combines specialist recruitment knowledge with a practical candidate sourcing approach to support your hiring needs.',
+    'Finding the right machine learning professionals requires an understanding of both technical roles and business hiring requirements. Chalky combines specialist recruitment knowledge with a practical [candidate sourcing approach](/services) to support your hiring needs.',
 },
 hiringSection: {
   label: 'Engagement Solutions',
   heading: 'Flexible Hiring Models for Machine Learning Recruitment',
   description:
-    'Choose a recruitment model that aligns with your business requirements, hiring plans and project timelines.',
+    'Choose a recruitment model that aligns with your business requirements, [hiring plans](/contact) and project timelines.',
    viewAllLabel: 'View All Hiring Solutions',
   viewAllHref: '/services',
 },
 hiringModels: [
   {
     type: 'Permanent Recruitment',
-    description: 'Find long-term AI and machine learning professionals to strengthen your in-house technical teams.',
+    description: 'Find long-term AI and machine learning professionals to strengthen your [in-house technical teams](/services/managed-recruitment-services).',
     icon: 'Users',
     href: '/services/permanent-recruitment-services',
   },
   {
     type: 'Contract Recruitment',
-    description: 'Hire experienced specialists for specific projects, temporary requirements and short-term technical assignments.',
+    description: 'Hire experienced specialists for specific projects, temporary requirements and [short-term technical assignments](/services/temporary-recruitment-services).',
     icon: 'Clock',
     href: '/services/contract-recruitment-services',
   },
@@ -349,7 +349,7 @@ finalCta: {
    badge: "Let's Build Your AI Team",
   title: 'Find the Right Machine Learning Talent for Your Business',
   subtitle:
-    'Looking to hire experienced machine learning professionals in the UK? Chalky helps businesses identify suitable candidates for specialist AI and machine learning roles. \n\n',
+    'Looking to hire experienced [machine learning professionals](/services/it-recruitment-services) in the UK? [Chalky](/about) helps businesses identify suitable candidates for [specialist AI and machine learning roles](/jobs). \n\n',
   primaryLabel: 'Hire Machine Learning Professionals',
   secondaryLabel: 'Talk to Our Team',
 },
@@ -377,7 +377,7 @@ footerNewsletter: {
 intro: {
   label: 'Executive Overview',
   heading: 'Building Skilled Software Engineering Teams for UK Businesses',
-  content: 'Finding experienced software engineering professionals is essential for businesses developing digital products, modernising applications, and managing complex technology environments. However, identifying candidates with the right technical skills and industry experience can be challenging.\n\nChalky\'s Software Engineering Recruitment Services UK help organisations connect with qualified software developers, engineering specialists, technical architects, and development professionals across different technology environments.\n\nFrom individual developer recruitment to building complete engineering teams, we focus on understanding your hiring requirements and identifying candidates whose technical capabilities, experience, and career backgrounds align with your business objectives.',
+  content: 'Finding experienced software engineering professionals is essential for businesses developing [digital products](/services), [modernising applications](/capabilities/enterprise-technology), and managing complex technology environments. However, identifying candidates with the right technical skills and [industry experience](/industries) can be challenging.\n\nChalky\'s Software Engineering Recruitment Services UK help organisations connect with [qualified software developers](/services/it-recruitment-services), engineering specialists, technical architects, and development professionals across different technology environments.\n\nFrom individual developer recruitment to building complete engineering teams, we focus on understanding your hiring requirements and identifying candidates whose [technical capabilities](/capabilities), experience, and career backgrounds align with your business objectives.',
 },
     title: 'Software Engineering Recruitment Services UK',
 
@@ -402,34 +402,34 @@ seoDescription:
     subtitle: 'Full-Stack, Backend & Frontend Developers',
     icon: 'Code2',
     positioning: 'Software Engineering Talent',
-    heroDesc: 'Chalky helps UK businesses find skilled developers, software architects, and engineering specialists to strengthen their technology teams and support business growth.',
+    heroDesc: 'Chalky helps UK businesses find [skilled developers](/services/it-recruitment-services), software architects, and engineering specialists to strengthen their [technology teams](/industries/it-technology) and support [business growth](/insights/client-transformations).',
     
    roles: {
   label: 'Specialized Roles',
   heading: 'Software Engineering Professionals We Recruit',
   description:
-    'We help businesses recruit skilled software developers, architects, and engineering specialists for different technical requirements and development environments.',
+    'We help businesses recruit skilled software developers, architects, and engineering specialists for different [technical requirements](/services/it-recruitment-services) and development environments.',
 },
 
 domainCompetencies: {
   label: 'Domain Competencies',
   heading: 'Specialist Software Engineering Recruitment Expertise',
   description:
-    'Our software engineering recruitment focuses on identifying professionals with practical experience across the key areas of modern software development.',
+    'Our [software engineering recruitment](/services/it-recruitment-services) focuses on identifying professionals with practical experience across the key areas of [modern software development](/insights/blogs).',
 },
 
 technologyStack: {
   label: 'Technology EXPERTISE',
   heading: 'Technology Skills Across Our Software Engineering Talent Network',
   description:
-    'We source software engineering candidates with experience across popular programming languages, frameworks, databases, development tools and cloud platforms.',
+    'We source software engineering candidates with experience across popular programming languages, frameworks, [databases](/capabilities/data-analytics), [development tools](/services/it-recruitment-services) and [cloud platforms](/capabilities/cloud-devops).',
 },
 
 businessImpact: {
   label: 'BUSINESS APPLICATIONS',
   heading: 'Software Engineering Recruitment Across Business Applications',
   description:
-    'We help businesses find engineering professionals with the technical expertise required to develop, maintain and improve software applications across different business environments.',
+    'We help businesses find engineering professionals with the technical expertise required to develop, maintain and improve [software applications](/services) across different business environments.',
   items: [
     {
       title: 'SaaS Product Engineering Recruitment',
@@ -439,7 +439,7 @@ businessImpact: {
     {
       title: 'Enterprise Software Modernisation',
       description:
-        'Recruit developers and software architects who can support application upgrades, legacy system improvements and enterprise technology projects.',
+        'Recruit developers and software architects who can support application upgrades, [legacy system improvements](/capabilities/enterprise-technology) and enterprise technology projects.',
     },
     {
       title: 'Mobile Application Development Recruitment',
@@ -459,32 +459,32 @@ businessImpact: {
     {
       title: 'Cloud-Based Software Development',
       description:
-        'Recruit cloud engineers and software developers experienced in building and maintaining cloud-based applications.',
+        'Recruit [cloud engineers](/capabilities/cloud-devops) and software developers experienced in building and maintaining cloud-based applications.',
     },
     {
       title: 'E-commerce Development',
       description:
-        'Find developers with experience in e-commerce platforms, online stores and payment gateway integrations.',
+        'Find developers with experience in [e-commerce platforms](/industries/retail-ecommerce), online stores and payment gateway integrations.',
     },
     {
       title: 'Software Testing & Quality Assurance',
       description:
-        'Connect with QA engineers and automation specialists who help maintain software quality and application performance.',
+        'Connect with [QA engineers](/capabilities/quality-engineering) and automation specialists who help maintain software quality and application performance.',
     },
   ],
 },
     rolesDetailed: [
       { title: 'Full Stack Developer', focus: 'End-to-end web applications & product delivery' },
       { title: 'Frontend Developer', focus: 'Responsive interfaces & engaging user experiences' },
-      { title: 'Backend Developer', focus: 'Scalable APIs, distributed services & data systems' },
+      { title: 'Backend Developer', focus: 'Scalable APIs, distributed services & [data systems](/capabilities/data-analytics)' },
       { title: 'Software Developer', focus: 'Application architecture & core development' },
       { title: 'Java Developer', focus: 'Enterprise applications, Spring Boot & service development' },
       { title: 'Python Developer', focus: 'Python applications, Django, FastAPI & automation' },
-      { title: '.NET Developer', focus: 'C#, .NET Core & Microsoft technology solutions' },
+      { title: '.NET Developer', focus: 'C#, .NET Core & [Microsoft technology solutions](/capabilities/enterprise-technology)' },
       { title: 'Node.js Developer', focus: 'High-performance JavaScript services & backend APIs' },
       { title: 'React Developer', focus: 'React, Next.js & modern web application development' },
       { title: 'Mobile Application Developer', focus: 'iOS, Android, React Native & Flutter solutions' },
-      { title: 'Technical Lead', focus: 'Engineering leadership, delivery & development standards' },
+      { title: 'Technical Lead', focus: '[Engineering leadership](/capabilities/product-technology-leadership), delivery & development standards' },
       { title: 'Solution Architect', focus: 'Technical design, scalability & solution strategy' }
     ],
     expertiseTags: [
@@ -504,30 +504,30 @@ businessImpact: {
       'API & Integration Engineering', 'E-Commerce Development', 'Fintech & Banking Solutions'
     ],
     whyChooseList: [
-      'Recruitment support focused on software development and technical engineering positions.',
+      'Recruitment support focused on software development and [technical engineering positions](/jobs).',
       'Connect with developers, software architects, engineers and technical specialists across different technology stacks.',
       'We consider programming languages, frameworks, development environments and experience relevant to each position.',
       'Identify suitable candidates based on technical capabilities, professional experience and role requirements.',
-      'Permanent, contract and remote hiring options to support different workforce requirements.',
+      'Permanent, contract and [remote hiring options](/services/remote-hiring-services) to support different workforce requirements.',
       'Recruitment assistance for niche technical positions and challenging engineering vacancies.',
-      'Access software engineering talent across the UK and international recruitment markets, including the EU, US and Asia.',
-      'Build a reliable recruitment partnership to support your organisation\'s ongoing technology hiring needs.'
+      'Access software engineering talent across the UK and [international recruitment markets](/about), including the EU, US and Asia.',
+      'Build a reliable [recruitment partnership](/services/managed-recruitment-services) to support your organisation\'s ongoing technology hiring needs.'
     ],
     recruitmentProcess: {
   label: 'OUR TALENT ACQUISITION APPROACH',
   heading: 'Our Software Engineering Recruitment Process',
   description:
-    'Our structured recruitment process helps businesses identify, evaluate and hire software engineering professionals who match their technical and organisational requirements.',
+    'Our [structured recruitment process](/services) helps businesses identify, evaluate and hire software engineering professionals who match their technical and organisational requirements.',
   steps: [
     {
       step: '01',
       name: 'DISCOVER',
-      desc: 'Understand your technical requirements, job responsibilities, team structure and business objectives.',
+      desc: 'Understand your technical requirements, job responsibilities, [team structure](/services/managed-recruitment-services) and business objectives.',
     },
     {
       step: '02',
       name: 'SOURCE',
-      desc: 'Identify suitable software engineering professionals through our recruitment networks and targeted candidate sourcing.',
+      desc: 'Identify suitable software engineering professionals through our [recruitment networks](/services/it-recruitment-services) and targeted candidate sourcing.',
     },
     {
       step: '03',
@@ -537,7 +537,7 @@ businessImpact: {
     {
       step: '04',
       name: 'SELECT',
-      desc: 'Present qualified candidates who align with your technology stack, project requirements and team expectations.',
+      desc: 'Present qualified candidates who align with your [technology stack](/industries/it-technology), project requirements and team expectations.',
     },
     {
       step: '05',
@@ -550,7 +550,7 @@ businessImpact: {
   label: 'Why Partner With Chalky',
   heading: 'Your Recruitment Partner for Software Engineering Talent in the UK',
   description:
-    'Finding the right software engineering professionals requires an understanding of technical roles, development environments and business requirements. Chalky combines recruitment expertise with a focused candidate sourcing approach to help businesses build capable engineering teams.',
+    'Finding the right software engineering professionals requires an understanding of technical roles, development environments and [business requirements](/services). Chalky combines recruitment expertise with a focused candidate sourcing approach to help businesses build capable engineering teams.',
 },
 hiringSection: {
   label: 'Engagement Solutions',
@@ -564,14 +564,14 @@ hiringModels: [
   {
     type: 'Permanent Recruitment',
     description:
-      'Hire experienced software engineers for long-term positions and build stable development teams that support business growth.',
+      'Hire experienced software engineers for long-term positions and build [stable development teams](/services/managed-recruitment-services) that support business growth.',
     icon: 'Users',
     href: '/services/permanent-recruitment-services',
   },
   {
     type: 'Contract Recruitment',
     description:
-      'Find skilled software engineering professionals for temporary assignments, specific projects and short-term development requirements.',
+      'Find skilled software engineering professionals for [temporary assignments](/services/temporary-recruitment-services), specific projects and short-term development requirements.',
     icon: 'Clock',
     href: '/services/contract-recruitment-services',
   },
@@ -585,7 +585,7 @@ hiringModels: [
   {
     type: 'Executive Search',
     description:
-      'Identify experienced engineering managers, technical directors and senior technology leaders for strategic positions.',
+      'Identify experienced engineering managers, technical directors and [senior technology leaders](/services/executive-recruitment-services) for strategic positions.',
     icon: 'TrendingUp',
     href: '/services',
   },
@@ -599,7 +599,7 @@ hiringModels: [
        badge: "Let's Build Together",
   title: 'Find the Right Software Engineering Talent for Your Business',
   subtitle:
-    '\n\nShare your hiring requirements with our recruitment team, and let us help you identify suitable candidates who can support your technology goals and long-term business growth.',
+    '\n\nShare your [hiring requirements](/contact) with our [recruitment team](/about), and let us help you identify suitable candidates who can support your [technology goals](/insights/client-transformations) and long-term business growth.',
   primaryLabel: 'Hire Software Engineering Professionals',
   secondaryLabel: 'Connect With Our Recruitment Specialists',
 },
@@ -627,7 +627,7 @@ footerNewsletter: {
 intro: {
   label: 'Executive Overview',
   heading: 'Building Skilled Cloud Engineering Teams for UK Businesses ',
-  content: `As businesses increasingly depend on cloud technologies, finding professionals with the right infrastructure, automation and cloud management skills has become essential. However, recruiting experienced cloud engineers and DevOps specialists with the right technical background can be challenging.Chalky's Cloud Engineering Recruitment Services UK help organisations connect with qualified professionals across cloud computing, cloud architecture, DevOps, infrastructure automation, platform engineering and site reliability engineering.Whether you need an AWS engineer, Azure specialist, cloud architect or experienced DevOps professional, we support your recruitment requirements by identifying candidates whose technical expertise and industry experience align with your business needs.`,
+  content: `As businesses increasingly depend on cloud technologies, finding professionals with the right infrastructure, automation and cloud management skills has become essential. However, recruiting experienced [cloud engineers and DevOps specialists](/services/it-recruitment-services) with the right technical background can be challenging.Chalky's [Cloud Engineering Recruitment Services UK](/services) help organisations connect with qualified professionals across cloud computing, cloud architecture, DevOps, infrastructure automation, platform engineering and site reliability engineering.Whether you need an [AWS engineer](/jobs), Azure specialist, cloud architect or experienced DevOps professional, we support your recruitment requirements by identifying candidates whose technical expertise and [industry experience](/industries) align with your business needs.`,
 },
     title: 'Cloud Engineering Recruitment Services UK',
     seoTitle: 'Cloud Engineering Recruitment Services UK',
@@ -650,44 +650,44 @@ seoDescription:
     subtitle: 'Cloud Infrastructure & Automation Experts',
     icon: 'Cloud',
     positioning: 'Cloud & DevOps Talent',
-    heroDesc: 'Chalky helps UK businesses find skilled technical talent to manage cloud environments, strengthen infrastructure and support digital transformation.',
+    heroDesc: 'Chalky helps [UK businesses](/industries) find [skilled technical talent](/services/it-recruitment-services) to manage cloud environments, strengthen infrastructure and support [digital transformation](/insights/client-transformations).',
     
     roles: {
   label: 'Specialized Roles',
   heading: 'Cloud Engineering & DevOps Professionals We Recruit',
   description:
-    'We help businesses recruit experienced cloud engineers, architects, and infrastructure specialists for different technology environments and project requirements.',
+    'We help businesses recruit experienced cloud engineers, architects, and infrastructure specialists for different [technology environments](/industries/it-technology) and [project requirements](/services/contract-recruitment-services).',
 },
 
 domainCompetencies: {
   label: 'Domain Competencies',
   heading: 'Specialist Cloud Engineering & DevOps Recruitment Expertise',
   description:
-    'Our cloud engineering recruitment focuses on identifying professionals with practical experience across essential cloud and infrastructure disciplines.',
+    'Our [cloud engineering recruitment](/services/it-recruitment-services) focuses on identifying professionals with practical experience across essential cloud and infrastructure disciplines.',
 },
 
 technologyStack: {
   label: 'Technology Stack',
   heading: 'Technologies Across Our Cloud Engineering Talent Network',
   description:
-    'We source professionals with experience across leading cloud platforms, infrastructure tools, automation technologies and DevOps environments.',
+    'We source professionals with experience across [leading cloud platforms](/industries/it-technology), infrastructure tools, automation technologies and DevOps environments.',
 },
 
 businessImpact: {
   label: 'Real-World APPLICATIONS',
   heading: 'Cloud Engineering Recruitment Across Business Requirements',
   description:
-    'We help businesses find cloud and DevOps professionals with the expertise required to support infrastructure operations, application delivery and cloud transformation initiatives.',
+    'We help businesses find cloud and DevOps professionals with the expertise required to support infrastructure operations, [application delivery](/capabilities/software-engineering) and [cloud transformation initiatives](/insights/client-transformations).',
  items: [
     {
       title: 'Cloud Migration & Modernisation Recruitment',
       description:
-        'Find cloud engineers and architects experienced in migrating applications, workloads and infrastructure to modern cloud environments.',
+        'Find cloud engineers and architects experienced in [migrating applications](/capabilities/enterprise-technology), workloads and infrastructure to modern cloud environments.',
     },
     {
       title: 'DevOps & CI/CD Recruitment',
       description:
-        'Recruit DevOps specialists who can support automated development workflows, deployment pipelines and release management.',
+        'Recruit DevOps specialists who can support automated development workflows, deployment pipelines and [release management](/capabilities/quality-engineering).',
     },
     {
       title: 'Kubernetes & Container Engineering',
@@ -710,7 +710,7 @@ businessImpact: {
       { title: 'GCP Cloud Engineer', focus: 'Google Cloud infrastructure & platform services' },
       { title: 'Kubernetes Specialist', focus: 'Container orchestration & cloud-native platforms' },
       { title: 'Site Reliability Specialist', focus: 'Platform resilience, SLIs/SLOs & performance monitoring' },
-      { title: 'Platform Engineer', focus: 'Developer platforms, automation & engineering tools' },
+      { title: 'Platform Engineer', focus: '[Developer platforms](/capabilities/software-engineering), automation & engineering tools' },
       { title: 'Infrastructure Engineer', focus: 'Infrastructure as code, Terraform & network automation' }
     ],
     expertiseTags: [
@@ -731,7 +731,7 @@ businessImpact: {
     ],
     whyChooseList: [
       'Recruitment support focused on cloud computing, infrastructure and DevOps positions.',
-      'Connect with experienced AWS, Azure, GCP and cloud infrastructure specialists.',
+      'Connect with experienced AWS, Azure, GCP and [cloud infrastructure specialists](/jobs).',
       'We consider relevant cloud platforms, automation tools, container technologies and infrastructure skills when identifying candidates.',
       'Identify professionals based on their technical knowledge, certifications, experience and role requirements.'
     ],
@@ -739,17 +739,17 @@ businessImpact: {
   label: 'Our Cloud Engineering Recruitment Process',
   heading: 'From Cloud & DevOps Requirements to the Right Professional',
   description:
-    'Our structured recruitment process helps businesses identify, assess and hire cloud engineering professionals who match their technical requirements and organisational goals.',
+    'Our [structured recruitment process](/about) helps businesses identify, assess and hire cloud engineering professionals who match their technical requirements and organisational goals.',
   steps: [
     {
       step: '01',
       name: 'Define',
-      desc: 'Understand your cloud environment, technical requirements, team structure and business objectives.',
+      desc: 'Understand your cloud environment, technical requirements, [team structure](/services/managed-recruitment-services) and business objectives.',
     },
     {
       step: '02',
       name: 'Source',
-      desc: 'Identify suitable cloud engineers, DevOps specialists and infrastructure professionals through targeted recruitment and talent sourcing.',
+      desc: 'Identify suitable cloud engineers, DevOps specialists and infrastructure professionals through [targeted recruitment and talent sourcing](/services/it-recruitment-services).',
     },
     {
       step: '03',
@@ -773,7 +773,7 @@ whyChoose: {
   label: 'WHY CHOOSE CHALKY',
   heading: 'Your Recruitment Partner for Cloud Engineering Talent in the UK',
   description:
-    'Recruiting the right cloud engineering professionals requires an understanding of cloud platforms, infrastructure technologies and business requirements. Chalky combines technical role knowledge with focused recruitment expertise to help businesses build capable cloud and DevOps teams.',
+    'Recruiting the right cloud engineering professionals requires an understanding of cloud platforms, infrastructure technologies and [business requirements](/services). Chalky combines technical role knowledge with focused [recruitment expertise](/about) to help businesses build capable cloud and DevOps teams.',
 },
 hiringSection: {
   label: 'Engagement OPTIONS',
@@ -787,28 +787,28 @@ hiringModels: [
   {
     type: 'Permanent Recruitment',
     description:
-      'Hire experienced cloud engineers, DevOps specialists and infrastructure professionals for long-term positions.',
+      'Hire experienced cloud engineers, DevOps specialists and infrastructure professionals for [long-term positions](/services/permanent-recruitment-services).',
     icon: 'Users',
     href: ' /services/permanent-recruitment-services',
   },
   {
     type: 'Contract Recruitment',
     description:
-      'Find specialist cloud professionals for infrastructure projects, cloud migration assignments and short-term technical requirements.',
+      'Find specialist cloud professionals for infrastructure projects, cloud migration assignments and [short-term technical requirements](/services/contract-recruitment-services).',
     icon: 'Clock',
     href: '/services/contract-recruitment-services',
   },
   {
     type: 'Remote Recruitment',
     description:
-      'Connect with skilled cloud engineering professionals who can support your technology operations through flexible remote working arrangements.',
+      'Connect with skilled cloud engineering professionals who can support your technology operations through [flexible remote working arrangements](/services/remote-hiring-services).',
     icon: 'Globe',
     href: '/services/remote-hiring-services',
   },
   {
     type: 'Executive Search',
     description:
-      'Identify experienced cloud architects, engineering managers and senior technology leaders for critical leadership positions.',
+      'Identify experienced cloud architects, engineering managers and [senior technology leaders](/services/executive-recruitment-services) for critical leadership positions.',
     icon: 'TrendingUp',
     href: '/services',
   },
@@ -818,7 +818,7 @@ finalCta: {
    badge: "Let's Build Your Team",
   title: 'Find the Right Cloud Engineering Talent for Your Business ',
   subtitle:
-    `Share your hiring requirements with our recruitment team, and let us help you find the right professionals to support your cloud transformation, infrastructure operations and long-term business goals.`,
+    `Share your [hiring requirements](/contact) with our [recruitment team](/about), and let us help you find the right professionals to support your [cloud transformation](/insights/client-transformations), infrastructure operations and long-term business goals.`,
   primaryLabel: 'Hire Cloud & DevOps Talent',
   secondaryLabel: 'Talk to Our Recruitment Team',
 },
@@ -851,10 +851,10 @@ footerNewsletter: {
 intro: {
   label: 'Executive Overview',
   heading: 'Building Skilled Data & Analytics Teams for UK Businesses',
-  content: `Data plays an important role in business planning, performance measurement and strategic decision-making. Finding professionals who can manage complex datasets, develop analytical solutions and translate information into meaningful insights is essential for organisations. 
+  content: `Data plays an important role in business planning, performance measurement and [strategic decision-making](/insights/case-studies). Finding professionals who can manage complex datasets, develop analytical solutions and translate information into meaningful insights is essential for organisations. 
 
-Chalky's Data Analytics Recruitment Services UK help businesses connect with qualified professionals across data analytics, data engineering, data science, business intelligence, data architecture and database management. 
-\n\n We support your hiring requirements by identifying candidates whose technical skills, industry experience and professional background align with your business objectives.`,
+Chalky's [Data Analytics Recruitment Services UK](/services) help businesses connect with [qualified professionals](/industries/it-technology) across data analytics, data engineering, [data science](/capabilities/ai-machine-learning), business intelligence, data architecture and database management. 
+\n\n We support your hiring requirements by identifying candidates whose technical skills, [industry experience](/industries) and professional background align with your business objectives.`,
 },
     title: 'Data Analytics Recruitment Services UK',
     seoTitle: 'Data Analytics Recruitment Services UK',
@@ -878,34 +878,34 @@ seoDescription:
     icon: 'Database',
     positioning: 'Data & Analytics Talent',
    
-    heroDesc: 'Chalky helps UK businesses find skilled data and analytics talent to strengthen their teams, improve data management and support informed business decisions.',
+    heroDesc: 'Chalky helps [UK businesses](/industries) find [skilled data and analytics talent](/services/it-recruitment-services) to strengthen their teams, improve data management and support [informed business decisions](/insights/blogs).',
     
    roles: {
   label: 'Specialized Roles',
   heading: 'Data & Analytics Professionals We Recruit',
   description:
-    'We help businesses find experienced data professionals, analysts, engineers and technical specialists for different business and technology requirements.',
+    'We help businesses find experienced data professionals, analysts, engineers and technical specialists for different business and [technology requirements](/industries/it-technology).',
 },
 
 domainCompetencies: {
   label: 'Domain Competencies',
   heading: 'Specialist Data & Analytics Recruitment Expertise',
   description:
-    'Our data and analytics recruitment focuses on identifying professionals with practical experience across key data disciplines.',
+    'Our [data and analytics recruitment](/services/it-recruitment-services) focuses on identifying professionals with practical experience across key data disciplines.',
 },
 
 technologyStack: {
   label: 'Technology Stack',
   heading: 'Technologies Across Our Data & Analytics Talent Network',
   description:
-    'We source professionals with experience across leading data platforms, analytics tools, programming languages and business intelligence technologies.',
+    'We source professionals with experience across leading data platforms, analytics tools, [programming languages](/capabilities/software-engineering) and business intelligence technologies.',
 },
 
 businessImpact: {
   label: 'REAL-WORLD IMPACT',
   heading: 'Data & Analytics Recruitment Across Business Requirements',
   description:
-    'We help organisations recruit data professionals with the expertise required to manage information, improve reporting and support data-driven business operations.',
+    'We help organisations recruit data professionals with the expertise required to [manage information](/capabilities/enterprise-technology), improve reporting and support [data-driven business operations](/insights/case-studies).',
   items: [
     {
       title: 'Scalable Data Infrastructure Buildout',
@@ -932,14 +932,14 @@ businessImpact: {
     rolesDetailed: [
       { title: 'Data Engineer', focus: 'Build and maintain scalable data pipelines' },
       { title: 'Data Analyst', focus: 'Deliver insights through business and data analysis' },
-      { title: 'Data Scientist', focus: 'Develop predictive models and intelligent solutions' },
+      { title: 'Data Scientist', focus: 'Develop [predictive models](/capabilities/ai-machine-learning) and intelligent solutions' },
       { title: 'BI Developer', focus: 'Create dashboards, reports and data visualisations' },
       { title: 'Analytics Engineer', focus: 'Transform and structure data for modern analytics' },
       { title: 'Big Data Engineer', focus: ' Manage large-scale data processing and platforms' },
       { title: 'Data Architect', focus: ' Design scalable enterprise data architectures' },
       { title: 'ETL Developer', focus: 'Develop reliable data integration and transformation pipelines' },
-      { title: 'Database Administrator', focus: 'Ensure database security, reliability and performance' },
-      { title: 'Data Governance Specialist', focus: 'Maintain data quality, compliance and governance standards' }
+      { title: 'Database Administrator', focus: 'Ensure [database security](/capabilities/cybersecurity), reliability and performance' },
+      { title: 'Data Governance Specialist', focus: 'Maintain [data quality](/capabilities/quality-engineering), compliance and governance standards' }
     ],
     expertiseTags: [
       'Data Platform Engineering', 'Real-Time Data Processing', 'Data Integration & Transformation',
@@ -957,15 +957,15 @@ businessImpact: {
       'Personalized Marketing & Retention Analytics', 'Live Data Ingestion & Processing'
     ],
     whyChooseList: [
-      'Recruitment support focused on data analytics, data engineering, business intelligence and data science positions.',
+      'Recruitment support focused on data analytics, data engineering, business intelligence and [data science positions](/jobs).',
       'Connect with experienced data analysts, engineers, architects and analytics specialists',
-      `We consider candidates' experience with SQL, Python, data platforms, reporting tools and analytics technologies.`
+      `We consider candidates' experience with SQL, [Python](/capabilities/software-engineering), data platforms, reporting tools and analytics technologies.`
     ],
     recruitmentProcess: {
   label: 'Our Recruitment Process',
   heading: 'Our Data Analytics Recruitment Process',
   description:
-    'Our structured recruitment approach helps businesses identify, assess and hire suitable data and analytics professionals based on their technical and organisational requirements.',
+    'Our [structured recruitment approach](/about) helps businesses identify, assess and hire suitable data and analytics professionals based on their technical and organisational requirements.',
   steps: [
     {
       step: '01',
@@ -975,7 +975,7 @@ businessImpact: {
     {
       step: '02',
       name: 'Source',
-      desc: 'Identify suitable data analysts, engineers, scientists and analytics specialists through targeted recruitment and talent sourcing.',
+      desc: 'Identify suitable data analysts, engineers, scientists and analytics specialists through [targeted recruitment and talent sourcing](/services/it-recruitment-services).',
     },
     {
       step: '03',
@@ -985,7 +985,7 @@ businessImpact: {
     {
       step: '04',
       name: 'Select',
-      desc: 'Present shortlisted candidates whose expertise matches your technology stack, business requirements and team expectations.',
+      desc: 'Present shortlisted candidates whose expertise matches your [technology stack](/industries/it-technology), business requirements and team expectations.',
     },
     {
       step: '05',
@@ -999,7 +999,7 @@ whyChoose: {
   label: 'Why Partner With Chalky',
   heading: 'Your Recruitment Partner for Data & Analytics Talent in the UK',
   description:
-    'Finding the right data professionals requires an understanding of analytical tools, data technologies and business requirements. Chalky combines specialist recruitment knowledge with a focused candidate sourcing approach to help organisations build capable data and analytics teams.',
+    'Finding the right data professionals requires an understanding of analytical tools, data technologies and business requirements. Chalky combines [specialist recruitment knowledge](/about) with a focused [candidate sourcing approach](/services) to help organisations build capable data and analytics teams.',
 },
 hiringSection: {
   label: 'TALENT ENGAGEMENT OPTIONS',
@@ -1013,28 +1013,28 @@ hiringModels: [
   {
     type: 'Permanent Recruitment',
     description:
-      'Hire experienced data analysts, engineers and analytics professionals for long-term positions and strengthen your in-house teams.',
+      'Hire experienced data analysts, engineers and analytics professionals for [long-term positions](/services/permanent-recruitment-services) and strengthen your in-house teams.',
     icon: 'Users',
     href: '/services/permanent-recruitment-services',
   },
   {
     type: 'Contract Recruitment',
     description:
-      'Find specialist data professionals for temporary assignments, defined projects and short-term technical requirements.',
+      'Find specialist data professionals for temporary assignments, defined projects and [short-term technical requirements](/services/contract-recruitment-services).',
     icon: 'Clock',
     href: '/services/contract-recruitment-services',
   },
   {
     type: 'Remote Recruitment',
     description:
-      'Connect with skilled data and analytics professionals across different locations through flexible remote hiring.',
+      'Connect with skilled data and analytics professionals across different locations through [flexible remote hiring](/services/remote-hiring-services).',
     icon: 'Globe',
     href: '/services/remote-hiring-services',
   },
   {
     type: 'Executive Search',
     description:
-      'Identify experienced data leaders, analytics managers and senior technology professionals for strategic positions.',
+      'Identify experienced data leaders, analytics managers and [senior technology professionals](/services/executive-recruitment-services) for strategic positions.',
     icon: 'TrendingUp',
     href: '/services',
   },
@@ -1044,7 +1044,7 @@ finalCta: {
    badge: "Let's work together",
   title: 'Find the Right Data & Analytics Talent for Your Business',
   subtitle:
-    `Share your hiring requirements with our recruitment team, and let us help you find suitable professionals who can strengthen your data capabilities and support your business objectives. `,
+    `Share your [hiring requirements](/contact) with our [recruitment team](/about), and let us help you find suitable professionals who can strengthen your data capabilities and support your [business objectives](/insights/client-transformations). `,
   primaryLabel: 'Find Data & Analytics Talent ',
   secondaryLabel: 'Connect With Our Hiring Specialists',
 },
@@ -1077,8 +1077,8 @@ footerNewsletter: {
 intro: {
   label: 'Executive Overview',
   heading: 'Building Strong Cybersecurity Teams for UK Businesses ',
-  content: `As cyber threats continue to evolve, businesses need experienced professionals who can protect digital assets, manage security risks and maintain reliable information security practices. However, finding candidates with the right technical expertise, certifications and industry experience can be challenging. 
-\n\nChalky's Cybersecurity Recruitment Services UK help organisations connect with qualified professionals across cyber defence, security operations, penetration testing, cloud security, application security and information security management. 
+  content: `As cyber threats continue to evolve, businesses need experienced professionals who can protect digital assets, manage security risks and maintain reliable information security practices. However, finding candidates with the right technical expertise, certifications and [industry experience](/industries) can be challenging. 
+\n\nChalky's [Cybersecurity Recruitment Services UK](/services) help organisations connect with [qualified professionals](/industries/it-technology) across cyber defence, security operations, penetration testing, [cloud security](/capabilities/cloud-devops), [application security](/capabilities/software-engineering) and information security management. 
 \n\nWe support your hiring requirements by identifying candidates whose technical skills, professional experience and security knowledge align with your business needs.`,
 },
     title: 'Cybersecurity Recruitment Services UK',
@@ -1104,27 +1104,27 @@ seoKeywords: [
     icon: 'ShieldCheck',
     positioning: 'Cybersecurity Talent',
    
-    heroDesc: 'Chalky helps UK businesses find skilled security professionals to strengthen cyber defence, protect critical systems and manage evolving security risks.',
+    heroDesc: 'Chalky helps [UK businesses](/industries) find [skilled security professionals](/services/it-recruitment-services) to strengthen cyber defence, protect critical systems and manage [evolving security risks](/insights/blogs).',
    
     roles: {
   label: 'Specialized Roles',
   heading: 'Cybersecurity Professionals We Recruit',
   description:
-    'We help businesses find experienced cybersecurity engineers, analysts, architects and information security specialists for different security environments and organisational requirements.',
+    'We help businesses find experienced cybersecurity engineers, analysts, architects and information security specialists for different security environments and [organisational requirements](/services).',
 },
 
 domainCompetencies: {
   label: 'Domain Competencies',
   heading: 'Specialist Cybersecurity Recruitment Expertise',
   description:
-    'Our cybersecurity recruitment focuses on identifying professionals with practical experience across essential security disciplines.',
+    'Our [cybersecurity recruitment](/services/it-recruitment-services) focuses on identifying professionals with practical experience across essential security disciplines.',
 },
 
 technologyStack: {
   label: 'Technology EXPERTISE',
   heading: 'Technologies Across Our Cybersecurity Talent Network',
   description:
-    'We source professionals with experience across leading cybersecurity platforms, security tools and enterprise protection technologies.',
+    'We source professionals with experience across leading cybersecurity platforms, security tools and [enterprise protection technologies](/capabilities/enterprise-technology).',
 },
 
 businessImpact: {
@@ -1146,12 +1146,12 @@ businessImpact: {
     {
       title: 'Cloud Security Enhancement',
       description:
-        'Qualified cybersecurity talent ready to improve cloud protection and reduce security risks.',
+        'Qualified cybersecurity talent ready to improve [cloud protection](/capabilities/cloud-devops) and reduce security risks.',
     },
     {
       title: 'DevSecOps Pipeline Integration',
       description:
-        'Specialized talent ready to embed security into development workflows and strengthen application delivery.',
+        'Specialized talent ready to embed security into [development workflows](/capabilities/software-engineering) and strengthen [application delivery](/capabilities/quality-engineering).',
     },
   ],
 },
@@ -1159,13 +1159,13 @@ businessImpact: {
       { title: 'Cybersecurity Specialist', focus: 'Threat protection & network security' },
       { title: 'Information Security Analyst', focus: 'Security monitoring & vulnerability management' },
       { title: 'SOC Specialist', focus: 'Continuous threat detection & incident response' },
-      { title: 'Cloud Security Specialist', focus: 'AWS & Azure security architecture' },
-      { title: 'Application Security Specialist', focus: 'Secure development & application testing' },
+      { title: 'Cloud Security Specialist', focus: '[AWS & Azure](/capabilities/cloud-devops) security architecture' },
+      { title: 'Application Security Specialist', focus: '[Secure development](/capabilities/software-engineering) & application testing' },
       { title: 'Cybersecurity  Architect', focus: 'Enterprise security design & Zero Trust strategy' },
       { title: 'Penetration Testing Specialist', focus: 'Ethical hacking & security assessments' },
       { title: 'GRC Specialist', focus: 'Security governance, risk & compliance' },
       { title: 'Identity & Access Engineer', focus: 'Identity management, access control & SSO' },
-      { title: 'Information Security Manager', focus: 'Security strategy & CISO-level leadership' }
+      { title: 'Information Security Manager', focus: 'Security strategy & [CISO-level leadership](/services/executive-recruitment-services)' }
     ],
     expertiseTags: [
       'Zero Trust Security Architecture', 'Security Operations & Monitoring', 'Offensive Security Testing',
@@ -1184,15 +1184,15 @@ businessImpact: {
     ],
     whyChooseList: [
       'Recruitment support focused on cyber defence, information security and enterprise security positions.',
-      'Connect with experienced security engineers, SOC analysts, penetration testers and information security specialists.',
-      `We consider candidates' experience with SIEM, endpoint protection, cloud security and vulnerability management platforms.`,
+      'Connect with experienced security engineers, SOC analysts, [penetration testers](/jobs) and information security specialists.',
+      `We consider candidates' experience with SIEM, endpoint protection, [cloud security](/capabilities/cloud-devops) and vulnerability management platforms.`,
       'Identify suitable professionals based on technical skills, certifications, industry experience and role requirements.'
     ],
     recruitmentProcess: {
   label: 'Our Recruitment Process',
   heading: 'Our Cybersecurity Recruitment Process',
   description:
-    'Our structured recruitment process helps businesses identify, assess and hire cybersecurity professionals who match their security requirements and organisational objectives.',
+    'Our [structured recruitment process](/about) helps businesses identify, assess and hire cybersecurity professionals who match their security requirements and organisational objectives.',
   steps: [
     {
       step: '01',
@@ -1202,7 +1202,7 @@ businessImpact: {
     {
       step: '02',
       name: 'Source',
-      desc: 'Identify suitable cybersecurity engineers, analysts and specialists through targeted recruitment and talent sourcing.',
+      desc: 'Identify suitable cybersecurity engineers, analysts and specialists through [targeted recruitment and talent sourcing](/services/it-recruitment-services).',
     },
     {
       step: '03',
@@ -1212,7 +1212,7 @@ businessImpact: {
     {
       step: '04',
       name: 'Recommend',
-      desc: 'Present shortlisted candidates whose expertise aligns with your security environment, technology requirements and team expectations.',
+      desc: 'Present shortlisted candidates whose expertise aligns with your security environment, [technology requirements](/industries/it-technology) and team expectations.',
     },
     {
       step: '05',
@@ -1226,7 +1226,7 @@ whyChoose: {
   label: 'WHY CHOOSE CHALKY',
   heading: 'Your Recruitment Partner for Cybersecurity Talent in the UK.',
   description:
-    'Recruiting cybersecurity professionals requires an understanding of security technologies, industry standards and evolving threat environments. Chalky combines specialist recruitment knowledge with a focused candidate sourcing approach to help businesses build capable security teams.',
+    'Recruiting cybersecurity professionals requires an understanding of security technologies, [industry standards](/industries) and evolving threat environments. Chalky combines specialist recruitment knowledge with a focused [candidate sourcing approach](/services) to help businesses build capable security teams.',
 },
 hiringSection: {
   label: 'Engagement OPTIONS',
@@ -1240,28 +1240,28 @@ hiringModels: [
   {
     type: 'Permanent Recruitment',
     description:
-      'Hire experienced cybersecurity professionals for long-term positions and build dedicated security teams.',
+      'Hire experienced cybersecurity professionals for [long-term positions](/services/permanent-recruitment-services) and build dedicated security teams.',
     icon: 'Users',
     href: '/services/permanent-recruitment-services',
   },
   {
     type: 'Contract Recruitment',
     description:
-      'Find specialist security professionals for temporary assignments, security projects and urgent technical requirements.',
+      'Find specialist security professionals for temporary assignments, security projects and [urgent technical requirements](/services/contract-recruitment-services).',
     icon: 'Clock',
     href: '/services/contract-recruitment-services',
   },
   {
     type: 'Remote Recruitment',
     description:
-      'Connect with skilled cybersecurity professionals across different locations through flexible remote hiring.',
+      'Connect with skilled cybersecurity professionals across different locations through [flexible remote hiring](/services/remote-hiring-services).',
     icon: 'Globe',
     href: '/services/remote-hiring-services',
   },
   {
     type: 'Executive Search',
     description:
-      'Identify experienced CISOs, cybersecurity directors, security managers and senior information security leaders for strategic positions.',
+      'Identify experienced CISOs, cybersecurity directors, security managers and [senior information security leaders](/services/executive-recruitment-services) for strategic positions.',
     icon: 'TrendingUp',
     href: '/services',
   },
@@ -1271,7 +1271,7 @@ finalCta: {
    badge: "Let's Build Your Team",
   title: 'Find the Right Cybersecurity Talent for Your Business',
   subtitle:
-    `Share your hiring requirements with our recruitment team, and let us help you identify suitable professionals who can strengthen your security capabilities and support your business protection goals.`,
+    `Share your [hiring requirements](/contact) with our [recruitment team](/about), and let us help you identify suitable professionals who can strengthen your [security capabilities](/capabilities) and support your business protection goals.`,
   primaryLabel: 'Find Cybersecurity Professionals',
   secondaryLabel: 'Connect With Our Recruitment Specialists',
 },
@@ -1304,11 +1304,11 @@ footerNewsletter: {
 intro: {
   label: 'Executive Overview',
   heading: 'Building Skilled Enterprise Technology Teams for UK Businesses',
-  content: `Enterprise technology plays an important role in managing business operations, integrating systems and supporting digital transformation. Finding professionals with the right platform knowledge, technical expertise and implementation experience can be challenging. 
+  content: `Enterprise technology plays an important role in managing [business operations](/industries), integrating systems and supporting digital transformation. Finding professionals with the right platform knowledge, technical expertise and implementation experience can be challenging. 
 
-Chalky's Enterprise Technology Recruitment Services UK help organisations connect with qualified professionals across SAP, Salesforce, MuleSoft, Workday, enterprise resource planning (ERP), customer relationship management (CRM) and enterprise systems integration. 
+Chalky's [Enterprise Technology Recruitment Services UK](/services) help organisations connect with [qualified professionals](/industries/it-technology) across SAP, Salesforce, MuleSoft, Workday, enterprise resource planning (ERP), customer relationship management (CRM) and enterprise systems integration. 
 
-Whether you need an SAP consultant, Salesforce developer, enterprise architect or integration specialist, we support your hiring requirements by identifying candidates whose technical capabilities, professional experience and platform knowledge align with your business objectives.`
+Whether you need an SAP consultant, [Salesforce developer](/jobs), enterprise architect or integration specialist, we support your [hiring requirements](/contact) by identifying candidates whose technical capabilities, professional experience and platform knowledge align with your business objectives.`
 },
     title: 'Enterprise Technology Recruitment Services UK ',
     seoTitle: 'Enterprise Technology Recruitment Services UK',
@@ -1333,34 +1333,34 @@ seoKeywords: [
     icon: 'Building2',
     positioning: 'Enterprise Technology Talent',
    
-    heroDesc: 'Chalky helps UK businesses find skilled professionals to support enterprise systems, technology modernisation, software integration and digital transformation initiatives.',
+    heroDesc: 'Chalky helps UK businesses find [skilled professionals](/services/it-recruitment-services) to support enterprise systems, technology modernisation, [software integration](/capabilities/software-engineering) and [digital transformation initiatives](/insights/client-transformations).',
    
     roles: {
   label: 'Specialized Roles',
   heading: 'Enterprise Technology Professionals We Recruit',
   description:
-    'We help businesses recruit experienced enterprise consultants, developers, architects and technical specialists for different platforms and business technology requirements.',
+    'We help businesses recruit experienced [enterprise consultants](/services/contract-recruitment-services), developers, architects and technical specialists for different platforms and [business technology requirements](/industries/it-technology).',
 },
 
 domainCompetencies: {
   label: 'Domain Competencies',
   heading: 'Specialist Enterprise Technology Recruitment Expertise',
   description:
-    'Our enterprise technology recruitment focuses on identifying professionals with practical experience across key enterprise technology disciplines.',
+    'Our [enterprise technology recruitment](/services/it-recruitment-services) focuses on identifying professionals with practical experience across key enterprise technology disciplines.',
 },
 
 technologyStack: {
   label: 'TECHNOLOGY EXPERTISE',
   heading: 'Technologies Across Our Enterprise Technology Talent Network',
   description:
-    'We source professionals with experience across leading enterprise platforms, software applications, integration technologies and business systems.',
+    'We source professionals with experience across leading enterprise platforms, [software applications](/capabilities/software-engineering), integration technologies and business systems.',
 },
 
 businessImpact: {
   label: 'REAL-WORLD APPLICATIONS',
   heading: 'Enterprise Technology Recruitment Across Business Requirements',
   description:
-    'We help organisations recruit enterprise technology professionals with the expertise required to manage business platforms, improve system integration and support technology transformation projects.',
+    'We help organisations recruit enterprise technology professionals with the expertise required to manage business platforms, improve system integration and support [technology transformation projects](/insights/client-transformations).',
  items: [
     {
       title: 'SAP & ERP Recruitment',
@@ -1375,12 +1375,12 @@ businessImpact: {
     {
       title: 'Enterprise Integration Recruitment',
       description:
-        'Hire MuleSoft developers and integration engineers experienced in API development, middleware and connecting enterprise applications.',
+        'Hire MuleSoft developers and integration engineers experienced in [API development](/capabilities/software-engineering), middleware and connecting enterprise applications.',
     },
     {
       title: 'Workday Recruitment',
       description:
-        'Find Workday consultants and specialists experienced in HCM, financial management and enterprise HR platforms.',
+        'Find Workday consultants and specialists experienced in HCM, [financial management](/industries/banking-finance) and enterprise HR platforms.',
     },
   ],
 },
@@ -1393,8 +1393,8 @@ businessImpact: {
       { title: 'Customer Technology Consultant', focus: 'CRM deployment & process enhancement' },
       { title: 'Enterprise Systems Consultant', focus: 'ERP transformation & business process strategy' },
       { title: 'Systems Integration Engineer', focus: 'MuleSoft, Kafka & enterprise API integration' },
-      { title: 'API Solutions Developer', focus: 'REST/SOAP services & microservices development' },
-      { title: 'Enterprise Technology Consultant', focus: 'Technology strategy & solution customization' }
+      { title: 'API Solutions Developer', focus: 'REST/SOAP services & [microservices development](/capabilities/software-engineering)' },
+      { title: 'Enterprise Technology Consultant', focus: '[Technology strategy](/capabilities/product-technology-leadership) & solution customization' }
     ],
     expertiseTags: [
       'ERP Transformation', 'CRM Enhancement', 'Enterprise API Connectivity',
@@ -1410,7 +1410,7 @@ businessImpact: {
       'MuleSoft API Gateway Integration', 'Enterprise ERP Deployment'
     ],
     whyChooseList: [
-      'Recruitment support focused on ERP, CRM, enterprise applications and systems integration positions.',
+      'Recruitment support focused on ERP, CRM, enterprise applications and [systems integration positions](/jobs).',
       'Connect with experienced SAP, Salesforce, MuleSoft, Workday and enterprise technology professionals',
       'We consider platform knowledge, implementation experience, technical skills and business system requirements when identifying candidates.',
       'Identify suitable professionals based on technical capabilities, certifications, professional experience and role suitability. '
@@ -1419,7 +1419,7 @@ businessImpact: {
   label: 'OUR TALENT ACQUISITION PROCESS',
   heading: 'Our Enterprise Technology Recruitment Process',
   description:
-    'Our structured recruitment approach helps businesses identify, assess and hire enterprise technology professionals who match their platform requirements and business objectives. ',
+    'Our [structured recruitment approach](/about) helps businesses identify, assess and hire enterprise technology professionals who match their platform requirements and business objectives. ',
   steps: [
     {
       step: '01',
@@ -1429,7 +1429,7 @@ businessImpact: {
     {
       step: '02',
       name: 'Source',
-      desc: 'Identify suitable enterprise technology consultants, developers and specialists through targeted recruitment and talent sourcing.',
+      desc: 'Identify suitable enterprise technology consultants, developers and specialists through [targeted recruitment and talent sourcing](/services/it-recruitment-services).',
     },
     {
       step: '03',
@@ -1439,7 +1439,7 @@ businessImpact: {
     {
       step: '04',
       name: 'Align',
-      desc: 'Present shortlisted professionals whose expertise matches your enterprise systems, technology stack and role requirements.',
+      desc: 'Present shortlisted professionals whose expertise matches your enterprise systems, [technology stack](/industries/it-technology) and role requirements.',
     },
     {
       step: '05',
@@ -1453,7 +1453,7 @@ whyChoose: {
   label: 'WHY CHOOSE CHALKY',
   heading: 'Your Recruitment Partner for Enterprise Technology Talent in the UK',
   description:
-    'Finding the right enterprise technology professionals requires an understanding of business platforms, enterprise applications and complex technology environments. Chalky combines specialist recruitment knowledge with a focused candidate sourcing approach to help businesses build capable enterprise technology teams.',
+    'Finding the right enterprise technology professionals requires an understanding of business platforms, enterprise applications and [complex technology environments](/industries/it-technology). Chalky combines specialist recruitment knowledge with a focused [candidate sourcing approach](/services) to help businesses build capable enterprise technology teams.',
 },
 hiringSection: {
   label: 'ENGAGEMENT OPTIONS',
@@ -1467,28 +1467,28 @@ hiringModels: [
   {
     type: 'Permanent Recruitment',
     description:
-      'Hire experienced enterprise technology consultants, developers and architects for long-term positions and strengthen your internal teams.',
+      'Hire experienced enterprise technology consultants, developers and architects for [long-term positions](/services/permanent-recruitment-services) and strengthen your internal teams.',
     icon: 'Users',
     href: '/services/permanent-recruitment-services',
   },
   {
     type: 'Contract Recruitment',
     description:
-      'Find specialist enterprise technology professionals for implementation projects, system upgrades and short-term technical assignments.',
+      'Find specialist enterprise technology professionals for implementation projects, system upgrades and [short-term technical assignments](/services/contract-recruitment-services).',
     icon: 'Clock',
     href: '/services/contract-recruitment-services',
   },
   {
     type: 'Remote Recruitment',
     description:
-      'Connect with skilled enterprise technology professionals across different locations through flexible remote hiring.',
+      'Connect with skilled enterprise technology professionals across different locations through [flexible remote hiring](/services/remote-hiring-services).',
     icon: 'Globe',
     href: '/services/remote-hiring-services',
   },
   {
     type: 'Executive Search',
     description:
-      'Identify experienced CIOs, CTOs, enterprise architects and senior technology leaders for strategic positions.',
+      'Identify experienced CIOs, CTOs, enterprise architects and [senior technology leaders](/services/executive-recruitment-services) for strategic positions.',
     icon: 'TrendingUp',
     href: '/services',
   },
@@ -1498,7 +1498,7 @@ finalCta: {
    badge: "LET'S CREATE TOGETHER",
   title: 'Find the Right Enterprise Technology Talent for Your Business',
   subtitle:
-    `Share your hiring requirements with our recruitment team, and let us help you find suitable professionals who can support your enterprise systems, technology transformation and long-term business goals.`,
+    `Share your [hiring requirements](/contact) with our [recruitment team](/about), and let us help you find suitable professionals who can support your enterprise systems, [technology transformation](/insights/client-transformations) and long-term business goals.`,
   primaryLabel: 'Recruit Enterprise Technology Professionals',
   secondaryLabel: 'Connect With Our Talent Team',
 },
@@ -1531,9 +1531,9 @@ footerNewsletter: {
 intro: {
   label: 'Executive Overview',
   heading: 'Connecting Businesses with Skilled Quality Engineering Professionals',
-  content: `Software quality plays an important role in delivering reliable applications and digital products. Businesses need experienced testing professionals who can identify issues, improve test coverage, and support development teams throughout the software delivery lifecycle. 
+  content: `Software quality plays an important role in delivering reliable applications and [digital products](/capabilities/product-technology-leadership). Businesses need experienced testing professionals who can identify issues, improve test coverage, and support [development teams](/capabilities/software-engineering) throughout the software delivery lifecycle. 
 
-Chalky helps organisations recruit qualified quality engineering and testing professionals with the technical knowledge and practical experience required for their projects. From manual testing and test automation to performance testing and quality assurance leadership, we connect businesses with suitable talent.`,
+Chalky helps organisations recruit [qualified quality engineering and testing professionals](/industries/it-technology) with the technical knowledge and practical experience required for their projects. From manual testing and test automation to performance testing and [quality assurance leadership](/services/executive-recruitment-services), we connect businesses with suitable talent.`,
 },
     title: 'Quality Engineering Recruitment Services UK',
     seoTitle: 'Quality Engineering Recruitment Services UK',
@@ -1560,39 +1560,39 @@ seoKeywords: [
     icon: 'CheckCircle2',
     positioning: 'Quality Engineering Talent',
     
-    heroDesc: `Chalky's Quality Engineering Recruitment Services UK help businesses find experienced professionals who support software quality, reliable testing, and successful project delivery. `,
+    heroDesc: `Chalky's [Quality Engineering Recruitment Services UK](/services/it-recruitment-services) help businesses find experienced professionals who support software quality, reliable testing, and [successful project delivery](/insights/case-studies). `,
     
     roles: {
   label: 'Specialized Roles',
   heading: 'Quality Assurance & Testing Professionals Available',
   description:
-    'Our Quality Engineering Recruitment Services UK cover a range of technical roles to support different testing requirements and business environments. ',
+    'Our [Quality Engineering Recruitment Services UK](/services) cover a range of technical roles to support different testing requirements and [business environments](/industries). ',
 },
 
 domainCompetencies: {
   label: 'Domain Competencies',
   heading: 'Specialist Quality Assurance & Testing Capabilities',
   description:
-    'We focus on finding candidates with relevant experience across key quality engineering disciplines.',
+    'We focus on [finding candidates](/services/it-recruitment-services) with relevant experience across key quality engineering disciplines.',
 },
 
 technologyStack: {
   label: 'TECHNOLOGY EXPERTISE',
   heading: 'Technology Platforms Our QA Specialists Work With',
   description:
-    'We connect businesses with candidates who have practical experience using widely adopted testing tools, frameworks, and development technologies.',
+    'We connect businesses with candidates who have practical experience using widely adopted testing tools, frameworks, and [development technologies](/capabilities/software-engineering).',
 },
 
 businessImpact: {
   label: 'REAL-WORLD APPLICATIONS',
   heading: 'Quality Engineering & Testing Talent for Diverse Business Needs',
   description:
-    'Chalky helps businesses find QA and testing professionals who can support different software development and quality assurance requirements.',
+    'Chalky helps businesses find QA and testing professionals who can support different [software development](/capabilities/software-engineering) and quality assurance requirements.',
   items: [
     {
       title: 'CI/CD Quality Automation',
       description:
-        'Recruit automation engineers who can develop and maintain test scripts, support automated regression testing, and integrate quality checks into delivery pipelines.',
+        'Recruit [automation engineers](/jobs) who can develop and maintain test scripts, support automated regression testing, and integrate quality checks into [delivery pipelines](/capabilities/cloud-devops).',
     },
     {
       title: 'High-Volume Performance Testing',
@@ -1619,7 +1619,7 @@ businessImpact: {
       { title: 'Quality Assurance Analyst', focus: 'Functional & exploratory test validation' },
       { title: 'API Testing Specialist', focus: 'REST & GraphQL service validation' },
       { title: 'Mobile QA Specialist', focus: 'iOS & Android application testing' },
-      { title: 'Test Solutions Architect', focus: 'Enterprise testing strategy & framework design' },
+      { title: 'Test Solutions Architect', focus: '[Enterprise testing strategy](/capabilities/enterprise-technology) & framework design' },
       { title: 'QA Team Lead', focus: 'Quality team leadership & delivery oversight' }
     ],
     expertiseTags: [
@@ -1637,15 +1637,15 @@ businessImpact: {
     ],
     whyChooseList: [
       'Access professionals experienced in manual testing, automation, performance testing, and software quality assurance.',
-      'Focus on relevant tools, programming languages, testing frameworks, and practical experience.',
-      'Find candidates for individual testing positions as well as wider quality engineering teams.',
-      'Recruit permanent, contract, remote, and senior-level professionals based on your requirements.'
+      'Focus on relevant tools, [programming languages](/capabilities/software-engineering), testing frameworks, and practical experience.',
+      'Find candidates for individual testing positions as well as [wider quality engineering teams](/services/managed-recruitment-services).',
+      'Recruit permanent, contract, remote, and [senior-level professionals](/services/executive-recruitment-services) based on your requirements.'
     ],
     recruitmentProcess: {
   label: 'Our Recruitment Process',
   heading: 'From Quality Engineering Requirements to the Right Hire',
   description:
-    'Our structured recruitment approach helps businesses identify and select quality engineering professionals based on their technical requirements and hiring goals.',
+    'Our [structured recruitment approach](/about) helps businesses identify and select quality engineering professionals based on their technical requirements and hiring goals.',
   steps: [
     {
       step: '01',
@@ -1655,7 +1655,7 @@ businessImpact: {
     {
       step: '02',
       name: 'Source',
-      desc: 'Identify suitable QA engineers, automation specialists, SDETs, and testing professionals through targeted candidate sourcing',
+      desc: 'Identify suitable QA engineers, automation specialists, SDETs, and testing professionals through [targeted candidate sourcing](/services/it-recruitment-services)',
     },
     {
       step: '03',
@@ -1665,7 +1665,7 @@ businessImpact: {
     {
       step: '04',
       name: 'Align',
-      desc: 'Present relevant candidates who match your team structure, project requirements, and business expectations.',
+      desc: 'Present relevant candidates who match your [team structure](/services/managed-recruitment-services), project requirements, and business expectations.',
     },
     {
       step: '05',
@@ -1679,7 +1679,7 @@ whyChoose: {
   label: 'Why Partner With Chalky',
   heading: 'Quality Engineering Recruitment. Matched With the Right Expertise.',
   description:
-    `Finding suitable testing professionals requires an understanding of both technical skills and business requirements. Chalky focuses on connecting organisations with candidates who match their specific quality engineering needs.`,
+    `Finding suitable testing professionals requires an understanding of both technical skills and [business requirements](/services). Chalky focuses on connecting organisations with candidates who match their specific quality engineering needs.`,
 },
 hiringSection: {
   label: 'Engagement Solutions',
@@ -1693,28 +1693,28 @@ hiringModels: [
   {
     type: 'Permanent Recruitment',
     description:
-      'Build your long-term technology team with experienced QA engineers, test automation specialists, SDETs, and quality assurance professionals.',
+      'Build your [long-term technology team](/services/permanent-recruitment-services) with experienced QA engineers, test automation specialists, SDETs, and quality assurance professionals.',
     icon: 'Users',
     href: '/services/permanent-recruitment-services',
   },
   {
     type: 'Contract Recruitment',
     description:
-      'Find contract QA and testing professionals to support project deadlines, temporary workloads, software releases, and specialist testing requirements.',
+      'Find contract QA and testing professionals to support project deadlines, temporary workloads, software releases, and [specialist testing requirements](/services/contract-recruitment-services).',
     icon: 'Clock',
     href: '/services/contract-recruitment-services',
   },
   {
     type: 'Remote Recruitment',
     description:
-      'Access qualified quality engineering professionals from wider talent markets through flexible remote hiring arrangements.',
+      'Access qualified quality engineering professionals from wider talent markets through [flexible remote hiring arrangements](/services/remote-hiring-services).',
     icon: 'Globe',
     href: '/services/remote-hiring-services',
   },
   {
     type: 'Executive Search',
     description:
-      'Recruit experienced QA managers, quality engineering leaders, test directors, and senior technology professionals for strategic positions.',
+      'Recruit experienced QA managers, quality engineering leaders, test directors, and [senior technology professionals](/services/executive-recruitment-services) for strategic positions.',
     icon: 'TrendingUp',
     href: '/services',
   },
@@ -1724,7 +1724,7 @@ finalCta: {
    badge: "Let's Build Your Team",
   title: 'Build Your Quality Engineering & Testing Team with the Right Talent',
   subtitle:
-    'Looking to hire experienced QA engineers, automation testers, or software testing specialists? Tell us about your recruitment requirements, and Chalky will help you connect with professionals whose skills align with your business needs.',
+    'Looking to hire experienced QA engineers, [automation testers](/services/it-recruitment-services), or software testing specialists? Tell us about your [recruitment requirements](/contact), and [Chalky](/about) will help you connect with professionals whose skills align with your business needs.',
   primaryLabel: 'Hire Quality Engineering & Testing Talent',
   secondaryLabel: 'Talk to Our Recruitment Team',
 },
@@ -1757,9 +1757,9 @@ footerNewsletter: {
 intro: {
   label: 'Executive Overview',
   heading: 'Connecting Businesses with Skilled Product Management Professionals',
-  content: `Effective product management requires a combination of strategic thinking, market understanding, communication, and delivery experience. Businesses need professionals who can identify customer requirements, define product priorities, and work with cross-functional teams to bring products to market. 
+  content: `Effective product management requires a combination of strategic thinking, market understanding, communication, and delivery experience. Businesses need professionals who can identify customer requirements, define product priorities, and work with [cross-functional teams](/services/managed-recruitment-services) to bring products to market. 
 
-Chalky helps organisations recruit experienced product management professionals who understand business objectives and technology environments. From product managers and product owners to senior product leaders, we connect businesses with candidates whose experience matches their hiring requirements.`,
+Chalky helps organisations recruit [experienced product management professionals](/industries/it-technology) who understand business objectives and [technology environments](/capabilities). From product managers and product owners to [senior product leaders](/services/executive-recruitment-services), we connect businesses with candidates whose experience matches their hiring requirements.`,
 },
     title: 'Product Management Recruitment Services UK',
     seoTitle: 'Product Management Recruitment Services UK',
@@ -1786,26 +1786,26 @@ seoKeywords: [
     icon: 'Award',
     positioning: 'Technology Leadership Talent',
    
-    heroDesc:`Chalky's Product Management Recruitment Services UK help businesses find skilled candidates who can shape product strategies, manage roadmaps, understand customer needs, and support business growth.`,
+    heroDesc:`Chalky's [Product Management Recruitment Services UK](/services) help businesses find [skilled candidates](/services/permanent-recruitment-services) who can shape product strategies, manage roadmaps, understand customer needs, and support [business growth](/insights/client-transformations).`,
     
     roles: {
   label: 'Specialized Roles',
   heading: 'Product Management Professionals We Recruit',
-  description:'Our Product Management Recruitment Services UK cover a range of roles across digital products, software platforms, enterprise applications, and technology-driven businesses.'
+  description:'Our [Product Management Recruitment Services UK](/services) cover a range of roles across digital products, [software platforms](/capabilities/software-engineering), [enterprise applications](/capabilities/enterprise-technology), and technology-driven businesses.'
 },
 
 domainCompetencies: {
   label: 'Domain Competencies',
   heading: 'Specialist Product Management Capabilities',
   description:
-    'We focus on identifying candidates with relevant experience across essential product management disciplines and business priorities.',
+    'We focus on identifying candidates with relevant experience across essential product management disciplines and [business priorities](/industries).',
 },
 
 technologyStack: {
   label: 'Technology LANDSCAPE',
   heading: 'Technology Environments Our Product Managers Understand ',
   description:
-    'We connect businesses with product management candidates who have experience working across different technology platforms, tools, and development environments.',
+    'We connect businesses with product management candidates who have experience working across different [technology platforms](/industries/it-technology), tools, and [development environments](/capabilities/software-engineering).',
 },
 
 businessImpact: {
@@ -1822,7 +1822,7 @@ businessImpact: {
     {
       title: 'Digital Product Development',
       description:
-        'Find professionals who understand digital platforms, software products, customer requirements, and collaboration with engineering and design teams.',
+        'Find professionals who understand [digital platforms](/industries/media-digital-services), software products, customer requirements, and collaboration with [engineering and design teams](/capabilities/software-engineering).',
     },
     {
       title: 'Product Portfolio Management',
@@ -1832,7 +1832,7 @@ businessImpact: {
     {
       title: 'Product Transformation & Innovation',
       description:
-        'Connect with specialists who can guide product improvements, support new product initiatives, and adapt product strategies to changing market requirements.',
+        'Connect with specialists who can guide product improvements, support new product initiatives, and adapt product strategies to [changing market requirements](/insights/blogs).',
     },
   ],
 },
@@ -1862,26 +1862,26 @@ businessImpact: {
       'Enterprise Agile Adoption', 'Interim & Fractional CTO Support'
     ],
     whyChooseList: [
-      'Access professionals experienced in product management, digital products, technical products, and product leadership.',
-      'Find candidates for product manager, product owner, Head of Product, and senior leadership positions.',
+      'Access professionals experienced in product management, digital products, [technical products](/capabilities/software-engineering), and product leadership.',
+      'Find candidates for product manager, product owner, Head of Product, and [senior leadership positions](/services/executive-recruitment-services).',
       'Evaluate relevant experience, strategic thinking, communication, and product management knowledge.',
-      'Identify candidates with experience relevant to your business sector and technology environment. '
+      'Identify candidates with experience relevant to your [business sector](/industries) and technology environment. '
     ],
     recruitmentProcess: {
   label: 'Our Recruitment Process',
   heading: 'From Product Management Requirements to the Right Hire',
   description:
-    ' Our structured recruitment approach helps businesses identify and appoint product management professionals based on their role requirements and organisational goals.',
+    ' Our [structured recruitment approach](/about) helps businesses identify and appoint product management professionals based on their role requirements and organisational goals.',
   steps: [
     {
       step: '01',
       name: 'Define',
-      desc: 'Understand your product management requirements, business objectives, team structure, and expected experience level.',
+      desc: 'Understand your product management requirements, business objectives, [team structure](/services/managed-recruitment-services), and expected experience level.',
     },
     {
       step: '02',
       name: 'Source',
-      desc: 'Identify suitable product managers, product owners, and senior product leaders through targeted candidate sourcing.',
+      desc: 'Identify suitable product managers, product owners, and senior product leaders through [targeted candidate sourcing](/services/it-recruitment-services).',
     },
     {
       step: '03',
@@ -1905,7 +1905,7 @@ whyChoose: {
   label: 'Why Partner With Chalky',
   heading: 'Product Management Talent. Matched With the Right Expertise.',
   description:
-    'Hiring the right product management professionals requires an understanding of business priorities, product strategy, and technology environments. Chalky focuses on connecting organisations with candidates who match their specific requirements.',
+    'Hiring the right product management professionals requires an understanding of business priorities, product strategy, and [technology environments](/industries/it-technology). Chalky focuses on connecting organisations with candidates who match their specific requirements.',
     
 },
 hiringSection: {
@@ -1920,28 +1920,28 @@ hiringModels: [
   {
     type: 'Permanent Recruitment',
     description:
-      'Build a long-term product team with experienced product managers, product owners, and senior product professionals who can support ongoing business growth.',
+      'Build a [long-term product team](/services/permanent-recruitment-services) with experienced product managers, product owners, and senior product professionals who can support ongoing business growth.',
     icon: 'Users',
     href: '/services/permanent-recruitment-services',
   },
   {
     type: 'Contract Recruitment',
     description:
-      'Hire contract product management professionals to support specific projects, product launches, transformation programmes, and temporary resource requirements.',
+      'Hire contract product management professionals to support specific projects, product launches, transformation programmes, and [temporary resource requirements](/services/temporary-recruitment-services).',
     icon: 'Clock',
     href: '/services/contract-recruitment-services',
   },
   {
     type: 'Remote Recruitment',
     description:
-      'Access qualified product management professionals from wider talent markets through flexible remote hiring arrangements.',
+      'Access qualified product management professionals from wider talent markets through [flexible remote hiring arrangements](/services/remote-hiring-services).',
     icon: 'Globe',
     href: '/services/remote-hiring-services',
   },
   {
     type: 'Executive Search',
     description:
-      'Identify experienced Heads of Product, Product Directors, Chief Product Officers, and other senior leaders for strategic appointments.',
+      'Identify experienced Heads of Product, Product Directors, Chief Product Officers, and other [senior leaders](/services/executive-recruitment-services) for strategic appointments.',
     icon: 'TrendingUp',
     href: '/services',
   },
@@ -1951,7 +1951,7 @@ finalCta: {
    badge: "Let's Build Your AI Team",
   title: 'Build Your Product Management Team with the Right Talent',
   subtitle:
-    'Looking to hire experienced product managers, product owners, or senior product leaders? Share your hiring requirements with Chalky, and we will help you connect with professionals who can support your product strategy and business objectives.',
+    'Looking to hire experienced product managers, product owners, or [senior product leaders](/services/executive-recruitment-services)? Share your [hiring requirements](/contact) with [Chalky](/about), and we will help you connect with professionals who can support your product strategy and business objectives.',
   primaryLabel: 'Hire Product & Technology Leadership Talent',
   secondaryLabel: 'Speak With Our Recruitment Specialists',
 },

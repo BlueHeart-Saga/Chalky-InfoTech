@@ -53,28 +53,72 @@ interface InlineLink {
   contextBefore?: string;
 }
 
-type LinkedHtmlField =
+/**
+ * HTML/text fields from servicesData that get inline links by phrase matching.
+ * The first four render in this component; the rest render in the other service-detail sections
+ * (WhyChooseService, IndustrySupport, ServiceProcess) through LinkedHtml + getServiceFieldLinks.
+ */
+export type LinkedHtmlField =
   | 'whyChooseDescription'
   | 'partnershipDescription'
   | 'bottomAdvantageDescription'
-  | 'bottomOutcomesDescription';
+  | 'bottomOutcomesDescription'
+  | 'advantageDescription'
+  | 'partnerDescription'
+  | 'supportDescription'
+  | 'supportClientDescription'
+  | 'processDescription';
 
 interface ServiceInlineLinks {
   intro?: InlineLink[];
   bullets?: InlineLink[];
+  differentiators?: InlineLink[];
   fields?: Partial<Record<LinkedHtmlField, InlineLink[]>>;
 }
 
-const INLINE_LINK_CLASS = 'text-[#7A1F5C] font-semibold hover:underline transition-all';
+// Same look as <InlineLink> (src/components/InlineLink.tsx): styling lives in globals.css.
+const INLINE_LINK_CLASS = 'inline-link';
+
+/** Links for copy that is identical on several service pages; only phrases present in the text are linked. */
+const DEFAULT_FIELD_LINKS: Partial<Record<LinkedHtmlField, InlineLink[]>> = {
+  supportClientDescription: [
+    { text: 'financial', href: '/industries/banking-finance' },
+    { text: 'technology sectors', href: '/industries/it-technology' },
+  ],
+  processDescription: [
+    { text: 'streamlined methodology', href: '/about' },
+  ],
+  partnerDescription: [
+    { text: 'high-impact hiring strategies', href: '/insights/case-studies' },
+    { text: 'high-impact recruitment strategies', href: '/insights/case-studies' },
+    { text: 'enterprises worldwide', href: '/industries' },
+    { text: 'technical and professional domains', href: '/industries' },
+  ],
+};
 
 const SERVICE_INLINE_LINKS: Record<string, ServiceInlineLinks> = {
   'it-recruitment-services': {
+    intro: [
+      { text: 'verified, skilled IT professionals', href: '/capabilities' },
+    ],
+    differentiators: [
+      { text: 'UK & India registered', href: '/about' },
+    ],
     bullets: [
       { text: 'tech stack', href: '/capabilities/software-engineering' },
     ],
     fields: {
       partnershipDescription: [
         { text: '12+ industries', href: '/industries' },
+      ],
+      advantageDescription: [
+        { text: 'specialized workforce solutions', href: '/services' },
+        { text: 'top-tier talent', href: '/capabilities' },
+      ],
+      supportDescription: [
+        { text: 'seamless workforce management', href: '/services/managed-recruitment-services' },
+        { text: 'across international borders', href: '/services/remote-hiring-services' },
+        { text: 'right technology talent', href: '/capabilities' },
       ],
       bottomAdvantageDescription: [
         { text: 'SaaS startups', href: '/industries/it-technology' },
@@ -90,9 +134,24 @@ const SERVICE_INLINE_LINKS: Record<string, ServiceInlineLinks> = {
     },
   },
   'executive-recruitment-services': {
+    bullets: [
+      { text: 'Strict confidentiality protocols', href: '/privacy-policy' },
+      { text: 'Data-driven evaluation', href: '/insights' },
+    ],
+    differentiators: [
+      { text: 'UK & India registered', href: '/about' },
+    ],
     fields: {
       whyChooseDescription: [
         { text: 'deep industry knowledge', href: '/industries' },
+      ],
+      advantageDescription: [
+        { text: 'tailored workforce solutions', href: '/services' },
+        { text: 'exceptional talent', href: '/capabilities' },
+      ],
+      supportDescription: [
+        { text: 'seamless workforce solutions', href: '/services/managed-recruitment-services' },
+        { text: 'across international borders', href: '/services/remote-hiring-services' },
       ],
       bottomOutcomesDescription: [
         { text: 'recruitment services', href: '/services', contextBefore: 'end-to-end' },
@@ -109,9 +168,24 @@ const SERVICE_INLINE_LINKS: Record<string, ServiceInlineLinks> = {
     },
   },
   'contract-recruitment-services': {
+    bullets: [
+      { text: 'on-site', href: '/services/onsite-recruitment-services' },
+      { text: 'remotely', href: '/services/remote-hiring-services' },
+    ],
+    differentiators: [
+      { text: 'UK & India registered', href: '/about' },
+    ],
     fields: {
       whyChooseDescription: [
         { text: 'deep industry knowledge', href: '/industries' },
+      ],
+      advantageDescription: [
+        { text: 'tailored recruitment solutions', href: '/services' },
+        { text: 'right talent', href: '/capabilities' },
+      ],
+      supportDescription: [
+        { text: 'seamless workforce management', href: '/services/managed-recruitment-services' },
+        { text: 'across international borders', href: '/services/remote-hiring-services' },
       ],
       bottomAdvantageDescription: [
         { text: 'Chalky Infotech', href: '/about' },
@@ -128,9 +202,22 @@ const SERVICE_INLINE_LINKS: Record<string, ServiceInlineLinks> = {
     },
   },
   'permanent-recruitment-services': {
+    intro: [
+      { text: 'data-led talent mapping', href: '/insights' },
+    ],
+    bullets: [
+      { text: 'technical, cultural, and motivational assessment', href: '/capabilities' },
+    ],
+    differentiators: [
+      { text: 'Registered across the UK and India', href: '/about' },
+    ],
     fields: {
       partnershipDescription: [
         { text: '12+ industries', href: '/industries' },
+      ],
+      supportDescription: [
+        { text: 'seamless workforce management', href: '/services/managed-recruitment-services' },
+        { text: 'across international borders', href: '/services/remote-hiring-services' },
       ],
       bottomAdvantageDescription: [
         { text: 'Chalky Infotech', href: '/about' },
@@ -150,7 +237,28 @@ const SERVICE_INLINE_LINKS: Record<string, ServiceInlineLinks> = {
     intro: [
       { text: 'qualified professionals', href: '/industries' },
     ],
+    bullets: [
+      { text: 'Manage contracts', href: '/services/contract-recruitment-services' },
+    ],
     fields: {
+      whyChooseDescription: [
+        { text: 'UK recruitment market', href: '/insights' },
+      ],
+      partnershipDescription: [
+        { text: 'placement coordination', href: '/services/managed-recruitment-services' },
+      ],
+      advantageDescription: [
+        { text: 'flexible workforce solutions', href: '/services' },
+        { text: 'exceptional talent', href: '/capabilities' },
+      ],
+      supportDescription: [
+        { text: 'skilled talent', href: '/capabilities' },
+        { text: 'changing workforce needs', href: '/services/managed-recruitment-services' },
+      ],
+      processDescription: [
+        { text: 'simple recruitment process', href: '/about' },
+        { text: 'clear communication', href: '/contact' },
+      ],
       bottomAdvantageDescription: [
         { text: 'Chalky Infotech', href: '/about' },
         { text: 'SaaS startups', href: '/industries/it-technology' },
@@ -169,7 +277,23 @@ const SERVICE_INLINE_LINKS: Record<string, ServiceInlineLinks> = {
     intro: [
       { text: 'onsite recruitment services', href: '/services' },
     ],
+    bullets: [
+      { text: 'company culture and values', href: '/about' },
+    ],
+    differentiators: [
+      { text: 'Clear recruitment processes that follow UK regulations', href: '/right-to-work' },
+    ],
     fields: {
+      whyChooseDescription: [
+        { text: 'industry knowledge', href: '/industries' },
+      ],
+      advantageDescription: [
+        { text: 'deeper cultural fit', href: '/about' },
+        { text: 'workforce strategy', href: '/services' },
+      ],
+      supportDescription: [
+        { text: 'skilled teams', href: '/capabilities' },
+      ],
       partnershipDescription: [
         { text: 'senior-level appointments', href: '/services/executive-recruitment-services' },
       ],
@@ -183,9 +307,30 @@ const SERVICE_INLINE_LINKS: Record<string, ServiceInlineLinks> = {
     },
   },
   'managed-recruitment-services': {
+    intro: [
+      { text: 'contingent workforce', href: '/services/contract-recruitment-services' },
+    ],
+    bullets: [
+      { text: 'VMS integration', href: '/capabilities/enterprise-technology' },
+      { text: 'Right-to-Work verification', href: '/right-to-work' },
+    ],
+    differentiators: [
+      { text: 'UK and India operations', href: '/about' },
+    ],
     fields: {
       whyChooseDescription: [
         { text: 'multiple industries', href: '/industries' },
+      ],
+      advantageDescription: [
+        { text: 'specialised workforce solutions', href: '/services' },
+        { text: 'top-tier talent', href: '/capabilities' },
+      ],
+      partnerDescription: [
+        { text: 'talent intelligence', href: '/insights' },
+      ],
+      supportDescription: [
+        { text: 'across international borders', href: '/services/remote-hiring-services' },
+        { text: 'local market knowledge', href: '/insights' },
       ],
       bottomAdvantageDescription: [
         { text: 'Chalky Infotech', href: '/about' },
@@ -206,7 +351,20 @@ const SERVICE_INLINE_LINKS: Record<string, ServiceInlineLinks> = {
       { text: 'Remote hiring', href: '/services' },
       { text: 'specialised professionals', href: '/industries' },
     ],
+    bullets: [
+      { text: 'project requirements', href: '/services/contract-recruitment-services' },
+    ],
+    differentiators: [
+      { text: 'Technical and communication evaluation', href: '/capabilities' },
+    ],
     fields: {
+      advantageDescription: [
+        { text: 'distributed teams', href: '/services/managed-recruitment-services' },
+        { text: 'technical capability', href: '/capabilities' },
+      ],
+      supportDescription: [
+        { text: 'seamless workforce management', href: '/services/managed-recruitment-services' },
+      ],
       bottomAdvantageDescription: [
         { text: 'Chalky Infotech', href: '/about' },
         { text: 'global talent sourcing', href: '/industries' },
@@ -288,7 +446,19 @@ function decodeHtmlEntities(text: string): string {
   });
 }
 
-function renderTextWithLinks(
+/**
+ * Inline links for one field of one service page: the page's own links plus the shared defaults,
+ * never linking a service page to itself.
+ */
+export function getServiceFieldLinks(serviceSlug: string | undefined, field: LinkedHtmlField): InlineLink[] {
+  const ownHref = `/services/${serviceSlug}`;
+  return [
+    ...(SERVICE_INLINE_LINKS[serviceSlug || '']?.fields?.[field] ?? []),
+    ...(DEFAULT_FIELD_LINKS[field] ?? []),
+  ].filter((link) => link.href !== ownHref);
+}
+
+export function renderTextWithLinks(
   text: string,
   links: InlineLink[],
   precedingText = '',
@@ -405,19 +575,21 @@ function renderHtmlWithLinks(html: string, links: InlineLink[]): ReactNode {
   return root.children;
 }
 
-function LinkedHtml({
+export function LinkedHtml({
   className,
   html,
   links = [],
+  as: Tag = 'div',
 }: {
   className: string;
   html: string;
   links?: InlineLink[];
+  as?: 'div' | 'p';
 }) {
   return links.length > 0 ? (
-    <div className={className}>{renderHtmlWithLinks(html, links)}</div>
+    <Tag className={className}>{renderHtmlWithLinks(html, links)}</Tag>
   ) : (
-    <div className={className} dangerouslySetInnerHTML={{ __html: html }} />
+    <Tag className={className} dangerouslySetInnerHTML={{ __html: html }} />
   );
 }
 
@@ -469,6 +641,7 @@ export default function ServiceOverview({
   const introLinks = serviceInlineLinks?.intro ?? [];
   const htmlLinks = serviceInlineLinks?.fields ?? {};
   const bulletLinks = serviceInlineLinks?.bullets ?? [];
+  const differentiatorLinks = serviceInlineLinks?.differentiators ?? [];
 
   const {
     headingLabel,
@@ -576,7 +749,7 @@ export default function ServiceOverview({
                   {differentiators.map((d, i) => (
                     <li key={i} className="flex items-start gap-3 text-sm text-[#3A3A3A]">
                       <CheckCircle2 size={14} className="text-[#7A1F5C] mt-0.5 flex-shrink-0" />
-                      {d}
+                      <span>{renderTextWithLinks(d, differentiatorLinks)}</span>
                     </li>
                   ))}
                 </ul>

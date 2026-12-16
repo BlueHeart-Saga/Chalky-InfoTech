@@ -3,7 +3,7 @@
 import { motion } from 'framer-motion';
 import Image from 'next/image';
 import { Star, Hexagon, Triangle, Circle, Square } from 'lucide-react';
-import Link from 'next/link';
+import { InlineLink } from '@/components/InlineLink';
 
 import adv1 from '@/assets/Services/Advantage/1.png';
 import adv2 from '@/assets/Services/Advantage/2.png';
@@ -24,7 +24,7 @@ export default function WhyChooseServices() {
             Why Partner with <span className="text-[#7A1F5C]">Chalky Infotech?</span>
           </h2>
           <p className="text-[#8A8A8A] max-w-2xl mx-auto text-lg leading-relaxed">
-           We combine modern recruitment technology with experienced human expertise to deliver, <Link href="/services" className="text-[#7A1F5C] hover:underline font-semibold">specialist recruitment solutions </Link> built around your <Link href="/about" className="text-[#7A1F5C] hover:underline font-semibold">hiring goals, industry requirements, and workforce needs.</Link>.
+           We combine modern recruitment technology with experienced human expertise to deliver, <InlineLink href="/capabilities">specialist recruitment solutions </InlineLink> built around your <InlineLink href="/about">hiring goals, industry requirements, and workforce needs.</InlineLink>.
           </p>
         </div>
 
@@ -51,7 +51,7 @@ export default function WhyChooseServices() {
             <div className="relative z-10 p-8 h-full flex flex-col">
               <h3 className="text-2xl font-bold mb-3">Global brands</h3>
               <p className="text-white/80 text-sm leading-relaxed max-w-sm">
-                We bring experience across UK and international markets, connecting businesses with skilled professionals across <Link href="/industries/it-technology" className="text-white underline hover:text-[#D14D72] font-semibold">technology</Link>, <Link href="/industries/banking-finance" className="text-white underline hover:text-[#D14D72] font-semibold">finance</Link>, <Link href="/industries/engineering-infrastructure" className="text-white underline hover:text-[#D14D72] font-semibold">engineering</Link>, and <Link href="/industries/healthcare-life-sciences" className="text-white underline hover:text-[#D14D72] font-semibold">healthcare</Link>.
+                We bring experience across UK and international markets, connecting businesses with skilled professionals across <InlineLink tone="light" href="/industries/it-technology">technology</InlineLink>, <InlineLink tone="light" href="/industries/banking-finance">finance</InlineLink>, <InlineLink tone="light" href="/industries/engineering-infrastructure">engineering</InlineLink>, and <InlineLink tone="light" href="/industries/healthcare-life-sciences">healthcare</InlineLink>.
               </p>
               
               <div className="flex flex-wrap items-center gap-4 mt-6 opacity-90">
@@ -85,7 +85,7 @@ export default function WhyChooseServices() {
             <div className="relative z-10 p-8 h-full flex flex-col">
               <h3 className="text-2xl font-bold mb-3">Exceptional standards</h3>
               <p className="text-gray-600 text-sm leading-relaxed max-w-sm">
-               From growing businesses to established enterprises, we maintain a high standard of candidate sourcing, screening, and selection to identify <Link href="/services/executive-recruitment-services" className="text-[#7A1F5C] underline hover:text-[#D14D72] font-semibold">qualified talent that fits your requirements. </Link>.
+               From growing businesses to established enterprises, we maintain a high standard of candidate sourcing, screening, and selection to identify <InlineLink href="/services/executive-recruitment-services">qualified talent that fits your requirements. </InlineLink>.
               </p>
               
               <div className="flex flex-wrap items-center gap-4 mt-6 text-gray-800">
@@ -119,7 +119,7 @@ export default function WhyChooseServices() {
             <div className="relative z-10 p-8 h-full flex flex-col">
               <h3 className="text-2xl font-bold mb-3">High client satisfaction</h3>
               <p className="text-gray-600 text-sm leading-relaxed max-w-sm">
-                Our approach is built around clear communication, reliable recruitment support, and a strong understanding of client needs, creating a smooth and dependable hiring experience. <Link href="/contact" className="text-[#7A1F5C] underline hover:text-[#D14D72] font-semibold">Contact our team</Link> today.
+                Our approach is built around clear communication, reliable recruitment support, and a strong understanding of client needs, creating a smooth and dependable hiring experience. <InlineLink href="/contact">Contact our team</InlineLink> today.
               </p>
               
               <div className="flex flex-col sm:flex-row gap-6 mt-8">
@@ -171,7 +171,7 @@ export default function WhyChooseServices() {
             <div className="relative z-10 p-8 h-full flex flex-col">
               <h3 className="text-2xl font-bold mb-3">Over 40 tech recruiters</h3>
               <p className="text-white/80 text-sm leading-relaxed max-w-sm">
-                We can hire up to 5 developers in the first month and 100 within a year, scaling perfectly to your growth requirements with our <Link href="/services/temporary-recruitment-services" className="text-white underline hover:text-[#D14D72] font-semibold">temporary recruitment</Link> and <Link href="/services/remote-hiring-services" className="text-white underline hover:text-[#D14D72] font-semibold">remote talent models</Link>.
+                We can hire up to 5 developers in the first month and 100 within a year, scaling perfectly to your growth requirements with our <InlineLink tone="light" href="/services/temporary-recruitment-services">temporary recruitment</InlineLink> and <InlineLink tone="light" href="/services/remote-hiring-services">remote talent models</InlineLink>.
               </p>
             </div>
           </motion.div>

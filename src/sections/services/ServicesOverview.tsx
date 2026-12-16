@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import { Target, Users, Zap, BarChart3, ArrowRight } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
+import { InlineLink } from '@/components/InlineLink';
 
 import eco1 from '@/assets/Services/Service-Ecosystem/1.png';
 import eco2 from '@/assets/Services/Service-Ecosystem/2.png';
@@ -60,7 +61,7 @@ export default function ServicesOverview() {
           </div>
           <div className="lg:w-1/2">
             <p className="text-[#8A8A8A] text-lg leading-relaxed border-l-4 border-[#7A1F5C] pl-8">
-              From <Link href="/services/contract-recruitment-services" className="text-[#7A1F5C] hover:underline font-semibold">specialist recruitment</Link> and <Link href="/services/permanent-recruitment-services" className="text-[#7A1F5C] hover:underline font-semibold">permanent staffing </Link> to <Link href="/services/remote-hiring-services" className="text-[#7A1F5C] hover:underline font-semibold">workforce scaling</Link> and <Link href="/services/onsite-recruitment-services" className="text-[#7A1F5C] hover:underline font-semibold">on-site hiring support</Link>, Chalky Infotech is a recruitment company in UK delivering tailored talent solutions for growing businesses..
+              From <InlineLink href="/services/contract-recruitment-services">specialist recruitment</InlineLink> and <InlineLink href="/services/permanent-recruitment-services">permanent staffing </InlineLink> to <InlineLink href="/services/remote-hiring-services">workforce scaling</InlineLink> and <InlineLink href="/services/onsite-recruitment-services">on-site hiring support</InlineLink>, Chalky Infotech is a recruitment company in UK delivering tailored talent solutions for growing businesses..
             </p>
           </div>
         </div>

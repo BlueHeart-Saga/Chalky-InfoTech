@@ -3,6 +3,7 @@
 import { useState, useRef } from 'react';
 import { motion } from 'framer-motion';
 import Link from 'next/link';
+import { InlineLink } from '@/components/InlineLink';
 import {
   MapPin, UploadCloud, CheckCircle2, Trash2, Send,
   Briefcase, Mail as MailIcon, Phone as PhoneIcon, Building2,
@@ -126,8 +127,8 @@ export default function JobsCVUpload() {
             <div className="w-20 h-1.5 bg-[#7A1F5C] rounded-full" />
           </div>
           <p className="text-base sm:text-lg text-gray-700 leading-relaxed max-w-xl font-medium">
-            Submit your CV directly to our global recruitment team. We actively match
-            candidates with unlisted, high-impact opportunities across leading technology and enterprise sectors.
+            Submit your CV directly to our <InlineLink href="/about">global recruitment team</InlineLink>. We actively match
+            candidates with unlisted, high-impact opportunities across leading <InlineLink href="/industries/it-technology">technology</InlineLink> and <InlineLink href="/capabilities/enterprise-technology">enterprise sectors</InlineLink>.
           </p>
         </div>
 
@@ -334,7 +335,7 @@ export default function JobsCVUpload() {
                 1 in 4
               </h2>
               <p className="text-gray-700 text-sm sm:text-base font-semibold max-w-[240px] mx-auto leading-relaxed">
-                CVs submitted by Chalky to clients results in a successful candidate hire.
+                CVs submitted by Chalky to <InlineLink href="/insights/case-studies">clients</InlineLink> results in a successful candidate hire.
               </p>
             </div>
 

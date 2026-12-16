@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 import Image from 'next/image';
+import { RichText } from '@/components/InlineLink';
 
 interface CTASectionProps {
   badge?: string;
@@ -17,7 +18,7 @@ interface CTASectionProps {
 export default function CTASection({
   badge = "Let's Work Together",
   title = "Ready to Build Your Dream Team?",
-  subtitle = "Partner with Chalky Infotech and gain access to elite talent across technology, finance, healthcare and more.",
+  subtitle = "Partner with Chalky Infotech and gain access to elite talent across [technology](/industries/it-technology), [finance](/industries/banking-finance), [healthcare](/industries/healthcare-life-sciences) and [more](/industries).",
   primaryLabel = "Start Hiring Today",
   primaryHref = "/contact",
   secondaryLabel = "Find Jobs",
@@ -57,7 +58,7 @@ export default function CTASection({
           </h2>
 
           <p className="text-[#555555] text-lg leading-relaxed mb-12 max-w-2xl mx-auto font-medium">
-            {subtitle}
+            <RichText text={subtitle} />
           </p>
 
           <div className="flex flex-col sm:flex-row gap-5 justify-center">

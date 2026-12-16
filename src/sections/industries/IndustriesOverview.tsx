@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import { Target, BarChart3, ShieldCheck, Zap, ArrowRight } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
+import { InlineLink } from '@/components/InlineLink';
 
 import insight1 from '@/assets/Industries/Sector-Insights/1.png';
 import insight2 from '@/assets/Industries/Sector-Insights/2.png';
@@ -54,7 +55,7 @@ export default function IndustriesOverview() {
           </div>
           <div className="lg:w-1/2">
             <p className="text-[#8A8A8A] text-lg leading-relaxed border-l-4 border-[#7A1F5C] pl-8">
-              Every sector operates with unique workforce requirements, complex operational challenges, and distinct hiring expectations. At Chalky Infotech, our consultative approach helps organizations secure <Link href="/services" className="text-[#7A1F5C] hover:underline font-semibold">specialized talent</Link> and implement <Link href="/about" className="text-[#7A1F5C] hover:underline font-semibold">agile recruitment strategies</Link> aligned with long-term growth.
+              Every sector operates with unique workforce requirements, <InlineLink href="/insights/case-studies">complex operational challenges</InlineLink>, and distinct hiring expectations. At Chalky Infotech, our consultative approach helps organizations secure <InlineLink href="/services">specialized talent</InlineLink> and implement <InlineLink href="/about">agile recruitment strategies</InlineLink> aligned with <InlineLink href="/insights/client-transformations">long-term growth</InlineLink>.
             </p>
           </div>
         </div>

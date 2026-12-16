@@ -2,27 +2,28 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import TeamGrid from '@/sections/about/TeamGrid';
+import { InlineLink, RichText } from '@/components/InlineLink';
 
 const milestones = [
   {
     year: '2023',
     title: 'Company Founded',
-    desc: 'Chalky Infotech was established by a dynamic and passionate founding team to address evolving technology hiring needs with agility and precision. Built as a modern recruitment startup, we combine industry insight with a hands-on approach to support fast-growing organisations.',
+    desc: 'Chalky Infotech was established by a dynamic and passionate founding team to address evolving [technology hiring needs](/services/it-recruitment-services) with agility and precision. Built as a modern recruitment startup, we combine industry insight with a hands-on approach to support fast-growing organisations.',
   },
   {
     year: '2024',
     title: 'Global Expansion',
-    desc: 'As part of our growth journey, we expanded our presence across key European and Asian markets. This strategic move reflects our commitment to supporting clients and talent across high-growth regions.',
+    desc: 'As part of our growth journey, we expanded our presence across key [European and Asian markets](/contact). This strategic move reflects our commitment to supporting clients and talent across high-growth regions.',
   },
   {
     year: '2025',
     title: 'Employee Satisfaction & Culture',
-    desc: 'We strengthened employee satisfaction by fostering a positive workplace culture, collaborative teams, and clear growth opportunities. This focus on engagement has contributed to higher retention and improved overall performance.',
+    desc: 'We strengthened employee satisfaction by fostering a positive [workplace culture](/jobs), collaborative teams, and clear growth opportunities. This focus on engagement has contributed to higher retention and improved overall performance.',
   },
   {
     year: '2026',
     title: '100+ Clients Milestone',
-    desc: 'We achieved a significant milestone by partnering with over 100 clients across multiple regions. This growth reflects strong market trust and our consistent delivery of high-quality recruitment solutions.',
+    desc: 'We achieved a significant milestone by partnering with over 100 clients across multiple regions. This growth reflects strong market trust and our consistent delivery of [high-quality recruitment solutions](/insights/case-studies).',
   },
 ];
 
@@ -78,7 +79,7 @@ export default function CompanyTimeline() {
             transition={{ delay: 0.2 }}
             className="text-[#F5F0E8]/60 text-lg md:text-xl font-light leading-relaxed max-w-3xl mx-auto"
           >
-            A timeline of our commitment to excellence, innovation, and building the future of technology recruitment.
+            A timeline of our commitment to excellence, innovation, and building the future of <InlineLink href="/services" tone="light">technology recruitment</InlineLink>.
           </motion.p>
         </div>
 
@@ -142,7 +143,7 @@ export default function CompanyTimeline() {
                   transition={{ delay: 0.25, duration: 0.5 }}
                   className="text-base md:text-xl lg:text-2xl text-[#F5F0E8]/80 leading-relaxed font-light mb-12"
                 >
-                  {current.desc}
+                  <RichText text={current.desc} tone="light" />
                 </motion.p>
 
                 <div className="w-24 h-1 bg-white/10 mx-auto rounded-full overflow-hidden">

@@ -10,14 +10,15 @@ import {
   Rocket,
   ChevronRight 
 } from 'lucide-react';
+import { RichText } from '@/components/InlineLink';
 
 const STEPS = [
   { title: 'Sector Analysis', icon: Search, desc: 'Analyzing your industry-specific goals and culture.' },
-  { title: 'Talent Mapping', icon: Compass, desc: 'Identifying top passive talent within your niche.' },
-  { title: 'Deep Sourcing', icon: ShieldCheck, desc: 'Activating global sector-specialized networks.' },
-  { title: 'Evaluation', icon: UserCheck, desc: 'Rigorous vetting against industry standards.' },
+  { title: 'Talent Mapping', icon: Compass, desc: 'Identifying [top passive talent](/services/executive-recruitment-services) within your niche.' },
+  { title: 'Deep Sourcing', icon: ShieldCheck, desc: 'Activating [global sector-specialized networks](/about).' },
+  { title: 'Evaluation', icon: UserCheck, desc: '[Rigorous vetting](/capabilities) against industry standards.' },
   { title: 'Coordination', icon: CalendarDays, desc: 'Managing the selection process seamlessly.' },
-  { title: 'Deployment', icon: Rocket, desc: 'Ensuring long-term sector-aligned retention.' }
+  { title: 'Deployment', icon: Rocket, desc: 'Ensuring [long-term sector-aligned retention](/services/permanent-recruitment-services).' }
 ];
 
 interface ProcessCopy {
@@ -45,7 +46,7 @@ export default function IndustryProcess({ copy }: { copy?: ProcessCopy }) {
           </h2>
           <div className="w-20 h-1 bg-[#7A1F5C] mx-auto mb-8 rounded-full" />
           <p className="text-gray-600 text-lg leading-relaxed">
-            {copy?.description ?? "Our structured recruitment process helps identify and present suitable professionals who understand your sector, role requirements, and business priorities."}
+            <RichText text={copy?.description ?? 'Our [structured recruitment process](/services) helps identify and present suitable professionals who understand your sector, role requirements, and business priorities.'} />
           </p>
         </div>
 
@@ -82,7 +83,7 @@ export default function IndustryProcess({ copy }: { copy?: ProcessCopy }) {
                 <div className="px-2">
                   <h4 className="font-semibold text-lg text-[#1A1A1A] mb-3">{step.title}</h4>
                   <p className="text-gray-500 text-[13px] leading-relaxed max-w-[160px] mx-auto">
-                    {step.desc}
+                    <RichText text={step.desc} />
                   </p>
                 </div>
               </motion.div>

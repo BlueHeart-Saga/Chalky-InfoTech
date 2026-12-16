@@ -32,39 +32,39 @@ const JOBS_JUMP_LINKS = [
 const JOBS_FAQS = [
   {
     q: 'How can I search and apply for the latest IT jobs on Chalky Infotech?',
-    a: 'You can browse our current vacancies directly on our Jobs page. Once you find a suitable IT role, simply click "Apply" and upload your CV. Our recruitment consultants will then review your profile for technical and cultural alignment.'
+    a: 'You can browse our current vacancies directly on our Jobs page. Once you find a suitable [IT role](/industries/it-technology), simply click "Apply" and upload your CV. Our [recruitment consultants](/about) will then review your profile for technical and cultural alignment.'
   },
   {
     q: 'Can I set up custom job alerts for specific cloud and engineering roles?',
-    a: 'Yes! You can subscribe to our Job Alerts service by providing your email and role preferences. We will then notify you immediately whenever a new cloud, DevOps, or engineering position matching your criteria is posted.'
+    a: 'Yes! You can subscribe to our Job Alerts service by providing your email and role preferences. We will then notify you immediately whenever a new [cloud, DevOps](/capabilities/cloud-devops), or [engineering position](/capabilities/software-engineering) matching your criteria is posted.'
   },
   {
     q: 'What is the benefit of joining the Chalky Infotech talent pool?',
-    a: 'Joining our talent pool ensures that our specialized recruiters have your profile on hand for upcoming opportunities that may not yet be public. This proactive approach gives you a competitive edge in high-demand technology sectors.'
+    a: 'Joining our talent pool ensures that our [specialized recruiters](/about) have your profile on hand for upcoming opportunities that may not yet be public. This proactive approach gives you a competitive edge in high-demand [technology sectors](/industries).'
   },
   {
-    q: 'Do you provide career opportunities for remote software engineering roles?',
-    a: 'Absolutely. We partner with global organizations that offer a wide range of remote-first and hybrid software engineering roles. You can easily filter our job board specifically for "Remote" positions to find borderless opportunities.'
+    q: 'Does Chalky Infotech provide career opportunities for remote software engineering roles?',
+    a: 'Absolutely. We partner with global organizations that offer a wide range of [remote-first](/services/remote-hiring-services) and hybrid [software engineering roles](/capabilities/software-engineering). You can easily filter our job board specifically for "Remote" positions to find borderless opportunities.'
   },
   {
-    q: 'How should I optimize my resume for your technical recruitment process?',
-    a: 'We recommend highlighting your technical stack, key project contributions, and certifications clearly. Using standard formats (PDF or Word) and ensuring your most relevant skills are at the top helps our automated mapping tools and recruiters identify you faster.'
+    q: 'How should I optimize my resume for the Chalky Infotech technical recruitment process?',
+    a: 'We recommend highlighting your [technical stack](/capabilities), key project contributions, and certifications clearly. Using standard formats (PDF or Word) and ensuring your most relevant skills are at the top helps our automated mapping tools and [recruiters](/about) identify you faster.'
   },
   {
-    q: 'Can I apply for multiple tech roles simultaneously through the portal?',
-    a: 'Yes, you can apply for multiple roles that match your expertise. Our system will track your applications, and our consultants will coordinate with you to ensure you are considered for the best-fit opportunity across all your interests.'
+    q: 'Can I apply for multiple tech roles simultaneously through the Chalky Infotech portal?',
+    a: 'Yes, you can apply for multiple roles that match your expertise. Our system will track your applications, and our [consultants](/contact) will coordinate with you to ensure you are considered for the best-fit opportunity across all your interests.'
   },
   {
-    q: 'What interview preparation support do you offer for IT candidates?',
-    a: 'We provide comprehensive interview coaching, including technical brief reviews, company culture insights, and mock interview sessions. Our goal is to ensure you are fully prepared to showcase your technical value to prospective employers.'
+    q: 'What interview preparation support does Chalky Infotech offer for IT candidates?',
+    a: 'We provide comprehensive interview coaching, including technical brief reviews, company culture [insights](/insights/blogs), and mock interview sessions. Our goal is to ensure you are fully prepared to showcase your technical value to [prospective employers](/industries).'
   },
   {
     q: 'How often is the Chalky Infotech job board updated with new roles?',
-    a: 'Our job board is updated in real-time. As soon as a client releases a new requirement or a digital transformation project begins, the corresponding roles are immediately pushed to our live recruitment portal.'
+    a: 'Our job board is updated in real-time. As soon as a [client](/services) releases a new requirement or a [digital transformation project](/insights/client-transformations) begins, the corresponding roles are immediately pushed to our live recruitment portal.'
   },
   {
     q: 'Does Chalky Infotech support international placements for global tech talent?',
-    a: 'Yes, we specialize in international talent acquisition. We support candidates globally in finding roles across the UK, India, and other major tech hubs, providing guidance on Right To Work and local employment standards.'
+    a: 'Yes, we specialize in [international talent acquisition](/services/remote-hiring-services). We support candidates globally in finding roles across the UK, India, and other major tech hubs, providing guidance on [Right To Work](/right-to-work) and local employment standards.'
   }
 ];
 
@@ -105,7 +105,7 @@ export default function JobsPage() {
       
       <CTASection 
         title="Start Your Next Career Move With Chalky Infotech"
-        subtitle="Partner with our expert consultants to find the role that perfectly matches your skills, ambitions, and lifestyle."
+        subtitle="Partner with our [expert consultants](/about) to find the role that perfectly matches your [skills](/capabilities), ambitions, and lifestyle."
         primaryLabel="Explore Opportunities"
         primaryHref="#board"
         secondaryLabel="Contact Our Team"

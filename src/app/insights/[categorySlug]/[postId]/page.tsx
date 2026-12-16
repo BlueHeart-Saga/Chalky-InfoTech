@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
-import { Suspense } from 'react';
-import { cacheLife, unstable_cache } from 'next/cache';
+import { cacheLife } from 'next/cache';
 import { notFound } from 'next/navigation';
 import api, { isPublishedPost } from '@/services/api';
 import { buildPageMetadataWithImage } from '@/lib/seo-images';
@@ -9,32 +8,14 @@ import InsightDetailClient from '@/sections/insights/InsightDetailClient';
 import Link from 'next/link';
 import CTASection from '@/components/CTASection';
 
-const getCachedPost = (postId: string) =>
-  unstable_cache(
-    async () => {
-      const res = await api.getContentById(postId);
-      const backendPost = res?.item || (res?.id || res?._id ? res : null);
-      if (!backendPost || !isPublishedPost(backendPost)) {
-        throw new Error(`Post ${postId} unavailable`);
-      }
-      return res;
-    },
-    ['post-detail', postId],
-    { revalidate: 60, tags: [`post-${postId}`] }
-  )();
-
-const getCachedSectionPosts = (sectionSlug: string) =>
-  unstable_cache(
-    async () => {
-      const posts = await api.getSectionPosts(sectionSlug, 6);
-      if (!posts || posts.length === 0) {
-        throw new Error(`Section posts for ${sectionSlug} empty`);
-      }
-      return posts;
-    },
-    ['section-posts', sectionSlug],
-    { revalidate: 60, tags: [`section-${sectionSlug}`] }
-  )();
+// Post data is cached with 'use cache' (see lookUpPost and getRelatedPosts), so post pages are
+// prerendered with their full content instead of streaming it in after an empty first paint.
+async function getRelatedPosts(sectionSlug: string, excludeId: string) {
+  'use cache';
+  cacheLife('minutes');
+  const posts = await api.getSectionPosts(sectionSlug, 6).catch(() => []);
+  return (posts || []).filter((p: any) => p.id !== excludeId).slice(0, 3);
+}
 
 type Props = {
   params: Promise<{ categorySlug: string; postId: string }>;
@@ -50,19 +31,11 @@ async function findPostByMultiTier(rawParam: string, categorySlug?: string) {
     slugPrefix = rawParam.substring(0, rawParam.length - realPostId.length).replace(/-+$/, '');
   }
 
-  // Tier 1: Cached lookup by realPostId
+  // Tier 1: Lookup by realPostId
   try {
-    const res = await getCachedPost(realPostId).catch(() => null);
+    const res = await api.getContentById(realPostId).catch(() => null);
     backendPost = res?.item || (res?.id || res?._id ? res : null);
   } catch {}
-
-  // Tier 2: Direct uncached API lookup by realPostId
-  if (!backendPost || !isPublishedPost(backendPost)) {
-    try {
-      const res = await api.getContentById(realPostId).catch(() => null);
-      backendPost = res?.item || (res?.id || res?._id ? res : null);
-    } catch {}
-  }
 
   // Tier 3: Direct uncached API lookup by rawParam (if different from realPostId)
   if ((!backendPost || !isPublishedPost(backendPost)) && rawParam !== realPostId) {
@@ -168,7 +141,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { categorySlug, postId: rawParam } = await params;
 
   try {
-    const result = await findPostByMultiTier(rawParam, categorySlug);
+    const result = await lookUpPost(rawParam, categorySlug);
     if (!result || !result.post) return { title: 'Post Not Found | Chalky' };
 
     const { post } = result;
@@ -267,23 +240,12 @@ function InsightDetailPageContent({
     );
   }
 
-  return (
-    <Suspense fallback={null}>
-      <InsightDetailWithRelated post={result.post} blocks={result.blocks} categorySlug={categorySlug} />
-    </Suspense>
-  );
+  return <InsightDetailWithRelated post={result.post} blocks={result.blocks} categorySlug={categorySlug} />;
 }
 
 async function InsightDetailWithRelated({ post, blocks, categorySlug }: { post: any; blocks: any[]; categorySlug: string }) {
   const realPostId = post.id;
-
-  let relatedPosts: any[] = [];
-  try {
-    const sectionPosts = await getCachedSectionPosts(post.category?.slug || 'insights').catch(() => []);
-    relatedPosts = sectionPosts.filter((p: any) => p.id !== realPostId).slice(0, 3);
-  } catch (err) {
-    console.error('Error fetching related posts:', err);
-  }
+  const relatedPosts = await getRelatedPosts(post.category?.slug || 'insights', realPostId);
 
   return (
     <InsightDetailClient
@@ -299,7 +261,7 @@ async function InsightDetailWithRelated({ post, blocks, categorySlug }: { post: 
 export default async function InsightDetailPage({ params }: Props) {
   const { categorySlug, postId: rawParam } = await params;
   const result = await lookUpPost(rawParam, categorySlug);
-  // A real 404 status needs notFound() before any Suspense boundary starts streaming
+  // A real 404 status needs notFound() before the response starts streaming
   if (result === null) notFound();
 
   return <InsightDetailPageContent categorySlug={categorySlug} result={result} />;

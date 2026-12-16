@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import Image from 'next/image';
 import { Layers, Globe, BarChart, Rocket, ArrowRight, CheckCircle2 } from 'lucide-react';
 import Link from 'next/link';
+import { InlineLink } from '@/components/InlineLink';
 
 import comp1 from '@/assets/Services/Complex-Requirements/1.png';
 import comp2 from '@/assets/Services/Complex-Requirements/2.png';
@@ -43,7 +44,7 @@ export default function SpecializedHiring() {
               Specialized Talent Acquisition for <span className="text-[#7A1F5C]">Enterprise Scaling</span>
             </h2>
             <p className="text-[#8A8A8A] text-base md:text-lg leading-relaxed mb-8">
-             Beyond traditional staffing, we deliver specialist recruitment solutions, structured talent strategies, and flexible workforce support for businesses managing critical  <Link href="/about" className="text-[#7A1F5C] hover:underline font-semibold">leadership hiring, technical recruitment, and team expansion </Link>across the UK and global markets.
+             Beyond traditional staffing, we deliver <InlineLink href="/capabilities">specialist recruitment solutions</InlineLink>, structured <InlineLink href="/insights/blogs">talent strategies</InlineLink>, and <InlineLink href="/services/contract-recruitment-services">flexible workforce support</InlineLink> for businesses managing critical  <InlineLink href="/about">leadership hiring, technical recruitment, and team expansion </InlineLink>across the UK and global markets.
             </p>
             
             {/* 8 Bullet points using CheckCircle2 */}

@@ -1,4 +1,5 @@
 import React from 'react';
+import { stripLinks } from './InlineLink';
 
 interface FAQItem {
   question: string;
@@ -17,10 +18,10 @@ export default function FAQSchema({ items }: FAQSchemaProps) {
     '@type': 'FAQPage',
     'mainEntity': items.map((item) => ({
       '@type': 'Question',
-      'name': item.question,
+      'name': stripLinks(item.question),
       'acceptedAnswer': {
         '@type': 'Answer',
-        'text': item.answer.replace(/<\/?[^>]+(>|$)/g, ''), // Strip HTML tags just in case
+        'text': stripLinks(item.answer).replace(/<\/?[^>]+(>|$)/g, ''), // Plain text: no [label](/path) links or HTML
       },
     })),
   };

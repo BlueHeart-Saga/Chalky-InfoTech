@@ -1,14 +1,14 @@
 'use client';
 import { useState, useEffect } from 'react';
 import { CheckCircle2 } from 'lucide-react';
-import Link from 'next/link';
+import { InlineLink } from '@/components/InlineLink';
 
 const blocks = [
-  { title: 'Quality-First Hiring', desc: <>We prioritize cultural alignment and technical depth over sheer volume, ensuring long-term <Link href="/services/permanent-recruitment-services" className="text-[#C2185B] hover:underline font-medium transition-all">retention</Link>.</> },
-  { title: 'Strategic Workforce Planning', desc: <>We don’t just fill seats. We consult on team architecture, compensation, and <Link href="/services/managed-recruitment-services" className="text-[#C2185B] hover:underline font-medium transition-all">market trends</Link>.</> },
-  { title: 'Rigorous Technical Standards', desc: <>Multi-stage screening processes designed by <Link href="/industries/it-technology" className="text-[#C2185B] hover:underline font-medium transition-all">technical specialists</Link>, not just general recruiters.</> },
-  { title: 'Long-Term Partnerships', desc: <>We view ourselves as strategic partners deeply invested in your <Link href="/services/contract-recruitment-services" className="text-[#C2185B] hover:underline font-medium transition-all">enterprise roadmap</Link>.</> },
-  { title: 'Elevated Candidate Experience', desc: <>We protect your employer brand by providing white-glove service to every single <Link href="/contact" className="text-[#C2185B] hover:underline font-medium transition-all">applicant</Link>.</> }
+  { title: 'Quality-First Hiring', desc: <>We prioritize cultural alignment and technical depth over sheer volume, ensuring long-term <InlineLink href="/services/permanent-recruitment-services">retention</InlineLink>.</> },
+  { title: 'Strategic Workforce Planning', desc: <>We don’t just fill seats. We consult on team architecture, compensation, and <InlineLink href="/services/managed-recruitment-services">market trends</InlineLink>.</> },
+  { title: 'Rigorous Technical Standards', desc: <>Multi-stage screening processes designed by <InlineLink href="/industries/it-technology">technical specialists</InlineLink>, not just general recruiters.</> },
+  { title: 'Long-Term Partnerships', desc: <>We view ourselves as strategic partners deeply invested in your <InlineLink href="/services/contract-recruitment-services">enterprise roadmap</InlineLink>.</> },
+  { title: 'Elevated Candidate Experience', desc: <>We protect your employer brand by providing white-glove service to every single <InlineLink href="/jobs">applicant</InlineLink>.</> }
 ];
 
 export default function RecruitmentPhilosophy() {
@@ -86,7 +86,7 @@ export default function RecruitmentPhilosophy() {
               A Philosophy Built on <br /><span className="text-[#C2185B]">Precision & Quality</span>
             </h2>
             <p className="text-gray-600 text-lg leading-relaxed mb-8">
-              Most staffing companies focus on transactional speed. We focus on architectural precision. Our <Link href="/services" className="text-[#C2185B] hover:underline font-medium transition-all">recruitment philosophy</Link> is designed for enterprises where a single <Link href="/services/executive-recruitment-services" className="text-[#C2185B] hover:underline font-medium transition-all">strategic hire</Link> can alter the trajectory of a product.
+              Most staffing companies focus on transactional speed. We focus on architectural precision. Our <InlineLink href="/services">recruitment philosophy</InlineLink> is designed for enterprises where a single <InlineLink href="/services/executive-recruitment-services">strategic hire</InlineLink> can alter the trajectory of a product.
             </p>
             <div className="w-24 h-1 bg-gradient-to-r from-[#7A1F5C] to-[#C2185B] rounded-full mb-8" />
 

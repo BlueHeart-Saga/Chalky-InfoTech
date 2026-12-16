@@ -49,19 +49,19 @@ const ABOUT_JUMP_LINKS = [
 const ABOUT_FAQS = [
   {
     q: "Who is Chalky Infotech?",
-    a: "Chalky Infotech is a premier technology recruitment and global workforce solutions company. We specialize in sourcing, vetting, and placing exceptional IT and engineering talent in contract, permanent, and remote roles for organizations worldwide."
+    a: "Chalky Infotech is a premier [technology recruitment](/services/it-recruitment-services) and global workforce solutions company. We specialize in sourcing, vetting, and placing exceptional IT and engineering talent in [contract](/services/contract-recruitment-services), permanent, and [remote](/services/remote-hiring-services) roles for organizations worldwide."
   },
   {
     q: "What makes Chalky Infotech different from traditional recruitment agencies?",
-    a: "Unlike standard agencies, we use a technical, three-layer screening process led by senior engineering advisors. We pre-vet candidates' coding, systems, and communication skills to guarantee quality, reducing hiring time to under 48 hours."
+    a: "Unlike standard agencies, we use a technical, three-layer screening process led by senior [engineering advisors](/capabilities/software-engineering). We pre-vet candidates' coding, systems, and communication skills to guarantee quality, reducing [hiring time](/services/contract-recruitment-services) to under 48 hours."
   },
   {
     q: "What sectors and talent areas does Chalky Infotech support?",
-    a: "Our core expertise spans Software Development, Cloud Engineering (AWS/Azure/GCP), DevOps, Cybersecurity, Data Analytics, and AI/ML. We also deliver specialist staffing for Healthcare, Finance, Retail, and Manufacturing sectors."
+    a: "Our core expertise spans [Software Development](/capabilities/software-engineering), [Cloud Engineering (AWS/Azure/GCP)](/capabilities/cloud-devops), DevOps, Cybersecurity, Data Analytics, and AI/ML. We also deliver specialist staffing for [Healthcare](/industries/healthcare-life-sciences), Finance, Retail, and Manufacturing sectors."
   },
   {
     q: "How does Chalky Infotech approach long-term hiring partnerships?",
-    a: "We build deep, embedded relationships. By auditing clients' workflows and matching candidate tenures (averaging 3+ years), we align career goals with enterprise culture. We offer ongoing post-placement support to ensure mutual success."
+    a: "We build deep, embedded relationships. By auditing clients' [workflows](/services/managed-recruitment-services) and matching candidate tenures (averaging 3+ years), we align career goals with enterprise culture. We offer ongoing [post-placement support](/services/permanent-recruitment-services) to ensure mutual success."
   }
 ];
 

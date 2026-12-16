@@ -1,9 +1,10 @@
 'use client';
 
 import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
 import { Plus, Minus } from 'lucide-react';
 import FAQSchema from './FAQSchema';
+import FAQAnswer from './FAQAnswer';
+import { RichText } from './InlineLink';
 
 interface FAQ {
   q: string;
@@ -28,6 +29,7 @@ export default function FAQSection({
   bgWhite = true
 }: FAQSectionProps) {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
+  const faqIdPrefix = `faq-${id || 'section'}`;
 
   if (!items || items.length === 0) return null;
 
@@ -78,8 +80,12 @@ export default function FAQSection({
                     : 'bg-white/80 border-white/60 hover:border-[#7A1F5C]/20'
               }`}
             >
+              <h3 className="m-0">
               <button
+                type="button"
                 onClick={() => setOpenIndex(openIndex === i ? null : i)}
+                aria-expanded={openIndex === i}
+                aria-controls={`${faqIdPrefix}-${i}`}
                 className="w-full flex items-center justify-between p-6 text-left"
               >
                 <span className={`font-bold transition-colors text-sm sm:text-base ${openIndex === i ? 'text-[#7A1F5C]' : 'text-[#1A1A1A]'}`}>
@@ -89,21 +95,12 @@ export default function FAQSection({
                   {openIndex === i ? <Minus size={16} /> : <Plus size={16} />}
                 </div>
               </button>
-              <AnimatePresence>
-                {openIndex === i && (
-                  <motion.div
-                    initial={{ height: 0, opacity: 0 }}
-                    animate={{ height: 'auto', opacity: 1 }}
-                    exit={{ height: 0, opacity: 0 }}
-                    transition={{ duration: 0.3, ease: 'easeInOut' }}
-                    className="overflow-hidden"
-                  >
-                    <div className="px-6 pb-6 text-[#8A8A8A] text-sm leading-relaxed pt-4 border-t border-[#7A1F5C]/5">
-                      {item.a}
-                    </div>
-                  </motion.div>
-                )}
-              </AnimatePresence>
+              </h3>
+              <FAQAnswer open={openIndex === i} id={`${faqIdPrefix}-${i}`}>
+                <div className="px-6 pb-6 text-[#8A8A8A] text-sm leading-relaxed pt-4 border-t border-[#7A1F5C]/5">
+                  <RichText text={item.a} />
+                </div>
+              </FAQAnswer>
             </div>
           ))}
         </div>

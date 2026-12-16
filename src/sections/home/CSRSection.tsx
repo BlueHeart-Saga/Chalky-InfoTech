@@ -3,6 +3,7 @@
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { useRef } from 'react';
 import Link from 'next/link';
+import { InlineLink } from '@/components/InlineLink';
 import {
   Leaf,
   Users2,
@@ -127,10 +128,10 @@ export default function CSRSection() {
             </h2>
 
             <p className="text-gray-600 text-lg leading-relaxed mb-10 max-w-lg">
-              At <Link href="/about" className="text-[#7A1F5C] font-semibold hover:underline underline-offset-2">Chalky Infotech</Link>, responsible business is not a checkbox  it is the foundation of how we operate. Our{' '}
-              <Link href="/csr" className="text-[#7A1F5C] font-semibold hover:underline underline-offset-2">CSR strategy</Link>{' '}
-              integrates <Link href="/csr#pillars" className="text-[#C2185B] font-semibold hover:underline underline-offset-2">sustainability</Link>, <Link href="/services" className="text-[#7A1F5C] font-semibold hover:underline underline-offset-2">inclusive recruitment</Link>, and community impact into every layer of our{' '}
-              <Link href="/services" className="text-[#7A1F5C] font-semibold hover:underline underline-offset-2">workforce solutions</Link>.
+              At <InlineLink href="/about">Chalky Infotech</InlineLink>, responsible business is not a checkbox  it is the foundation of how we operate. Our{' '}
+              <InlineLink href="/csr">CSR strategy</InlineLink>{' '}
+              integrates <InlineLink href="/csr#pillars">sustainability</InlineLink>, <InlineLink href="/services/permanent-recruitment-services">inclusive recruitment</InlineLink>, and community impact into every layer of our{' '}
+              <InlineLink href="/services">workforce solutions</InlineLink>.
             </p>
 
             {/* Commitments checklist */}

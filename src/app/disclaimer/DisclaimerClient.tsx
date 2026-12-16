@@ -15,6 +15,7 @@ import {
   ChevronRight
 } from 'lucide-react';
 import DownloadPdfButton from '@/components/DownloadPdfButton';
+import { InlineLink } from '@/components/InlineLink';
 
 interface Section {
   id: string;
@@ -34,10 +35,10 @@ export default function DisclaimerPage() {
       content: (
         <div className="space-y-4">
           <p>
-            Chalky Infotech is a recruitment and staffing service provider that connects candidates with potential employers.
+            Chalky Infotech is a <InlineLink href="/services">recruitment and staffing service provider</InlineLink> that connects candidates with potential employers.
           </p>
           <p>
-            We make reasonable efforts to ensure that job listings, candidate information, and other content on this website are accurate and up to date. However, we do not guarantee the completeness, accuracy, or reliability of any information provided.
+            We make reasonable efforts to ensure that <InlineLink href="/jobs">job listings</InlineLink>, candidate information, and other content on this website are accurate and up to date. However, we do not guarantee the completeness, accuracy, or reliability of any information provided.
           </p>
         </div>
       )
@@ -49,7 +50,7 @@ export default function DisclaimerPage() {
       content: (
         <div className="space-y-4">
           <p>
-            Chalky Infotech operates as an intermediary to facilitate connections. We do not guarantee:
+            Chalky Infotech operates as an <InlineLink href="/about">intermediary</InlineLink> to facilitate connections. We do not guarantee:
           </p>
           <div className="bg-[#F5F0E8]/50 p-6 rounded-2xl border border-[#7A1F5C]/10">
             <ul className="grid sm:grid-cols-3 gap-4">
@@ -80,7 +81,7 @@ export default function DisclaimerPage() {
       content: (
         <div className="space-y-4">
           <p>
-            Job postings and company details are provided by our clients or third parties. Chalky Infotech is not responsible for:
+            Job postings and company details are provided by <InlineLink href="/services">our clients</InlineLink> or third parties. Chalky Infotech is not responsible for:
           </p>
           <ul className="space-y-2.5">
             <li className="flex items-start gap-3 text-sm text-[#8A8A8A]">
@@ -106,7 +107,7 @@ export default function DisclaimerPage() {
       content: (
         <div className="space-y-4">
           <p>
-            Candidates carry independent responsibility during their job search process. Candidates are responsible for:
+            Candidates carry independent responsibility during their <InlineLink href="/jobs">job search process</InlineLink>. Candidates are responsible for:
           </p>
           <div className="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm space-y-3">
             <ul className="space-y-2">
@@ -137,7 +138,7 @@ export default function DisclaimerPage() {
             Chalky Infotech does not charge any fees to candidates for job placement.
           </p>
           <div className="bg-red-50 text-red-800 p-4 rounded-xl border border-red-100 text-sm">
-            <strong>Warning:</strong> If anyone claims to represent Chalky Infotech and asks for payment, it is fraudulent and should be reported immediately.
+            <strong>Warning:</strong> If anyone claims to represent Chalky Infotech and asks for payment, it is fraudulent and should be <InlineLink href="/contact">reported immediately</InlineLink>.
           </div>
         </div>
       )
@@ -261,7 +262,7 @@ export default function DisclaimerPage() {
             transition={{ delay: 0.2 }}
             className="text-white/70 text-lg max-w-3xl mx-auto"
           >
-            Please read this disclaimer carefully before using our recruitment and staffing services website.
+            Please read this disclaimer carefully before using our <InlineLink tone="light" href="/services">recruitment and staffing services</InlineLink> website.
           </motion.p>
         </div>
       </section>
@@ -332,7 +333,7 @@ export default function DisclaimerPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="bg-[#1A1A1A] rounded-[40px] p-8 md:p-16 text-center text-white relative overflow-hidden">
             <h2 className="text-3xl md:text-4xl font-semibold mb-6">Need legal clarification?</h2>
-            <p className="text-white/60 mb-10 max-w-lg mx-auto">Our recruitment and compliance specialists are here to address any queries regarding candidate policies and guarantees.</p>
+            <p className="text-white/60 mb-10 max-w-lg mx-auto">Our <InlineLink tone="light" href="/contact">recruitment and compliance specialists</InlineLink> are here to address any queries regarding candidate policies and guarantees.</p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <a href="/contact" className="bg-[#7A1F5C] px-8 py-4 rounded-full font-bold hover:bg-[#9D2877] transition-all flex items-center gap-2">
                 Consult Legal Team <ChevronRight size={18} />

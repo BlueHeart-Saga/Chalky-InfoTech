@@ -1,5 +1,6 @@
 'use client';
 import Link from 'next/link';
+import { InlineLink } from '@/components/InlineLink';
 import { ArrowRight } from 'lucide-react';
 
 export default function AboutCTA() {
@@ -22,7 +23,7 @@ export default function AboutCTA() {
           <span className="text-[#F5F0E8]/90">With Chalky Infotech</span>
         </h2>
         <p className="text-white/80 text-lg md:text-xl mb-12 max-w-2xl mx-auto leading-relaxed">
-          Partner with our recruitment specialists to access exceptional technology talent and scalable enterprise workforce solutions.
+          Partner with our <InlineLink href="/contact" tone="light">recruitment specialists</InlineLink> to access exceptional <InlineLink href="/capabilities" tone="light">technology talent</InlineLink> and <InlineLink href="/services/managed-recruitment-services" tone="light">scalable enterprise workforce solutions</InlineLink>.
         </p>
         <div className="flex flex-col sm:flex-row justify-center gap-5">
           <Link href="/jobs" className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl bg-white text-[#7A1F5C] font-extrabold shadow-xl hover:shadow-2xl hover:-translate-y-1 transition-all duration-300">

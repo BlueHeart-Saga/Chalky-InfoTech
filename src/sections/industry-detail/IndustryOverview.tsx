@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import * as LucideIcons from 'lucide-react';
 import { CheckCircle2, TrendingUp, BarChart3, ArrowRight } from 'lucide-react';
 import Link from 'next/link';
+import { InlineLink, RichText } from '@/components/InlineLink';
 
 interface Capability {
   title: string;
@@ -46,9 +47,9 @@ const TRUST_STATS = [
 
 const DIFFERENTIATORS = [
   'Domain-specialist recruiters with sector-specific knowledge',
-  'Compliance-first engagement models — IR35 & EOR ready',
+  '[Compliance-first engagement models](/right-to-work) — IR35 & EOR ready',
   'Zero replacement fee — we re-engage at no additional cost',
-  'UK & India registered for seamless cross-border delivery',
+  'UK & India registered for [seamless cross-border delivery](/services/remote-hiring-services)',
   'Real-time candidate pipeline visibility & weekly reports',
   'Contract, Permanent, Temp, On-Site & Remote hiring models',
 ];
@@ -127,7 +128,7 @@ export default function IndustryOverview({
 
               {/* Intro paragraph */}
               <p className="text-[#4A4A4A] text-base leading-relaxed border-l-4 border-[#7A1F5C] pl-5">
-                {intro}
+                <RichText text={intro} />
               </p>
 
               {/* Parsed bullet pillars */}
@@ -144,7 +145,7 @@ export default function IndustryOverview({
                         </span>
                         <span className="text-sm text-[#3A3A3A] leading-relaxed">
                           <strong className="font-semibold text-[#1A1A1A]">{label}</strong>
-                          {body ? `: ${body}` : ''}
+                          {body ? <>: <RichText text={body} /></> : ''}
                         </span>
                       </li>
                     );
@@ -164,18 +165,18 @@ export default function IndustryOverview({
               {recruitmentIntro ? (
                 recruitmentIntro.paragraphs.map((paragraph, i) => (
                   <p key={i} className="text-[#4A4A4A] text-sm leading-relaxed">
-                    {paragraph}
+                    <RichText text={paragraph} />
                   </p>
                 ))
               ) : (
                 <>
                   <p className="text-[#4A4A4A] text-sm leading-relaxed">
                     At <strong className="text-[#1A1A1A]">Chalky Infotech</strong>, our{' '}
-                    <Link href="/industries" className="text-[#7A1F5C] font-semibold hover:underline">
+                    <InlineLink href="/industries">
                       {industry.toLowerCase()} recruitment expertise
-                    </Link>{' '}
-                    is built on a foundation of sector-specific knowledge and rigorous assessment
-                    science. We combine deep market intelligence with a global talent network to
+                    </InlineLink>{' '}
+                    is built on a foundation of sector-specific knowledge and{' '}
+                    <InlineLink href="/capabilities">rigorous assessment science</InlineLink>. We combine deep market intelligence with a global talent network to
                     deliver professionals who are not just qualified — but truly industry-ready.
                   </p>
 
@@ -183,7 +184,8 @@ export default function IndustryOverview({
                     With registered operations across the{' '}
                     <strong className="text-[#1A1A1A]">UK and India</strong> and a talent pipeline
                     spanning 12+ industries, we deliver measurable outcomes at every level — from
-                    specialist contributors to senior leadership. We work as a true extension of your
+                    specialist contributors to{' '}
+                    <InlineLink href="/services/executive-recruitment-services">senior leadership</InlineLink>. We work as a true extension of your
                     team, not a vendor at arm&apos;s length.
                   </p>
                 </>
@@ -198,7 +200,7 @@ export default function IndustryOverview({
                   {differentiators.map((d, i) => (
                     <li key={i} className="flex items-start gap-3 text-sm text-[#3A3A3A]">
                       <CheckCircle2 size={14} className="text-[#7A1F5C] mt-0.5 flex-shrink-0" />
-                      {d}
+                      <span><RichText text={d} /></span>
                     </li>
                   ))}
                 </ul>

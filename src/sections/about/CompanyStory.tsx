@@ -2,6 +2,7 @@
 import { motion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 import Link from 'next/link';
+import { InlineLink } from '@/components/InlineLink';
 import Image from 'next/image';
 
 import Story1 from '@/assets/about/story/1.png';
@@ -23,19 +24,19 @@ import Story15 from '@/assets/about/story/15.png';
 const storyBlocks = [
   {
     title: 'Our Foundation',
-    desc: <>Founded with a vision to modernise <Link href="/services" className="text-[#7A1F5C] hover:underline font-medium transition-all">technology recruitment</Link>, Chalky Infotech was built to bridge the gap between growing organisations and exceptional digital talent. We combine market intelligence, recruitment expertise, and <Link href="/services/managed-recruitment-services" className="text-[#7A1F5C] hover:underline font-medium transition-all">workforce strategy</Link> to help businesses build scalable, future-ready teams.</>
+    desc: <>Founded with a vision to modernise <InlineLink href="/services">technology recruitment</InlineLink>, Chalky Infotech was built to bridge the gap between growing organisations and exceptional digital talent. We combine market intelligence, recruitment expertise, and <InlineLink href="/services/managed-recruitment-services">workforce strategy</InlineLink> to help businesses build scalable, future-ready teams.</>
   },
   {
     title: 'What Makes Us Different',
-    desc: <>Unlike traditional staffing providers, we take a consultative and insight-driven approach to recruitment. By understanding each client’s technology landscape, culture, and growth objectives, we deliver <Link href="/services/permanent-recruitment-services" className="text-[#7A1F5C] hover:underline font-medium transition-all">talent solutions</Link> aligned with long-term business success.</>
+    desc: <>Unlike traditional staffing providers, we take a consultative and insight-driven approach to recruitment. By understanding each client’s technology landscape, culture, and growth objectives, we deliver <InlineLink href="/services/permanent-recruitment-services">talent solutions</InlineLink> aligned with long-term business success.</>
   },
   {
     title: 'Global Positioning',
-    desc: <>Operating across India and the UK, Chalky Infotech combines <Link href="/contact" className="text-[#7A1F5C] hover:underline font-medium transition-all">global hiring capability</Link> with regional market expertise. Our approach enables organisations to access high-quality <Link href="/industries/it-technology" className="text-[#7A1F5C] hover:underline font-medium transition-all">technology professionals</Link> with the agility, precision, and scalability required in modern digital environments.</>
+    desc: <>Operating across India and the UK, Chalky Infotech combines <InlineLink href="/contact">global hiring capability</InlineLink> with regional market expertise. Our approach enables organisations to access high-quality <InlineLink href="/industries/it-technology">technology professionals</InlineLink> with the agility, precision, and scalability required in modern digital environments.</>
   },
   {
     title: 'Human + Enterprise Touch',
-    desc: <>Beyond recruitment, we focus on building meaningful relationships with both clients and candidates. We believe successful <Link href="/services/executive-recruitment-services" className="text-[#7A1F5C] hover:underline font-medium transition-all">executive hiring</Link> is driven not only by technical capability, but also by culture alignment, collaboration, and long-term growth potential.</>
+    desc: <>Beyond recruitment, we focus on building meaningful relationships with both clients and candidates. We believe successful <InlineLink href="/services/executive-recruitment-services">executive hiring</InlineLink> is driven not only by technical capability, but also by culture alignment, collaboration, and long-term growth potential.</>
   }
 ];
 
@@ -58,7 +59,7 @@ export default function CompanyStory() {
               <span className="text-[#7A1F5C]">With High-Growth Organisations</span>
             </h2>
             <p className="text-[#8A8A8A] text-lg leading-relaxed mb-10 font-medium">
-              Chalky Infotech is a specialist technology recruitment and workforce solutions partner helping organisations scale through strategic hiring, digital talent acquisition, and high-quality workforce support across India, the UK, and global markets.
+              Chalky Infotech is a specialist <InlineLink href="/services/it-recruitment-services">technology recruitment</InlineLink> and workforce solutions partner helping organisations scale through strategic hiring, <InlineLink href="/capabilities">digital talent acquisition</InlineLink>, and high-quality workforce support across India, the UK, and <InlineLink href="/industries">global markets</InlineLink>.
             </p>
             
             <div className="space-y-8 mb-10">

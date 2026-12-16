@@ -2,6 +2,7 @@
 import { useState, useRef } from 'react';
 import { motion } from 'framer-motion';
 import Link from 'next/link';
+import { InlineLink } from '@/components/InlineLink';
 import Image from 'next/image';
 import { ArrowRight, CheckCircle2, Trash2, Upload, MapPin, Building2, User, Mail as MailIcon, Phone as PhoneIcon, MessageSquare } from 'lucide-react';
 import { sendEmail, SendEmailError } from '@/services/sendmail';
@@ -219,7 +220,7 @@ export default function ContactForm() {
             Connect with <span className="text-[#7A1F5C]">Chalky</span>
           </h2>
           <p className="text-base text-gray-600 leading-relaxed">
-            Fill out the form below to reach our talent specialists and enterprise consulting desk directly.
+            Fill out the form below to reach our <InlineLink href="/about">talent specialists</InlineLink> and <InlineLink href="/services/managed-recruitment-services">enterprise consulting desk</InlineLink> directly.
           </p>
         </div>
 

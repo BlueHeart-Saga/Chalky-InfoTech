@@ -3,6 +3,7 @@
 import { motion } from 'framer-motion';
 import { Cpu, Radio, HardHat, MonitorPlay, Landmark, Activity, ShoppingCart, Factory, ArrowUpRight } from 'lucide-react';
 import Link from 'next/link';
+import { InlineLink } from '@/components/InlineLink';
 
 const INDUSTRIES = [
   { slug: 'it-technology', label: 'IT & Technology', icon: Cpu, desc: 'Connecting businesses with skilled software engineers, cloud specialists, and technology professionals for evolving digital needs.' },
@@ -38,7 +39,7 @@ export default function IndustryExpertise() {
             Global <span className="text-[#7A1F5C]">Industry Expertise</span>
           </h2>
           <p className="text-[#8A8A8A] max-w-2xl mx-auto text-lg leading-relaxed">
-           Our specialist recruitment teams combine  <Link href="/about" className="text-[#7A1F5C] hover:underline font-semibold">industry knowledge</Link> technical expertise, and market understanding to deliver <Link href="/contact" className="text-[#7A1F5C] hover:underline font-semibold">precision recruitment </Link>across key sectors in the UK and global markets..
+           Our specialist recruitment teams combine  <InlineLink href="/about">industry knowledge</InlineLink> <InlineLink href="/capabilities">technical expertise</InlineLink>, and <InlineLink href="/insights">market understanding</InlineLink> to deliver <InlineLink href="/contact">precision recruitment </InlineLink>across key sectors in the UK and global markets..
           </p>
         </div>
 

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import PageHero from '@/components/PageHero';
+import { InlineLink } from '@/components/InlineLink';
 import CTASection from '@/components/CTASection';
 import SectionNavbar from '@/components/SectionNavbar';
 import FeaturedHighlight from '@/sections/insights/FeaturedHighlight';
@@ -71,7 +72,7 @@ async function InsightsPageContent() {
           badge="Latest Thinking"
           title="Industry"
           titleHighlight="Insights & Trends"
-          subtitle="Expert analysis and data-driven perspectives on the evolving landscape of global recruitment, specialized sector growth, and the future of work."
+          subtitle="Expert analysis and [data-driven perspectives](/capabilities/data-analytics) on the evolving landscape of [global recruitment](/services), [specialized sector growth](/industries), and the future of work."
           ctaLabel="View Latest Insights"
           ctaHref="#grid"
           secondaryLabel="Subscribe Now"
@@ -93,7 +94,7 @@ async function InsightsPageContent() {
               Featured <span className="text-[#7A1F5C]">Highlight</span>
             </h2>
             <p className="text-gray-500 leading-relaxed max-w-xl mx-auto">
-              Discover our most impactful and popular stories curated just for you.
+              Discover our most <InlineLink href="/insights/case-studies">impactful and popular stories</InlineLink> curated just for you.
             </p>
           </div>
 
@@ -137,7 +138,9 @@ async function InsightsPageContent() {
               Recent <span className="text-[#7A1F5C]">Articles</span>
             </h2>
             <p className="text-gray-500 leading-relaxed">
-              Stay ahead of the curve with our recently published sector analyses and talent insights.
+              Stay ahead of the curve with our recently published{' '}
+              <InlineLink href="/industries">sector analyses</InlineLink> and{' '}
+              <InlineLink href="/insights/blogs">talent insights</InlineLink>.
             </p>
           </div>
 
@@ -168,7 +171,9 @@ async function InsightsPageContent() {
               Explore by <span className="text-[#7A1F5C]">Category</span>
             </h2>
             <p className="text-gray-500 leading-relaxed">
-              Navigate directly to strategic perspectives curated specifically for your organizational vertical.
+              Navigate directly to{' '}
+              <InlineLink href="/insights/client-transformations">strategic perspectives</InlineLink> curated specifically for your{' '}
+              <InlineLink href="/industries">organizational vertical</InlineLink>.
             </p>
           </div>
 
@@ -192,7 +197,7 @@ async function InsightsPageContent() {
       <section id="cta">
         <CTASection 
           title="Get Insights Delivered"
-          subtitle="Join 10,000+ enterprise leaders receiving our monthly briefing on recruitment trends, sector analysis, and talent strategies."
+          subtitle="Join 10,000+ enterprise leaders receiving our monthly briefing on [recruitment trends](/insights/blogs), [sector analysis](/industries), and [talent strategies](/services)."
           primaryLabel="Subscribe to Newsletter"
           primaryHref="/contact"
           secondaryLabel="Talk to an Expert"

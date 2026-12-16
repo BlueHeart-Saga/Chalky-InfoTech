@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import Link from 'next/link';
 import { ArrowUpRight, Search } from 'lucide-react';
 import RotatingText from '@/components/RotatingText';
+import { InlineLink } from '@/components/InlineLink';
 
 export default function JobsHero() {
   return (
@@ -56,7 +57,7 @@ export default function JobsHero() {
           </motion.h1>
 
           <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.2 }} className="text-[#8A8A8A] text-sm sm:text-base md:text-xl leading-relaxed mb-12 max-w-3xl mx-auto font-medium px-4">
-            Explore opportunities across technology, healthcare, finance, education, retail, and emerging industries through Chalky Infotech's exclusive recruitment network.
+            Explore opportunities across <InlineLink href="/industries/it-technology">technology</InlineLink>, <InlineLink href="/industries/healthcare-life-sciences">healthcare</InlineLink>, <InlineLink href="/industries/banking-finance">finance</InlineLink>, education, <InlineLink href="/industries/retail-ecommerce">retail</InlineLink>, and emerging industries through Chalky Infotech's exclusive <InlineLink href="/services">recruitment network</InlineLink>.
           </motion.p>
 
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.3 }} className="flex flex-col sm:flex-row justify-center gap-4 sm:gap-6 w-full sm:w-auto px-4">

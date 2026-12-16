@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import { Globe2, ArrowRight } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
+import { InlineLink, RichText } from '@/components/InlineLink';
 import OfficeLocations from '../contact/OfficeLocations';
 
 import glob1 from '@/assets/Services/Global-WorkForce-Support/1.png';
@@ -25,7 +26,7 @@ const supportRegions = [
     title: 'India Talent Hubs',
     subtitle: 'Chennai & Thoothukudi',
     type: 'Delivery Center',
-    desc: 'Deep technical sourcing and engineering delivery centers driving scalable recruitment operations.',
+    desc: 'Deep technical sourcing and [engineering delivery centers](/capabilities/software-engineering) driving scalable recruitment operations.',
     image: glob2,
   },
   {
@@ -66,7 +67,7 @@ export default function GlobalWorkforceSupport() {
               Global <span className="text-[#7A1F5C]">Workforce Support</span>
             </h2>
             <p className="text-[#8A8A8A] text-base md:text-lg mt-4 max-w-2xl mx-auto leading-relaxed">
-              We provide seamless cross-border recruitment and workforce management, connecting our <Link href="/about" className="text-[#7A1F5C] hover:underline font-semibold">centers of excellence</Link> in the UK and India with global <Link href="/contact" className="text-[#7A1F5C] hover:underline font-semibold">talent opportunities</Link>.
+              We provide seamless <InlineLink href="/services/remote-hiring-services">cross-border recruitment</InlineLink> and <InlineLink href="/services/managed-recruitment-services">workforce management</InlineLink>, connecting our <InlineLink href="/about">centers of excellence</InlineLink> in the UK and India with global <InlineLink href="/contact">talent opportunities</InlineLink>.
             </p>
           </motion.div>
 
@@ -113,7 +114,7 @@ export default function GlobalWorkforceSupport() {
                   <div className="flex items-start gap-3 mb-8 flex-1">
                     <Globe2 size={16} className="text-[#7A1F5C] mt-0.5 flex-shrink-0" />
                     <p className="text-[#4A4A4A] text-sm leading-relaxed">
-                      {region.desc}
+                      <RichText text={region.desc} />
                     </p>
                   </div>
 

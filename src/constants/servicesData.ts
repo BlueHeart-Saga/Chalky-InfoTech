@@ -111,7 +111,7 @@ export const SERVICES_DETAILED: ServiceDetail[] = [
     hero: {
       badge: 'Elite Tech Talent',
       title: 'IT Recruitment Services UK',
-      subtitle: 'Finding the right technology professionals goes beyond filling vacancies. Our IT recruitment services UK connect businesses with verified, skilled technology professionals on demand.',
+      subtitle: 'Finding the right [technology professionals](/capabilities) goes beyond [filling vacancies](/jobs). Our IT recruitment services UK connect businesses with verified, skilled technology professionals on demand.',
       image: itStaffingImg.src,
     },
     metaInfo: {
@@ -263,7 +263,7 @@ partnerHeadingLabel: "Partner Excellence",
   {
     title: 'Faster Project Delivery',
     description:
-      'Skilled professionals onboard quickly, reducing time-to-productivity.',
+      '[Skilled professionals](/capabilities/software-engineering) onboard quickly, reducing time-to-productivity.',
   },
   {
     title: 'Reduced Hiring Risk',
@@ -273,12 +273,12 @@ partnerHeadingLabel: "Partner Excellence",
   {
     title: 'Scalable Teams',
     description:
-      'Scale up or down based on project demand without long-term overhead.',
+      'Scale up or down based on [project demand](/services/contract-recruitment-services) without long-term overhead.',
   },
   {
     title: 'Cost Efficiency',
     description:
-      'Cut recruitment costs by up to 40% with our managed staffing model.',
+      'Cut recruitment costs by up to 40% with our [managed staffing model](/services/managed-recruitment-services).',
   },
   {
     title: 'Focus on Core Business',
@@ -292,27 +292,27 @@ partnerHeadingLabel: "Partner Excellence",
   },
 ],
     process: [
-      { title: 'Understand', desc: 'We deep-dive into your role, tech stack & team dynamics.' },
-      { title: 'Source & Screen', desc: 'We identify, assess & shortlist from our verified talent pool.' },
+      { title: 'Understand', desc: 'We deep-dive into your role, [tech stack](/capabilities/software-engineering) & team dynamics.' },
+      { title: 'Source & Screen', desc: 'We identify, assess & shortlist from our [verified talent pool](/jobs).' },
       { title: 'Match & Present', desc: 'You receive 2–3 curated profiles, not a pile of resumes.' },
       { title: 'Place & Support', desc: 'We manage onboarding and stay with you post-placement.' }
     ],
     faqs: [
-      { q: 'What are IT recruitment services?', a: 'IT recruitment services connect businesses with qualified technology professionals who match their technical requirements, experience, and business goals.' },
-      { q: 'Why choose Chalky Infotech for IT recruitment in the UK?', a: 'Chalky Infotech combines industry knowledge, specialist expertise, and structured assessments to connect UK businesses with suitable IT professionals.' },
-      { q: 'What types of IT roles do you recruit for?', a: 'We recruit software developers, cloud engineers, AI specialists, cybersecurity professionals, data engineers, IT managers, and other technology specialists.' },
-      { q: 'Do you provide permanent and contract IT recruitment?', a: 'Yes. We provide permanent, contract, temporary, and contract-to-hire recruitment options based on business requirements.' },
-      { q: 'How do your IT recruitment services work?', a: 'We understand your requirements, identify suitable professionals, assess their skills, and present shortlisted candidates for your consideration.' },
-      { q: 'Do you provide IT recruitment services across the UK?', a: 'Yes. We support organisations across the UK with IT recruitment solutions tailored to their technical and workforce requirements.' },
-      { q: 'Can you recruit senior-level IT professionals?', a: 'Yes. Our executive search services help businesses identify experienced technology leaders, IT directors, architects, and senior management professionals.' },
-      { q: 'What tech stacks and developer domains do you specialize in sourcing?', a: 'Our domain-specific recruiters cover the entire modern tech ecosystem, including Cloud Engineers (AWS, Azure, GCP), DevOps Specialists, Software Engineers (React, Node, Python, Java, .NET), Data Engineers & Architects, AI/ML Engineers, QA Automation Specialists, and IT Support Professionals.' },
-      { q: 'What is the cost structure for your IT Recruitment Services solution?', a: 'For contract staffing, we operate on a transparent margin-inclusive day-rate basis. For permanent IT recruitment, our fee is calculated as a percentage of the candidate\'s first-year base salary. We offer competitive tiered pricing and volume discounts for enterprises building dedicated squads.' },
-      { q: 'How do you conduct technical assessment to verify developer skills?', a: 'We use a 3-tier assessment workflow: first, an automated technical coding challenge tailored to your stack; second, a live technical interview led by our senior engineering advisors; and third, code quality reviews and reference verifications to guarantee practical hands-on capabilities.' }
+      { q: 'What are IT recruitment services?', a: 'IT recruitment services connect businesses with [qualified technology professionals](/capabilities) who match their technical requirements, experience, and business goals.' },
+      { q: 'Why choose Chalky Infotech for IT recruitment in the UK?', a: '[Chalky Infotech](/about) combines [industry knowledge](/industries), specialist expertise, and structured assessments to connect UK businesses with suitable IT professionals.' },
+      { q: 'What types of IT roles does Chalky Infotech recruit for?', a: 'We recruit [software developers](/capabilities/software-engineering), [cloud engineers](/capabilities/cloud-devops), [AI specialists](/capabilities/ai-machine-learning), cybersecurity professionals, data engineers, IT managers, and other technology specialists.' },
+      { q: 'Does Chalky Infotech provide permanent and contract IT recruitment?', a: 'Yes. We provide [permanent](/services/permanent-recruitment-services), [contract](/services/contract-recruitment-services), [temporary](/services/temporary-recruitment-services), and contract-to-hire recruitment options based on business requirements.' },
+      { q: "How do Chalky Infotech's IT recruitment services work?", a: 'We [understand your requirements](/contact), identify suitable professionals, assess their skills, and present shortlisted candidates for your consideration.' },
+      { q: 'Does Chalky Infotech provide IT recruitment services across the UK?', a: 'Yes. We support [organisations across the UK](/industries) with IT recruitment solutions tailored to their technical and [workforce requirements](/services/managed-recruitment-services).' },
+      { q: 'Can Chalky Infotech recruit senior-level IT professionals?', a: 'Yes. Our [executive search services](/services/executive-recruitment-services) help businesses identify experienced [technology leaders](/capabilities/product-technology-leadership), IT directors, architects, and senior management professionals.' },
+      { q: 'What tech stacks and developer domains does Chalky Infotech specialize in sourcing?', a: 'Our domain-specific recruiters cover the entire modern tech ecosystem, including [Cloud Engineers](/capabilities/cloud-devops) (AWS, Azure, GCP), DevOps Specialists, Software Engineers (React, Node, Python, Java, .NET), [Data Engineers & Architects](/capabilities/data-analytics), AI/ML Engineers, [QA Automation Specialists](/capabilities/quality-engineering), and IT Support Professionals.' },
+      { q: "What is the cost structure for Chalky Infotech's IT Recruitment Services solution?", a: 'For [contract staffing](/services/contract-recruitment-services), we operate on a transparent margin-inclusive day-rate basis. For [permanent IT recruitment](/services/permanent-recruitment-services), our fee is calculated as a percentage of the candidate\'s first-year base salary. We offer competitive tiered pricing and volume discounts for enterprises building dedicated squads.' },
+      { q: 'How does Chalky Infotech conduct technical assessment to verify developer skills?', a: 'We use a 3-tier assessment workflow: first, an automated [technical coding challenge](/capabilities/software-engineering) tailored to your stack; second, a live technical interview led by our senior engineering advisors; and third, [code quality reviews](/capabilities/quality-engineering) and reference verifications to guarantee practical hands-on capabilities.' }
     ],
     features: [
       { title: '48-Hour Talent Matching', desc: 'No long waiting cycles.', icon: 'Clock' },
       { title: '3-Layer Candidate Vetting', desc: 'Only qualified professionals reach you.', icon: 'ShieldCheck' },
-      { title: 'Dedicated Account Manager', desc: 'One point of contact, zero confusion.', icon: 'UserCircle' },
+      { title: 'Dedicated Account Manager', desc: '[One point of contact](/contact), zero confusion.', icon: 'UserCircle' },
       { title: 'Domain-Specific Recruiters', desc: 'We know your tech stack, not just job titles.', icon: 'Code2' },
       { title: 'Zero Replacement Fee', desc: 'Wrong fit? We fix it at no extra cost.', icon: 'Zap' }
     ]
@@ -325,7 +325,7 @@ partnerHeadingLabel: "Partner Excellence",
     hero: {
       badge: 'Leadership & Strategy',
       title: 'Executive Recruitment Services',
-      subtitle: 'Connecting you with exceptional executive talent to strengthen leadership, accelerate growth, and achieve long-term success.',
+      subtitle: 'Connecting you with exceptional executive talent to [strengthen leadership](/capabilities/product-technology-leadership), accelerate growth, and achieve [long-term success](/services/permanent-recruitment-services).',
       image: executiveSearchImg.src,
     },
     metaInfo: {
@@ -450,7 +450,7 @@ bottomOutcomesDescription: `
 benefitsHeadingLabel: 'Core Advantages',
 benefitsTitle: 'Strategic Executive Recruitment Services Benefits',
 benefitsDescription:
-  'Our tailored recruitment solutions deliver measurable impact, helping your organisation build high-performing teams and achieve long-term success.',
+  'Our [tailored recruitment solutions](/services) deliver measurable impact, helping your organisation build high-performing teams and achieve long-term success.',
 supportHeadingLabel: 'Global Sector Support',
 
 supportTitle: 'Cross-Border Executive Recruitment Services & Industry Expertise',
@@ -488,7 +488,7 @@ processDescription:
   {
     title: 'Global Network',
     description:
-      'Tap into our private pipeline of passive C-suite and executive leaders across major tech hubs.',
+      'Tap into our private pipeline of passive C-suite and executive leaders across [major tech hubs](/industries/it-technology).',
   },
   {
     title: 'Behavioral Assessment',
@@ -498,12 +498,12 @@ processDescription:
   {
     title: 'Market Mapping',
     description:
-      'Gain deep intelligence on candidate compensation, competitor structures, and executive availability.',
+      'Gain [deep intelligence](/insights) on candidate compensation, competitor structures, and executive availability.',
   },
   {
     title: 'Board Consulting',
     description:
-      'Align board-level expectations with prospective leaders for long-term governance success.',
+      'Align board-level expectations with [prospective leaders](/capabilities/product-technology-leadership) for long-term governance success.',
   },
   {
     title: 'Cultural Alignment',
@@ -512,21 +512,21 @@ processDescription:
   },
 ],
     process: [
-      { title: 'Strategic Briefing', desc: 'Defining the leadership vision and requirements.' },
-      { title: 'Confidential Search', desc: 'Engaging top-tier passive candidates discreetly.' },
+      { title: 'Strategic Briefing', desc: 'Defining the [leadership vision](/capabilities/product-technology-leadership) and requirements.' },
+      { title: 'Confidential Search', desc: 'Engaging top-tier [passive candidates](/services/permanent-recruitment-services) discreetly.' },
       { title: 'Executive Review', desc: 'Multi-stage leadership potential assessments.' },
       { title: 'Appointment', desc: 'Comprehensive offer and onboarding management.' }
     ],
     faqs: [
-      { q: 'How does Chalky Infotech ensure confidentiality during an executive recruitment services?', a: 'We maintain the highest level of confidentiality throughout our executive recruitment services. We use strict non-disclosure agreements, secure data handling practices, and discreet communication protocols to safeguard the interests of both our clients and prospective candidates.' },
-      { q: 'What is your success rate for executive recruitment services?', a: ' We maintain a 98% success rate for executive recruitment services, driven by our deep industry expertise, rigorous candidate evaluation, and a proven, data-driven recruitment methodology.' },
-      { q: 'How do you identify and attract top talent for executive recruitment services globally?', a: 'Our expert recruiters leverage deep industry networks, advanced sourcing tools, and a rigorous screening process to identify and engage high-calibre professionals, ensuring the right talent matches your organization’s unique needs across global markets.' },
-      { q: 'What methodology do you use for leadership and behavioral assessments in executive recruitment services?', a: ' We use a structured and data-driven assessment methodology that combines behavioral interviewing, psychometric tools, and leadership competency frameworks to evaluate a candidate’s skills, potential, cultural fit, and ability to create long-term impact.' },
-      { q: 'Can you provide benchmarking and market mapping for executive recruitment services?', a: 'Yes, we offer comprehensive market intelligence, salary benchmarking, and talent mapping to help you make informed hiring decisions and stay competitive in attracting and retaining top executive talent.' },
-      { q: 'How do you ensure cultural alignment between executive hires and the board?', a: ' We use a structured cultural assessment framework to evaluate alignment across values, leadership style, and organizational goals — ensuring every executive we place integrates seamlessly with your board and leadership team.' },
-      { q: 'What is the typical duration of a high-impact executive recruitment services project?', a: ' Our executive recruitment services projects typically take between 4 to 10 weeks, depending on the role complexity, market availability, and specific client requirements.' },
-      { q: 'Do you offer post-placement onboarding support for new executive hires?', a: ' Yes, we provide tailored post-placement support, including onboarding guidance and regular check-ins during the first 90 days, to help new executives integrate successfully and deliver early impact.' },
-      { q: 'How do you handle executive recruitment services projects for sensitive "confidential replacement" roles?', a: '  We manage sensitive and confidential recruitment projects with the highest level of discretion, using strict confidentiality protocols, limited communication channels, and a careful, targeted approach to protect your organization’s interests and brand reputation.' }
+      { q: 'How does Chalky Infotech ensure confidentiality during an executive recruitment services?', a: 'We maintain the highest level of confidentiality throughout our executive recruitment services. We use strict non-disclosure agreements, [secure data handling practices](/privacy-policy), and discreet communication protocols to safeguard the interests of both our clients and prospective candidates.' },
+      { q: "What is Chalky Infotech's success rate for executive recruitment services?", a: ' We maintain a 98% success rate for executive recruitment services, driven by our [deep industry expertise](/industries), rigorous candidate evaluation, and a proven, [data-driven recruitment methodology](/insights/case-studies).' },
+      { q: 'How does Chalky Infotech identify and attract top talent for executive recruitment services globally?', a: 'Our expert recruiters leverage [deep industry networks](/industries), advanced sourcing tools, and a rigorous screening process to identify and engage high-calibre professionals, ensuring the right talent matches your organization’s unique needs across [global markets](/services/remote-hiring-services).' },
+      { q: 'What methodology does Chalky Infotech use for leadership and behavioral assessments in executive recruitment services?', a: ' We use a structured and data-driven assessment methodology that combines behavioral interviewing, psychometric tools, and [leadership competency frameworks](/capabilities/product-technology-leadership) to evaluate a candidate’s skills, potential, cultural fit, and ability to create long-term impact.' },
+      { q: 'Can Chalky Infotech provide benchmarking and market mapping for executive recruitment services?', a: 'Yes, we offer comprehensive [market intelligence](/insights), salary benchmarking, and talent mapping to help you make informed hiring decisions and stay competitive in attracting and retaining top executive talent.' },
+      { q: 'How does Chalky Infotech ensure cultural alignment between executive hires and the board?', a: ' We use a structured cultural assessment framework to evaluate alignment across values, leadership style, and organizational goals — ensuring every executive we place integrates seamlessly with your board and [leadership team](/capabilities/product-technology-leadership).' },
+      { q: 'What is the typical duration of a high-impact executive recruitment services project?', a: ' Our executive recruitment services projects typically take between 4 to 10 weeks, depending on the role complexity, market availability, and [specific client requirements](/contact).' },
+      { q: 'Does Chalky Infotech offer post-placement onboarding support for new executive hires?', a: ' Yes, we provide [tailored post-placement support](/about), including onboarding guidance and regular check-ins during the first 90 days, to help new executives integrate successfully and deliver early impact.' },
+      { q: 'How does Chalky Infotech handle executive recruitment services projects for sensitive "confidential replacement" roles?', a: '  We manage sensitive and confidential recruitment projects with the highest level of discretion, using [strict confidentiality protocols](/privacy-policy), limited communication channels, and a careful, targeted approach to protect your organization’s interests and brand reputation.' }
     ],
     features: [
       { title: 'Global Talent Access', desc: 'Salary and competency benchmarking across international leadership markets.', icon: 'Globe' },
@@ -544,7 +544,7 @@ processDescription:
     hero: {
       badge: 'Flexible Workforce',
       title: 'Contract Recruitment Services in uk',
-      subtitle: 'Flexible recruitment services that connect organizations with top talent for short-term, long-term, or project-based roles.',
+      subtitle: 'Flexible recruitment services that connect organizations with [top talent](/capabilities) for [short-term](/services/temporary-recruitment-services), [long-term](/services/permanent-recruitment-services), or project-based roles.',
       image: contractStaffingImg.src,
     },
     metaInfo: {
@@ -731,12 +731,12 @@ partnerHeadingLabel: "Partner Excellence",
   {
     title: 'Specialist Network',
     description:
-      'Access niche technical experts for specific project deliverables and cloud migrations.',
+      'Access [niche technical experts](/capabilities) for specific project deliverables and [cloud migrations](/capabilities/cloud-devops).',
   },
   {
     title: 'Scalable Support',
     description:
-      'Quickly expand team bandwidth to handle seasonal demands or tight project deadlines.',
+      'Quickly expand team bandwidth to handle [seasonal demands](/services/temporary-recruitment-services) or tight project deadlines.',
   },
   {
     title: 'Fast Onboarding',
@@ -746,26 +746,26 @@ partnerHeadingLabel: "Partner Excellence",
 ],
     process: [
       { title: 'Project Scoping', desc: 'Understanding your specific project deliverables.' },
-      { title: 'Rapid Sourcing', desc: 'Identifying available contract professionals.' },
+      { title: 'Rapid Sourcing', desc: 'Identifying [available contract professionals](/jobs).' },
       { title: 'Compliance', desc: 'Managing contracts and IR35 compliance.' },
       { title: 'Deployment', desc: 'Fast onboarding and project start.' }
     ],
     faqs: [
-      { q: 'How quickly can Chalky Infotech fill urgent project-based contract roles?', a: ' Through our contract recruitment service, we can typically present pre-vetted, ready-to-work contract specialists within 48 to 72 hours for most technical and operational requirements.' },
-      { q: 'Do you manage payroll and compliance for all contract staff?', a: 'Yes, our contract recruitment service includes end-to-end payroll processing and full compliance management, ensuring you focus on projects while we handle the rest.' },
-      { q: 'What are the benefits of using contract staffing for agile project delivery?', a: 'Our contract recruitment service gives you rapid access to specialized talent, ensuring on-time delivery, flexibility, and cost efficiency. You can scale your team up or down as per project needs without long-term commitments.' },
-      { q: 'How do you handle IR35 compliance and other local labor regulations?', a: ' Our contract recruitment service ensures full IR35 compliance and adherence to all local labor regulations. We manage assessments, documentation, and ongoing compliance, so you remain protected and audit-ready.' },
-      { q: 'Can I scale my contract workforce up or down based on project needs?', a: ' Yes, our contract recruitment service is designed for flexibility. You can quickly scale your team up or down based on project requirements—ensuring the right talent at the right time without long-term commitments.' },
-      { q: 'What technical specialties do you provide through your contract network?', a: 'Our contract recruitment service spans 12+ industries, including IT, Engineering, BFSI, Healthcare, Retail, Manufacturing, and more. We tailor solutions to match your industry-specific talent needs.' },
-      { q: 'How do you ensure contract professionals integrate seamlessly with internal teams?', a: 'As part of our contract recruitment service, we conduct a thorough onboarding process, set clear expectations, and provide ongoing support to ensure smooth collaboration and alignment with your team’s goals.' },
-      { q: 'What is the maximum duration for a contract staffing engagement?', a: 'Our contract recruitment service offers flexible engagement durations. We support short-term, long-term, and project-based hiring based on your specific business needs.' },
-      { q: 'Do you offer temp-to-perm conversion options for contract hires?', a: 'Yes, our contract recruitment service includes temp-to-perm conversion options, allowing you to evaluate performance and transition top talent to permanent roles.' }
+      { q: 'How quickly can Chalky Infotech fill urgent project-based contract roles?', a: ' Through our contract recruitment service, we can typically present pre-vetted, ready-to-work contract specialists within 48 to 72 hours for most [technical and operational requirements](/capabilities).' },
+      { q: 'Does Chalky Infotech manage payroll and compliance for all contract staff?', a: 'Yes, our contract recruitment service includes end-to-end payroll processing and [full compliance management](/services/managed-recruitment-services), ensuring you focus on projects while we handle the rest.' },
+      { q: 'What are the benefits of using contract staffing for agile project delivery?', a: 'Our contract recruitment service gives you rapid access to [specialized talent](/capabilities), ensuring on-time delivery, flexibility, and cost efficiency. You can scale your team up or down as per project needs without long-term commitments.' },
+      { q: 'How does Chalky Infotech handle IR35 compliance and other local labor regulations?', a: ' Our contract recruitment service ensures full IR35 compliance and adherence to all [local labor regulations](/right-to-work). We manage assessments, documentation, and ongoing compliance, so you remain protected and audit-ready.' },
+      { q: 'Can I scale my contract workforce up or down based on project needs?', a: ' Yes, our contract recruitment service is designed for flexibility. You can quickly scale your team up or down based on project requirements—ensuring the [right talent](/jobs) at the right time without long-term commitments.' },
+      { q: 'What technical specialties does Chalky Infotech provide through its contract network?', a: 'Our contract recruitment service spans [12+ industries](/industries), including IT, [Engineering](/industries/engineering-infrastructure), BFSI, [Healthcare](/industries/healthcare-life-sciences), Retail, Manufacturing, and more. We tailor solutions to match your industry-specific talent needs.' },
+      { q: 'How does Chalky Infotech ensure contract professionals integrate seamlessly with internal teams?', a: 'As part of our contract recruitment service, we conduct a thorough onboarding process, set clear expectations, and provide [ongoing support](/contact) to ensure smooth collaboration and alignment with your team’s goals.' },
+      { q: 'What is the maximum duration for a contract staffing engagement?', a: 'Our contract recruitment service offers flexible engagement durations. We support [short-term](/services/temporary-recruitment-services), [long-term](/services/permanent-recruitment-services), and project-based hiring based on your specific business needs.' },
+      { q: 'Does Chalky Infotech offer temp-to-perm conversion options for contract hires?', a: 'Yes, our contract recruitment service includes temp-to-perm conversion options, allowing you to evaluate performance and transition top talent to [permanent roles](/services/permanent-recruitment-services).' }
     ],
     features: [
       { title: '48–72hr Time-to-Hire', desc: 'Contract specialists on-site or remote within two to three business days.', icon: 'Clock' },
       { title: 'IR35 & EOR Compliance', desc: 'Full status determination and payroll management for every UK engagement.', icon: 'ShieldCheck' },
       { title: 'Scalable Talent Solutions', desc: 'Increase or decrease headcount instantly as project phases evolve.', icon: 'Users' },
-      { title: 'Flexible Engagement Models', desc: 'Convert high-performing contractors into permanent hires seamlessly.', icon: 'TrendingUp' },
+      { title: 'Flexible Engagement Models', desc: 'Convert high-performing contractors into [permanent hires](/services/permanent-recruitment-services) seamlessly.', icon: 'TrendingUp' },
       { title: 'Zero Admin Burden', desc: 'We handle contracts, taxes and compliance — you focus on delivery.', icon: 'CheckCircle' }
     ]
   },
@@ -777,7 +777,7 @@ partnerHeadingLabel: "Partner Excellence",
     hero: {
       badge: 'Long-term Success',
       title: 'Permanent Recruitment Services',
-      subtitle: 'Find the right talent with trusted permanent recruitment services in UK. Connect with Skilled professionals for a Better fit and Long-term hiring.',
+      subtitle: 'Find the [right talent](/capabilities) with trusted permanent recruitment services in UK. Connect with [Skilled professionals](/jobs) for a Better fit and Long-term hiring.',
       image: permanentHiringImg.src,
     },
     metaInfo: {
@@ -932,7 +932,7 @@ processDescription:
   {
     title: 'High Retention',
     description:
-      'A focus on career goals and culture fit means hires stay and grow with your business.',
+      'A focus on [career goals](/jobs) and culture fit means hires stay and grow with your business.',
   },
   {
     title: 'Cultural Alignment',
@@ -947,12 +947,12 @@ processDescription:
   {
     title: 'Targeted Headhunting',
     description:
-      "We proactively approach passive candidates who aren't job-hunting but fit your profile.",
+      "We proactively approach [passive candidates](/services/executive-recruitment-services) who aren't job-hunting but fit your profile.",
   },
   {
     title: 'Brand Advocacy',
     description:
-      'We represent your employer brand professionally, leaving candidates with a lasting positive impression.',
+      'We represent your [employer brand](/about) professionally, leaving candidates with a lasting positive impression.',
   },
   {
     title: 'Replacement Support',
@@ -962,25 +962,25 @@ processDescription:
 ],
     process: [
       { title: 'Culture Deep-dive', desc: 'Mapping your internal culture and values.' },
-      { title: 'Targeted Search', desc: 'Sourcing talent that wants to grow with you.' },
+      { title: 'Targeted Search', desc: '[Sourcing talent](/jobs) that wants to grow with you.' },
       { title: 'Multi-stage Vetting', desc: 'Deep-dive interviews and reference checks.' },
       { title: 'Placement', desc: 'Ensuring a smooth transition and onboarding.' }
     ],
     faqs: [
-      { q: 'What is a permanent recruitment service?', a: 'A service that helps UK businesses find and hire full-time, long-term employees, han-dling sourcing, vetting, and onboarding support.' },
-      { q: 'How is permanent recruitment different from contract recruitment?', a: 'Permanent recruitment fills ongoing, full-time roles; contract recruitment covers short-term or project-based work.' },
-      { q: 'How much do UK permanent recruitment agencies charge?', a: 'Usually 15–25% of the candidate\'s first-year salary, paid once the hire is confirmed.' },
-      { q: 'How long does permanent recruitment take?', a: 'Typically 4–8 weeks from brief to offer, longer for senior or highly technical roles.' },
-      { q: 'What industries do permanent recruitment agencies cover?', a: 'Most commonly IT, finance, engineering, healthcare, legal, and executive hiring.' },
-      { q: 'Do agencies offer a replacement guarantee?', a: 'Many offer a replacement period at no extra cost if a hire doesn\'t work out terms vary by agency.' },
-      { q: 'What is passive headhunting?', a: 'Approaching skilled candidates who aren\'t actively job-hunting but may consider the right role.' },
-      { q: 'Can a UK recruitment agency hire internationally?', a: 'Yes  many, including cross-border agencies, also source and place talent overseas.' },
-      { q: 'Does IR35 apply to permanent recruitment?', a: 'No, IR35 targets contractors, not permanent employees, though agencies stay compliant across all hiring models.' },
-      { q: 'How do I choose the right permanent recruitment agency?', a: 'Look at their industry specialism, vetting process, retention track record, and fee trans-parency.' }
+      { q: 'What is a permanent recruitment service?', a: 'A service that helps [UK businesses](/industries) find and hire full-time, long-term employees, handling sourcing, vetting, and onboarding support.' },
+      { q: 'How is permanent recruitment different from contract recruitment?', a: 'Permanent recruitment fills ongoing, full-time roles; [contract recruitment](/services/contract-recruitment-services) covers [short-term](/services/temporary-recruitment-services) or project-based work.' },
+      { q: 'How much do UK permanent recruitment agencies charge?', a: 'Usually 15–25% of the candidate\'s first-year salary, [paid once the hire is confirmed](/terms-conditions).' },
+      { q: 'How long does permanent recruitment take?', a: 'Typically 4–8 weeks from brief to offer, longer for [senior](/services/executive-recruitment-services) or [highly technical roles](/services/it-recruitment-services).' },
+      { q: 'What industries do permanent recruitment agencies cover?', a: 'Most commonly [IT](/industries/it-technology), [finance](/industries/banking-finance), engineering, [healthcare](/industries/healthcare-life-sciences), legal, and executive hiring.' },
+      { q: 'Do permanent recruitment agencies offer a replacement guarantee?', a: 'Many offer a [replacement period](/terms-conditions) at no extra cost if a hire doesn\'t work out — terms vary by agency.' },
+      { q: 'What is passive headhunting in permanent recruitment?', a: 'Approaching [skilled candidates](/jobs) who aren\'t actively job-hunting but may consider the right role.' },
+      { q: 'Can a UK recruitment agency hire internationally?', a: 'Yes — many, including cross-border agencies, also source and [place talent overseas](/services/remote-hiring-services).' },
+      { q: 'Does IR35 apply to permanent recruitment?', a: 'No, IR35 targets [contractors](/services/contract-recruitment-services), not permanent employees, though agencies stay compliant across [all hiring models](/services).' },
+      { q: 'How do I choose the right permanent recruitment agency?', a: 'Look at their [industry specialism](/industries), vetting process, [retention track record](/insights/case-studies), and fee transparency.' }
     ],
     features: [
       { title: 'Cultural Mapping', desc: 'Deep-dive analysis of your values, environment and team dynamics before search begins.', icon: 'Heart' },
-      { title: 'Passive Headhunting', desc: 'Targeted outreach to high-calibre professionals not active on the open market.', icon: 'Target' },
+      { title: 'Passive Headhunting', desc: 'Targeted outreach to [high-calibre professionals](/capabilities) not active on the open market.', icon: 'Target' },
       { title: 'Multi-Stage Vetting', desc: 'Technical, motivational and cultural fit assessment before any profile is presented.', icon: 'ShieldCheck' },
       { title: 'Retention Focused', desc: 'Placements averaging 3+ years tenure through precision alignment methodology.', icon: 'TrendingUp' },
       { title: 'Placement Guarantee', desc: 'Structured re-engagement at no additional cost if a hire does not meet expectations.', icon: 'Award' }
@@ -994,7 +994,7 @@ processDescription:
     hero: {
       badge: 'Rapid Response',
       title: 'Temporary Recruitment Services',
-      subtitle: 'Find qualified professionals quickly through flexible recruitment solutions that help businesses manage seasonal demand, short-term projects, and temporary workforce requirements.',
+      subtitle: 'Find [qualified professionals](/jobs) quickly through flexible recruitment solutions that help businesses manage seasonal demand, [short-term projects](/services/contract-recruitment-services), and temporary workforce requirements.',
       image: temporaryRecruitmentImg.src,
     },
     metaInfo: {
@@ -1139,17 +1139,17 @@ processDescription:
   {
     title: 'Flexible Contracts',
     description:
-      'Choose flexible staffing options to manage workload changes without long-term commitments.',
+      'Choose [flexible staffing options](/services/contract-recruitment-services) to manage workload changes without long-term commitments.',
   },
   {
     title: 'Payroll Management',
     description:
-      'We manage timesheets, payroll, worker payments, and related compliance tasks.',
+      'We manage timesheets, payroll, worker payments, and related [compliance tasks](/right-to-work).',
   },
   {
     title: 'Bulk Staffing Support',
     description:
-      'We help businesses arrange large numbers of temporary workers for logistics, retail, and customer support.',
+      'We help businesses arrange large numbers of temporary workers for logistics, [retail](/industries/retail-ecommerce), and customer support.',
   },
   {
     title: 'Skilled and Verified Candidates',
@@ -1164,27 +1164,27 @@ processDescription:
 ],
     process: [
       { title: 'Demand Planning', desc: 'Forecasting your temp requirements.' },
-      { title: 'Rapid Sourcing', desc: 'Tapping into our "ready-to-go" talent pool.' },
-      { title: 'Deployment', desc: 'Getting staff on-site within 24-48 hours.' },
+      { title: 'Rapid Sourcing', desc: 'Tapping into our "ready-to-go" [talent pool](/jobs).' },
+      { title: 'Deployment', desc: 'Getting staff [on-site](/services/onsite-recruitment-services) within 24-48 hours.' },
       { title: 'Support', desc: 'Ongoing management of temp cohorts.' }
     ],
     faqs: [
-      { q: 'What Are Temporary Recruitment Services?', a: 'Temporary recruitment services help businesses find skilled workers for short-term roles, seasonal demand, and urgent staffing needs.' },
-      { q: 'Why Do Businesses Need Temporary Recruitment Services?', a: 'Businesses use temporary recruitment services to fill vacancies quickly, manage busy periods, and maintain daily operations.' },
-      { q: 'How Does the Temporary Recruitment Process Work?', a: 'The process includes understanding your staffing needs, sourcing candidates, screening applicants, and arranging suitable placements.' },
-      { q: 'How Quickly Can You Provide Temporary Staff?', a: 'The time depends on the role, required skills, and candidate availability. We aim to connect businesses with suitable candidates as quickly as possible.' },
-      { q: 'What Industries Do Your Temporary Recruitment Services Cover?', a: 'We support businesses across different industries, including IT, technology, administration, logistics, and customer support.' },
-      { q: 'Can I Hire Temporary Staff for Short-Term Projects?', a: 'Yes. We help businesses find temporary workers for short-term projects, seasonal work, and additional workforce requirements.' },
-      { q: 'Do You Screen Candidates Before Placement?', a: 'Yes. We assess candidate skills, experience, and suitability to help businesses find reliable temporary workers.' },
-      { q: 'Do You Provide Contract and Temporary Staffing?', a: 'Yes. We support businesses with temporary and contract recruitment based on their workforce requirements.' },
-      { q: 'Can You Help With Large-Scale Temporary Staffing?', a: 'Yes. We help businesses source multiple temporary workers to manage increased workloads and large staffing requirements.' }
+      { q: 'What Are Temporary Recruitment Services?', a: 'Temporary recruitment services help businesses find skilled workers for [short-term roles](/services/contract-recruitment-services), seasonal demand, and urgent staffing needs.' },
+      { q: 'Why Do Businesses Need Temporary Recruitment Services?', a: 'Businesses use temporary recruitment services to fill vacancies quickly, manage busy periods, and [maintain daily operations](/services/managed-recruitment-services).' },
+      { q: 'How Does the Temporary Recruitment Process Work?', a: 'The process includes [understanding your staffing needs](/contact), sourcing candidates, screening applicants, and arranging suitable placements.' },
+      { q: 'How Quickly Can Chalky Infotech Provide Temporary Staff?', a: 'The time depends on the role, [required skills](/capabilities), and candidate availability. We aim to connect businesses with suitable candidates as quickly as possible.' },
+      { q: "What Industries Do Chalky Infotech's Temporary Recruitment Services Cover?", a: 'We support businesses across [different industries](/industries), including [IT, technology](/industries/it-technology), administration, logistics, and customer support.' },
+      { q: 'Can I Hire Temporary Staff for Short-Term Projects?', a: 'Yes. We help businesses find temporary workers for [short-term projects](/services/contract-recruitment-services), seasonal work, and additional workforce requirements.' },
+      { q: 'Does Chalky Infotech Screen Temporary Candidates Before Placement?', a: 'Yes. We assess candidate skills, experience, and suitability to help businesses find [reliable temporary workers](/jobs).' },
+      { q: 'Does Chalky Infotech Provide Contract and Temporary Staffing?', a: 'Yes. We support businesses with temporary and [contract recruitment](/services/contract-recruitment-services) based on their workforce requirements.' },
+      { q: 'Can Chalky Infotech Help With Large-Scale Temporary Staffing?', a: 'Yes. We help businesses source multiple temporary workers to manage increased workloads and [large staffing requirements](/services/managed-recruitment-services).' }
     ],
     features: [
       { title: '24–48hr Mobilisation', desc: 'Pre-vetted temporary cohorts deployed within one to two business days UK-wide.', icon: 'Zap' },
       { title: 'High Volume Capacity', desc: 'Managing hundreds of simultaneous placements across multiple client sites.', icon: 'Layers' },
       { title: 'Fully Vetted Pool', desc: 'Identity, reference and role-specific competency checks for every temporary worker.', icon: 'CheckCircle' },
       { title: 'Managed Payroll', desc: 'Complete payroll, tax and administrative management for all temporary staff.', icon: 'BarChart' },
-      { title: 'Temp-to-Perm Pathway', desc: 'Seamless conversion for top-performing temporaries into long-term permanent roles.', icon: 'TrendingUp' }
+      { title: 'Temp-to-Perm Pathway', desc: 'Seamless conversion for top-performing temporaries into [long-term permanent roles](/services/permanent-recruitment-services).', icon: 'TrendingUp' }
     ]
   },
   {
@@ -1195,7 +1195,7 @@ processDescription:
     hero: {
       badge: 'Embedded Partnership',
       title: 'Onsite Recruitment Services in the UK',
-      subtitle: 'Our dedicated recruitment support with our onsite recruiters, working closely with your HR team to find the right talent for your business.',
+      subtitle: 'Our [dedicated recruitment support](/services/managed-recruitment-services) with our onsite recruiters, working closely with your HR team to find the [right talent](/capabilities) for your business.',
       image: onSiteRecruitmentImg.src,
     },
     metaInfo: {
@@ -1310,7 +1310,7 @@ bottomOutcomesDescription: `
 benefitsHeadingLabel: 'Core Advantages',
 benefitsTitle: 'Strategic Permanent Onsite Recruitment Services',
 benefitsDescription:
-  'Our onsite recruitment services help UK businesses improve their hiring process, find suitable candidates, and manage recruitment needs more effectively.',
+  'Our onsite recruitment services help UK businesses improve their hiring process, [find suitable candidates](/jobs), and manage recruitment needs more effectively.',
 supportHeadingLabel: 'Global Sector Support',
 
 supportTitle: 'UK Onsite Recruitment Services',
@@ -1319,7 +1319,7 @@ supportDescription:
   'We provide dedicated onsite recruitment support across the UK, helping businesses build skilled teams that meet their workforce needs.',
 
 supportSecondDescription:
-  'Our approach combines industry knowledge, candidate screening, and workforce support to find talent that matches your business goals and workplace culture.',
+  'Our approach combines [industry knowledge](/industries), candidate screening, and workforce support to find talent that matches your business goals and workplace culture.',
   supportClientTitle: 'Trusted by Global Leaders',
 
 supportClientDescription:
@@ -1347,7 +1347,7 @@ processDescription:
   {
     title: 'Lower Recruitment Costs',
     description:
-      'A simple and organised hiring process helps reduce recruitment costs and agency dependency.',
+      'A simple and organised hiring process helps reduce recruitment costs and [agency dependency](/services/managed-recruitment-services).',
   },
   {
     title: 'Faster Hiring Process',
@@ -1367,25 +1367,25 @@ processDescription:
   {
     title: 'Improved Hiring Process',
     description:
-      'We review recruitment steps and interview processes to make hiring easier and more effective.',
+      'We review recruitment steps and [interview processes](/insights/blogs) to make hiring easier and more effective.',
   },
 ],
     process: [
       { title: 'Integration', desc: 'Embedding our team into your culture.' },
-      { title: 'Audit & Design', desc: 'Optimizing your existing hiring workflow.' },
+      { title: 'Audit & Design', desc: 'Optimizing your [existing hiring workflow](/services/managed-recruitment-services).' },
       { title: 'Execution', desc: 'Full-cycle management from within.' },
-      { title: 'Reporting', desc: 'Data-driven insights on hiring performance.' }
+      { title: 'Reporting', desc: '[Data-driven insights](/insights) on hiring performance.' }
     ],
     faqs: [
-      { q: 'What Are Onsite Recruitment Services?', a: 'Onsite recruitment services provide dedicated recruiters who work directly with your business to manage hiring and find suitable candidates.' },
-      { q: 'How Do Onsite Recruitment Services Work?', a: 'Recruiters work alongside your HR team to understand job requirements, source candidates, conduct screening, and manage the recruitment process.' },
-      { q: 'Why Do Businesses Choose Onsite Recruitment?', a: 'Businesses choose onsite recruitment to improve hiring efficiency, reduce delays, and get dedicated recruitment support.' },
-      { q: 'What Is the Difference Between Onsite and Traditional Recruitment?', a: 'Onsite recruitment involves recruiters working directly with your team, while traditional recruitment is usually managed externally.' },
-      { q: 'Which Businesses Need Onsite Recruitment Services?', a: 'Businesses with regular hiring needs, large workforces, or multiple vacancies can benefit from onsite recruitment services.' },
-      { q: 'Can Onsite Recruiters Work with Our HR Team?', a: 'Yes. Onsite recruiters work closely with your HR team to understand staffing needs and support daily recruitment activities.' },
-      { q: 'How Do Onsite Recruitment Services Reduce Hiring Costs?', a: 'They help reduce recruitment delays, improve hiring processes, and lower dependency on multiple recruitment agencies.' },
-      { q: 'Do Onsite Recruiters Handle Candidate Screening?', a: 'Yes. They review applications, assess candidate skills, and shortlist suitable applicants for your vacancies.' },
-      { q: 'Can Onsite Recruitment Support High-Volume Hiring?', a: 'Yes. Onsite recruitment teams can help manage multiple vacancies and coordinate large-scale recruitment activities.' }
+      { q: 'What Are Onsite Recruitment Services?', a: 'Onsite recruitment services provide dedicated recruiters who work directly with your business to manage hiring and [find suitable candidates](/jobs).' },
+      { q: 'How Do Onsite Recruitment Services Work?', a: 'Recruiters work alongside your HR team to understand job requirements, source candidates, conduct screening, and [manage the recruitment process](/services/managed-recruitment-services).' },
+      { q: 'Why Do Businesses Choose Onsite Recruitment?', a: 'Businesses choose onsite recruitment to [improve hiring efficiency](/insights/blogs), reduce delays, and get dedicated recruitment support.' },
+      { q: 'What Is the Difference Between Onsite and Traditional Recruitment?', a: 'Onsite recruitment involves recruiters working directly with your team, while [traditional recruitment](/services/permanent-recruitment-services) is usually managed externally.' },
+      { q: 'Which Businesses Need Onsite Recruitment Services?', a: 'Businesses with regular hiring needs, [large workforces](/industries), or multiple vacancies can benefit from onsite recruitment services.' },
+      { q: 'Can Onsite Recruiters Work with Our HR Team?', a: 'Yes. Onsite recruiters work closely with your HR team to [understand staffing needs](/contact) and support daily recruitment activities.' },
+      { q: 'How Do Onsite Recruitment Services Reduce Hiring Costs?', a: 'They help reduce recruitment delays, improve hiring processes, and lower dependency on [multiple recruitment agencies](/services/managed-recruitment-services).' },
+      { q: 'Do Onsite Recruiters Handle Candidate Screening?', a: 'Yes. They review applications, [assess candidate skills](/capabilities), and shortlist suitable applicants for your vacancies.' },
+      { q: 'Can Onsite Recruitment Support High-Volume Hiring?', a: 'Yes. Onsite recruitment teams can help manage multiple vacancies and coordinate [large-scale recruitment activities](/services/temporary-recruitment-services).' }
     ],
     features: [
       { title: 'Brand Ambassador', desc: 'Our recruiters represent your employer brand as a true internal team member.', icon: 'Award' },
@@ -1403,7 +1403,7 @@ processDescription:
     hero: {
       badge: 'Operational Excellence',
       title: 'Managed Recruitment Service',
-      subtitle: 'Optimize your entire talent supply chain with strategic managed recruitment services and workforce technology. ',
+      subtitle: 'Optimize your [entire talent supply chain](/services) with strategic managed recruitment services and [workforce technology](/capabilities/enterprise-technology). ',
       image: managedServicesImg.src,
     },
     metaInfo: {
@@ -1560,12 +1560,12 @@ processDescription:
   {
     title: 'Compliance & Vetting',
     description:
-      'Automated background checks, Right-to-Work, and IR35 compliance audits.',
+      'Automated background checks, [Right-to-Work](/right-to-work), and IR35 compliance audits.',
   },
   {
     title: 'Cost Management',
     description:
-      'Optimize contingent workforce spend to save 10-15% on agency margins.',
+      'Optimize [contingent workforce](/services/contract-recruitment-services) spend to save 10-15% on agency margins.',
   },
   {
     title: 'Unified Analytics',
@@ -1575,7 +1575,7 @@ processDescription:
   {
     title: 'Strategic Planning',
     description:
-      'Use historical workforce metrics to forecast future resource requirements.',
+      'Use historical [workforce metrics](/capabilities/data-analytics) to forecast future resource requirements.',
   },
   {
     title: 'Quality Improvement',
@@ -1585,24 +1585,24 @@ processDescription:
 ],
     process: [
       { title: 'Strategy', desc: 'We understand your hiring requirements, business goals, and talent needs to create a recruitment approach aligned with your organization. ' },
-      { title: 'Sourcing', desc: 'We identify and connect you with qualified professionals through targeted sourcing strategies tailored to your specific roles and industry requirements. ' },
+      { title: 'Sourcing', desc: 'We identify and connect you with [qualified professionals](/jobs) through targeted sourcing strategies tailored to your specific roles and [industry requirements](/industries). ' },
       { title: 'Selection', desc: 'Our recruitment team manages screening, evaluation, and shortlisting to help you identify candidates with the right skills, experience, and cultural fit. ' },
       { title: 'Support', desc: 'We streamline the final hiring process and provide ongoing support to help you build a reliable, skilled, and high-performing workforce. ' }
     ],
     faqs: [
-      { q: 'What are the core benefits of implementing a Managed Recruitment Service model?', a: 'A Managed Recruitment Service centralises and streamlines your recruitment operations, providing greater control over the talent supply chain while improving hiring efficiency, compliance, cost management, and visibility across your workforce.' },
-      { q: 'How do you manage and coordinate a tier-1 network of partner agencies?', a: 'Our Managed Recruitment Service centralizes partner coordination, streamlines candidate delivery, maintains consistent hiring standards, and ensures agencies meet your specific quality and compliance requirements.' },
-      { q: 'What technology and Managed Recruitment Service platforms do you integrate with?', a: 'We are technology-agnostic and integrate with leading VMS platforms to streamline Managed Recruitment Service delivery through automated reporting and real-time visibility.' },
-      { q: 'How does Managed Recruitment Service ensure full compliance across a contingent workforce?', a: ' Managed Recruitment Service ensures compliance through standardized screening, document verification, ongoing workforce monitoring, and adherence to applicable employment, tax, and regulatory requirements.' },
-      { q: 'Can Managed Recruitment Service deliver significant cost savings for your business?', a: 'Yes, our Managed Recruitment Service reduces hiring inefficiencies, streamlines vendor coordination, improves workforce planning, and delivers measurable savings while maintaining quality and compliance.' },
-      { q: 'How does Managed Recruitment Service improve visibility across your workforce and hiring spend? ', a: 'Our Managed Recruitment Service provides visibility into recruitment spending, vendor performance, hiring trends, compliance metrics, and workforce data, enabling informed decisions and stronger cost control.' },
-      { q: 'What is your approach to transitioning from a decentralized hiring process?', a: 'Our Managed Recruitment Service follows a structured transition plan that maintains business continuity, aligns stakeholders, standardizes recruitment workflows, and brings vendors together under a unified hiring framework.' },
-      { q: 'Can your Managed Recruitment Service support our long-term workforce strategy?', a: 'Yes, our Managed Recruitment Service uses data-driven insights and labour market intelligence to forecast talent needs, identify skill gaps, and develop future-ready recruitment strategies aligned with your business objectives.' },
-      { q: 'Is Managed Recruitment Service suitable for businesses of all sizes?', a: 'Yes, our Managed Recruitment Service is designed for startups, mid-sized businesses, and large enterprises, providing scalable recruitment solutions that improve hiring efficiency, strengthen compliance, and support long-term workforce growth.' }
+      { q: 'What are the core benefits of implementing a Managed Recruitment Service model?', a: 'A Managed Recruitment Service centralises and streamlines your recruitment operations, providing greater control over the [talent supply chain](/services) while improving hiring efficiency, compliance, cost management, and visibility across your workforce.' },
+      { q: 'How does Chalky Infotech manage and coordinate a tier-1 network of partner agencies?', a: 'Our Managed Recruitment Service centralizes partner coordination, streamlines candidate delivery, maintains consistent hiring standards, and ensures agencies meet your specific quality and [compliance requirements](/right-to-work).' },
+      { q: 'What technology and Managed Recruitment Service platforms does Chalky Infotech integrate with?', a: 'We are technology-agnostic and integrate with [leading VMS platforms](/capabilities/enterprise-technology) to streamline Managed Recruitment Service delivery through automated reporting and real-time visibility.' },
+      { q: 'How does Managed Recruitment Service ensure full compliance across a contingent workforce?', a: ' Managed Recruitment Service ensures compliance through standardized screening, [document verification](/right-to-work), ongoing workforce monitoring, and adherence to applicable employment, tax, and regulatory requirements.' },
+      { q: 'Can Managed Recruitment Service deliver significant cost savings for your business?', a: 'Yes, our Managed Recruitment Service reduces hiring inefficiencies, streamlines vendor coordination, improves [workforce planning](/insights/blogs), and delivers measurable savings while maintaining quality and compliance.' },
+      { q: 'How does Managed Recruitment Service improve visibility across your workforce and hiring spend? ', a: 'Our Managed Recruitment Service provides visibility into recruitment spending, vendor performance, [hiring trends](/insights), compliance metrics, and [workforce data](/capabilities/data-analytics), enabling informed decisions and stronger cost control.' },
+      { q: "What is Chalky Infotech's approach to transitioning from a decentralized hiring process?", a: 'Our Managed Recruitment Service follows a [structured transition plan](/insights/client-transformations) that maintains business continuity, aligns stakeholders, standardizes recruitment workflows, and brings vendors together under a unified hiring framework.' },
+      { q: "Can Chalky Infotech's Managed Recruitment Service support our long-term workforce strategy?", a: 'Yes, our Managed Recruitment Service uses data-driven insights and [labour market intelligence](/insights) to forecast talent needs, identify [skill gaps](/capabilities), and develop future-ready recruitment strategies aligned with your business objectives.' },
+      { q: 'Is Managed Recruitment Service suitable for businesses of all sizes?', a: 'Yes, our Managed Recruitment Service is designed for [startups](/industries/it-technology), mid-sized businesses, and large enterprises, providing [scalable recruitment solutions](/services) that improve hiring efficiency, strengthen compliance, and support long-term workforce growth.' }
     ],
     features: [
       { title: 'Vendor Centralisation', desc: 'Single accountability across your entire staffing supplier network.', icon: 'Settings' },
-      { title: '100% Compliance', desc: 'Automated IR35, Right-to-Work and background checks for every worker.', icon: 'ShieldCheck' },
+      { title: '100% Compliance', desc: 'Automated IR35, [Right-to-Work](/right-to-work) and background checks for every worker.', icon: 'ShieldCheck' },
       { title: 'VMS Integration', desc: 'Tech-agnostic compatibility with Beeline, Fieldglass and all major platforms.', icon: 'Database' },
       { title: '10–15% Cost Savings', desc: 'Typical first-year cost reduction through centralised spend and vendor negotiation.', icon: 'TrendingDown' },
       { title: 'Workforce Analytics', desc: 'Unified dashboards for spend, vendor performance and compliance status.', icon: 'BarChart' }
@@ -1616,7 +1616,7 @@ processDescription:
     hero: {
       badge: 'Borderless Talent',
       title: 'Global Remote Hiring Services',
-      subtitle: 'Build high-performance borderless teams by accessing the world’s best talent, anywhere.',
+      subtitle: 'Build [high-performance borderless teams](/capabilities) by accessing the [world’s best talent](/industries), anywhere.',
       image: remoteHiringImg.src,
     },
     metaInfo: {
@@ -1736,7 +1736,7 @@ supportDescription:
   'We provide seamless workforce management and specialised remote hiring support across international borders, helping organisations access skilled professionals without geographical limitations.',
 
 supportSecondDescription:
-  'Our remote hiring approach combines global talent sourcing, technology expertise, structured candidate assessment, and live market intelligence to connect businesses with professionals who align with their role requirements, culture, communication standards, and workforce goals.',
+  'Our remote hiring approach combines global talent sourcing, [technology expertise](/capabilities), structured candidate assessment, and [live market intelligence](/insights) to connect businesses with professionals who align with their role requirements, culture, communication standards, and workforce goals.',
   supportClientTitle: 'Trusted by Global Leaders',
 
 supportClientDescription:
@@ -1759,7 +1759,7 @@ partnerHeadingLabel: "Partner Excellence",
   {
     title: 'Faster Project Delivery',
     description:
-      'Skilled professionals onboard quickly, reducing time-to-productivity.',
+      '[Skilled professionals](/capabilities/software-engineering) onboard quickly, reducing time-to-productivity.',
   },
   {
     title: 'Reduced Hiring Risk',
@@ -1769,12 +1769,12 @@ partnerHeadingLabel: "Partner Excellence",
   {
     title: 'Scalable Teams',
     description:
-      'Scale up or down based on project demand without long-term overhead.',
+      'Scale up or down based on [project demand](/services/contract-recruitment-services) without long-term overhead.',
   },
   {
     title: 'Cost Efficiency',
     description:
-      'Cut recruitment costs by up to 40% with our managed staffing model.',
+      'Cut recruitment costs by up to 40% with our [managed staffing model](/services/managed-recruitment-services).',
   },
   {
     title: 'Focus on Core Business',
@@ -1788,27 +1788,27 @@ partnerHeadingLabel: "Partner Excellence",
   },
 ],
     process: [
-      { title: 'Global Mapping', desc: 'Identifying the best talent hubs globally.' },
+      { title: 'Global Mapping', desc: 'Identifying the [best talent hubs](/about) globally.' },
       { title: 'Vetting', desc: 'Remote-first competency assessments.' },
-      { title: 'Compliance', desc: 'Handling international labor laws.' },
+      { title: 'Compliance', desc: 'Handling [international labor laws](/right-to-work).' },
       { title: 'Onboarding', desc: 'Setting up remote teams for success.' }
     ],
     faqs: [
-      { q: 'How does Chalky Infotech handle international payroll for global remote hires?', a: 'We partner with leading Employer of Record (EOR) providers to manage localized payroll, taxes, and benefits, ensuring full compliance in the candidate’s home country.' },
-      { q: 'Can you source specialized tech talent from major global innovation hubs?', a: 'Yes, we map talent in major hubs across India, the UK, Europe, and North America, connecting you with specialists who possess the exact skills your project requires.' },
-      { q: 'How do you ensure security and technical vetting for remote professionals?', a: 'We use secure remote-proctoring for technical tests and conduct multi-stage video interviews to verify both technical competency and remote-work readiness.' },
-      { q: 'What are the legal and compliance requirements for hiring across borders?', a: 'We navigate the complex landscape of international labor laws, ensuring all contracts and employment practices meet the specific regulations of the country where the talent is based.' },
-      { q: 'How do you match remote teams to our specific time zone and hours?', a: 'We prioritize sourcing talent in compatible time zones and vet candidates for their willingness and ability to work during your core business hours for seamless collaboration.' },
-      { q: 'What support do you offer for remote-first onboarding and integration?', a: 'We provide remote-ready onboarding kits, guidance on digital collaboration tools, and cultural integration support to ensure your remote hires feel connected from day one.' },
-      { q: 'Can you help us build a completely borderless, global engineering team?', a: 'Absolutely. We specialize in building distributed teams that allow you to tap into the world’s best talent without being limited by geographic location.' },
-      { q: 'What are the infrastructure cost benefits of a remote-first hiring strategy?', a: 'By hiring remotely, you significantly reduce overhead costs associated with office space, local infrastructure, and regional salary premiums in expensive tech hubs.' },
-      { q: 'How do you handle cultural alignment for professionals working in different regions?', a: 'We use specialized behavioral assessments to find candidates who thrive in global, multicultural environments and have the communication skills needed for remote success.' }
+      { q: 'How does Chalky Infotech handle international payroll for global remote hires?', a: 'We partner with leading Employer of Record (EOR) providers to manage localized payroll, taxes, and benefits, ensuring [full compliance](/right-to-work) in the candidate’s home country.' },
+      { q: 'Can Chalky Infotech source specialized tech talent from major global innovation hubs?', a: 'Yes, we map talent in major hubs across India, the UK, Europe, and North America, connecting you with [specialists](/capabilities) who possess the exact skills your project requires.' },
+      { q: 'How does Chalky Infotech ensure security and technical vetting for remote professionals?', a: 'We use secure remote-proctoring for technical tests and conduct multi-stage video interviews to verify both [technical competency](/capabilities/quality-engineering) and remote-work readiness.' },
+      { q: 'What are the legal and compliance requirements for hiring across borders?', a: 'We navigate the complex landscape of [international labor laws](/right-to-work), ensuring all contracts and employment practices meet the specific regulations of the country where the talent is based.' },
+      { q: 'How does Chalky Infotech match remote teams to our specific time zone and hours?', a: 'We prioritize [sourcing talent](/jobs) in compatible time zones and vet candidates for their willingness and ability to work during your core business hours for seamless collaboration.' },
+      { q: 'What support does Chalky Infotech offer for remote-first onboarding and integration?', a: 'We provide remote-ready onboarding kits, guidance on digital collaboration tools, and [cultural integration support](/about) to ensure your remote hires feel connected from day one.' },
+      { q: 'Can Chalky Infotech help us build a completely borderless, global engineering team?', a: 'Absolutely. We specialize in [building distributed teams](/capabilities/software-engineering) that allow you to tap into the world’s best talent without being limited by geographic location.' },
+      { q: 'What are the infrastructure cost benefits of a remote-first hiring strategy?', a: 'By hiring remotely, you significantly reduce overhead costs associated with office space, local infrastructure, and [regional salary premiums](/insights/blogs) in expensive tech hubs.' },
+      { q: 'How does Chalky Infotech handle cultural alignment for professionals working in different regions?', a: 'We use specialized [behavioral assessments](/services/executive-recruitment-services) to find candidates who thrive in global, multicultural environments and have the communication skills needed for remote success.' }
     ],
     features: [
       { title: 'EOR Payroll Management', desc: 'Compliant localised payroll across every country your remote hire is based in.', icon: 'Globe' },
       { title: 'Remote-First Vetting', desc: 'Secure proctored assessments verifying technical and remote-work competency.', icon: 'UserCheck' },
       { title: 'Timezone Matching', desc: 'Talent sourced and vetted for compatibility with your core business hours.', icon: 'Clock' },
-      { title: 'Global Compliance', desc: 'International labour law, visa and right-to-work management handled end-to-end.', icon: 'ShieldCheck' },
+      { title: 'Global Compliance', desc: 'International labour law, visa and [right-to-work management](/right-to-work) handled end-to-end.', icon: 'ShieldCheck' },
       { title: 'Remote Onboarding', desc: 'Digital onboarding kits and cultural integration support from day one.', icon: 'Zap' }
     ]
   }

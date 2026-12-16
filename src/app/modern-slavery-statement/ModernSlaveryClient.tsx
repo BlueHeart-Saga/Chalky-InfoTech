@@ -16,6 +16,7 @@ import {
   ChevronRight
 } from 'lucide-react';
 import DownloadPdfButton from '@/components/DownloadPdfButton';
+import { InlineLink, RichText } from '@/components/InlineLink';
 
 interface Section {
   id: string;
@@ -38,7 +39,7 @@ export default function ModernSlaveryStatement() {
             Chalky Infotech recognises that modern slavery, including forced labour, servitude, and human trafficking, remains a serious global issue.
           </p>
           <p>
-            We are committed to conducting our business responsibly and ethically. We operate a zero-tolerance approach to any form of modern slavery within our organisation and supply chains.
+            We are committed to conducting our business <InlineLink href="/csr">responsibly and ethically</InlineLink>. We operate a zero-tolerance approach to any form of modern slavery within <InlineLink href="/about">our organisation</InlineLink> and supply chains.
           </p>
           <p>
             This statement is made in accordance with the UK Modern Slavery Act 2015 and outlines the steps we take to prevent modern slavery in our operations.
@@ -53,7 +54,7 @@ export default function ModernSlaveryStatement() {
       content: (
         <div className="space-y-4">
           <p>
-            Chalky Infotech is a recruitment and staffing services provider, connecting candidates with employers across various industries.
+            Chalky Infotech is a <InlineLink href="/services">recruitment and staffing services provider</InlineLink>, connecting candidates with employers across <InlineLink href="/industries">various industries</InlineLink>.
           </p>
           <div className="bg-[#F5F0E8]/50 p-6 rounded-2xl border border-[#7A1F5C]/10">
             <h4 className="font-bold text-[#7A1F5C] mb-3">Our key operations include:</h4>
@@ -102,7 +103,7 @@ export default function ModernSlaveryStatement() {
             </ul>
           </div>
           <p className="text-sm text-[#8A8A8A] italic">
-            We encourage employees, candidates, and business partners to raise concerns regarding any unethical or illegal practices.
+            We encourage employees, candidates, and business partners to <InlineLink href="/contact">raise concerns</InlineLink> regarding any unethical or illegal practices.
           </p>
         </div>
       )
@@ -119,7 +120,7 @@ export default function ModernSlaveryStatement() {
           <ul className="grid sm:grid-cols-3 gap-4">
             <li className="bg-[#F5F0E8]/40 p-5 rounded-2xl border border-gray-100">
               <h5 className="font-bold text-sm text-[#7A1F5C] mb-1">Focus Areas</h5>
-              <p className="text-xs text-[#8A8A8A]">Our focus on professional and skilled roles reduces exposure to high-risk sectors.</p>
+              <p className="text-xs text-[#8A8A8A]">Our focus on <InlineLink href="/jobs">professional and skilled roles</InlineLink> reduces exposure to high-risk sectors.</p>
             </li>
             <li className="bg-[#F5F0E8]/40 p-5 rounded-2xl border border-gray-100">
               <h5 className="font-bold text-sm text-[#7A1F5C] mb-1">Supply Network</h5>
@@ -148,7 +149,7 @@ export default function ModernSlaveryStatement() {
           <div className="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm">
             <ul className="space-y-3">
               {[
-                "Ensuring all candidates have the legal right to work",
+                "Ensuring all candidates have the [legal right to work](/right-to-work)",
                 "Providing clear and transparent employment terms and conditions",
                 "Prohibiting the charging of recruitment or placement fees to candidates",
                 "Conducting appropriate due diligence on clients and partners",
@@ -159,7 +160,7 @@ export default function ModernSlaveryStatement() {
                   <span className="w-5 h-5 rounded-full bg-[#7A1F5C]/10 text-[#7A1F5C] flex items-center justify-center font-bold text-xs flex-shrink-0">
                     {idx + 1}
                   </span>
-                  <span>{step}</span>
+                  <span><RichText text={step} /></span>
                 </li>
               ))}
             </ul>
@@ -208,7 +209,7 @@ export default function ModernSlaveryStatement() {
             We are committed to building awareness within our organisation so that employees can identify and report potential risks of modern slavery effectively.
           </p>
           <p className="text-sm text-[#8A8A8A]">
-            Ongoing training modules are provided to our recruitment consultants and client managers to ensure absolute adherence to ethical sourcing best practices.
+            Ongoing training modules are provided to our <InlineLink href="/about">recruitment consultants</InlineLink> and client managers to ensure absolute adherence to ethical sourcing best practices.
           </p>
         </div>
       )
@@ -305,7 +306,7 @@ export default function ModernSlaveryStatement() {
             transition={{ delay: 0.2 }}
             className="text-white/70 text-lg max-w-3xl mx-auto"
           >
-            Our commitment to ethical operations, transparency, and a zero-tolerance approach to modern slavery and human trafficking.
+            Our commitment to <InlineLink tone="light" href="/csr">ethical operations</InlineLink>, transparency, and a zero-tolerance approach to modern slavery and human trafficking.
           </motion.p>
         </div>
       </section>
@@ -376,7 +377,7 @@ export default function ModernSlaveryStatement() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="bg-[#1A1A1A] rounded-[40px] p-8 md:p-16 text-center text-white relative overflow-hidden">
             <h2 className="text-3xl md:text-4xl font-semibold mb-6">Have questions about compliance?</h2>
-            <p className="text-white/60 mb-10 max-w-lg mx-auto">Our governance team is dedicated to preserving high ethical standards. Get in touch if you have any questions or reports.</p>
+            <p className="text-white/60 mb-10 max-w-lg mx-auto">Our <InlineLink tone="light" href="/contact">governance team</InlineLink> is dedicated to preserving high ethical standards. Get in touch if you have any questions or reports.</p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <a href="/contact" className="bg-[#7A1F5C] px-8 py-4 rounded-full font-bold hover:bg-[#9D2877] transition-all flex items-center gap-2">
                 Contact Compliance <ChevronRight size={18} />

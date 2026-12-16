@@ -2,6 +2,9 @@
 
 import { motion } from 'framer-motion';
 import * as LucideIcons from 'lucide-react';
+import { RichText } from '@/components/InlineLink';
+import { usePathname } from 'next/navigation';
+import { dedupeLinks } from './dedupeLinks';
 
 interface Props {
   challenges: string[];
@@ -34,35 +37,35 @@ function getChallengeDetail(challenge: string, index: number) {
   const normalized = challenge.toLowerCase();
   
   let icon = 'ShieldAlert';
-  let desc = 'Overcoming structural roadblocks through proactive hiring and strategic workforce planning.';
+  let desc = 'Overcoming structural roadblocks through proactive hiring and [strategic workforce planning](/services/managed-recruitment-services).';
   
   if (normalized.includes('skill') || normalized.includes('talent') || normalized.includes('shortage') || normalized.includes('deficit')) {
     icon = 'UserMinus';
-    desc = 'Bridging critical niche expertise gaps with active networking and target sourcing strategies.';
+    desc = 'Bridging [critical niche expertise gaps](/services/contract-recruitment-services) with active networking and target sourcing strategies.';
   } else if (normalized.includes('tech') || normalized.includes('obsolescence') || normalized.includes('evolving') || normalized.includes('stack')) {
     icon = 'Cpu';
-    desc = 'Keeping pace with rapid digital shifts by vetting for highly agile and adaptable engineering talent.';
+    desc = 'Keeping pace with rapid digital shifts by vetting for highly agile and [adaptable engineering talent](/capabilities/software-engineering).';
   } else if (normalized.includes('remote') || normalized.includes('integration') || normalized.includes('culture') || normalized.includes('align')) {
     icon = 'Users';
-    desc = 'Ensuring seamless global communication synergy, team alignment, and robust cultural integration.';
+    desc = 'Ensuring [seamless global communication synergy](/services/remote-hiring-services), team alignment, and robust cultural integration.';
   } else if (normalized.includes('competition') || normalized.includes('scale') || normalized.includes('speed') || normalized.includes('retention')) {
     icon = 'Zap';
-    desc = 'Accelerating time-to-hire to secure key leadership and engineering assets before competitors.';
+    desc = 'Accelerating time-to-hire to secure [key leadership](/services/executive-recruitment-services) and engineering assets before competitors.';
   } else if (normalized.includes('regulatory') || normalized.includes('compliance') || normalized.includes('security') || normalized.includes('trust')) {
     icon = 'ShieldCheck';
-    desc = 'Navigating complex global standards and security mandates through pre-vetted compliance experts.';
+    desc = 'Navigating complex global standards and [security mandates](/capabilities/cybersecurity) through pre-vetted compliance experts.';
   } else if (normalized.includes('clinical') || normalized.includes('pharma') || normalized.includes('safety') || normalized.includes('health')) {
     icon = 'HeartPulse';
-    desc = 'Meeting high patient-safety regulations and research demands with specialized medical professionals.';
+    desc = 'Meeting high patient-safety regulations and research demands with [specialized medical professionals](/industries/healthcare-life-sciences).';
   } else if (normalized.includes('chain') || normalized.includes('logistics') || normalized.includes('supply') || normalized.includes('automation')) {
     icon = 'Truck';
-    desc = 'Vetting operational specialists who streamline modern procurement, inventory, and automation pipelines.';
+    desc = 'Vetting [operational specialists](/services/onsite-recruitment-services) who streamline modern procurement, inventory, and automation pipelines.';
   } else {
     const fallbacks = [
-      { icon: 'ShieldAlert', desc: 'Overcoming critical bottlenecks through target headhunting and skill alignment.' },
-      { icon: 'Target', desc: 'Navigating domain-specific complexities with certified expert talent.' },
-      { icon: 'Award', desc: 'Ensuring absolute regulatory compliance and maximum operational standard benchmarks.' },
-      { icon: 'TrendingUp', desc: 'Accelerating digital scaling capability and long-term organizational value.' }
+      { icon: 'ShieldAlert', desc: 'Overcoming critical bottlenecks through [target headhunting](/services/permanent-recruitment-services) and skill alignment.' },
+      { icon: 'Target', desc: 'Navigating domain-specific complexities with [certified expert talent](/capabilities).' },
+      { icon: 'Award', desc: 'Ensuring absolute [regulatory compliance](/right-to-work) and maximum operational standard benchmarks.' },
+      { icon: 'TrendingUp', desc: 'Accelerating [digital scaling capability](/insights/client-transformations) and long-term organizational value.' }
     ];
     const fb = fallbacks[index % fallbacks.length];
     icon = fb.icon;
@@ -72,7 +75,15 @@ function getChallengeDetail(challenge: string, index: number) {
   return { icon, desc };
 }
 
+const DEFAULT_INTRO = 'We understand the recruitment challenges faced by financial organisations and help address them by connecting businesses with professionals who have [relevant industry knowledge](/about) and experience.';
+
 export default function IndustryChallenges({ challenges, copy }: Props) {
+  const pathname = usePathname();
+  // One link per target in this section: later repeats of a target render as plain text.
+  const intro = copy?.intro ?? DEFAULT_INTRO;
+  const descriptions = challenges.map((challenge, i) => copy?.descriptions[i] ?? getChallengeDetail(challenge, i).desc);
+  const [linkedIntro, ...linkedDescriptions] = dedupeLinks([intro, ...descriptions], pathname);
+
   return (
     <section className="py-32 bg-[#FAF8F5] overflow-hidden relative">
       
@@ -107,15 +118,15 @@ export default function IndustryChallenges({ challenges, copy }: Props) {
             Sector <span className="text-[#7A1F5C]">Challenges</span> We Solve
           </h2>
           <p className="text-[#8A8A8A] text-lg max-w-2xl leading-relaxed">
-            {copy?.intro ?? 'We understand the recruitment challenges faced by financial organisations and help address them by connecting businesses with professionals who have relevant industry knowledge and experience.'}
+            <RichText text={linkedIntro} />
           </p>
         </div>
 
         {/* ── STAGGERED STAIRCASE CARD GRID ── */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 pb-12">
           {challenges.map((challenge, i) => {
-            const { icon, desc } = getChallengeDetail(challenge, i);
-            const description = copy?.descriptions[i] ?? desc;
+            const { icon } = getChallengeDetail(challenge, i);
+            const description = linkedDescriptions[i];
             const IconComponent = (LucideIcons as any)[icon] || LucideIcons.AlertCircle;
             const style = CARD_STYLES[i % CARD_STYLES.length];
 
@@ -155,7 +166,7 @@ export default function IndustryChallenges({ challenges, copy }: Props) {
                 
                 {/* Card Description */}
                 <p className="text-[#8A8A8A] text-sm leading-relaxed">
-                  {description}
+                  <RichText text={description} />
                 </p>
               </motion.div>
             );

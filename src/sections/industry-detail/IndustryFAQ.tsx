@@ -1,8 +1,9 @@
 'use client';
 
 import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
 import { Plus, Minus } from 'lucide-react';
+import FAQAnswer from '@/components/FAQAnswer';
+import { RichText } from '@/components/InlineLink';
 
 interface FAQ {
   q: string;
@@ -29,12 +30,16 @@ export default function IndustryFAQ({ industryLabel, faqs }: Props) {
 
         <div className="space-y-4">
           {faqs.map((faq, i) => (
-            <div 
+            <div
               key={i}
               className={`bg-white rounded-2xl border transition-all duration-300 ${openIndex === i ? 'border-[#7A1F5C]/30 shadow-xl shadow-[#7A1F5C]/5' : 'border-[#EFE7DD] hover:border-[#7A1F5C]/20'}`}
             >
+              <h3 className="m-0">
               <button
+                type="button"
                 onClick={() => setOpenIndex(openIndex === i ? null : i)}
+                aria-expanded={openIndex === i}
+                aria-controls={`industry-faq-${i}`}
                 className="w-full flex items-center justify-between p-6 text-left"
               >
                 <span className={`font-bold transition-colors ${openIndex === i ? 'text-[#7A1F5C]' : 'text-[#1A1A1A]'}`}>
@@ -44,21 +49,12 @@ export default function IndustryFAQ({ industryLabel, faqs }: Props) {
                   {openIndex === i ? <Minus size={16} /> : <Plus size={16} />}
                 </div>
               </button>
-              <AnimatePresence>
-                {openIndex === i && (
-                  <motion.div
-                    initial={{ height: 0, opacity: 0 }}
-                    animate={{ height: 'auto', opacity: 1 }}
-                    exit={{ height: 0, opacity: 0 }}
-                    transition={{ duration: 0.3, ease: 'easeInOut' }}
-                    className="overflow-hidden"
-                  >
-                    <div className="px-6 pb-6 text-[#8A8A8A] text-sm leading-relaxed border-t border-[#EFE7DD]/50 pt-4">
-                      {faq.a}
-                    </div>
-                  </motion.div>
-                )}
-              </AnimatePresence>
+              </h3>
+              <FAQAnswer open={openIndex === i} id={`industry-faq-${i}`}>
+                <div className="px-6 pb-6 text-[#8A8A8A] text-sm leading-relaxed border-t border-[#EFE7DD]/50 pt-4">
+                  <RichText text={faq.a} />
+                </div>
+              </FAQAnswer>
             </div>
           ))}
         </div>
@@ -66,4 +62,3 @@ export default function IndustryFAQ({ industryLabel, faqs }: Props) {
     </section>
   );
 }
-

@@ -9,6 +9,7 @@ import {
   GraduationCap, ShoppingCart, Factory, Hourglass, Search,
 } from 'lucide-react';
 import Link from 'next/link';
+import { InlineLink, RichText } from '@/components/InlineLink';
 
 const API_BASE_URL = 'https://chalkyinfotechserver-awfncucscucnbgah.southindia-01.azurewebsites.net';
 
@@ -19,7 +20,7 @@ const INDUSTRIES = [
     label: 'Technology',
     icon: Code2,
     keywords: ['technology', 'software', 'IT', 'developer', 'engineer', 'data', 'cloud', 'devops', 'tech'],
-    desc: 'Software, hardware, cloud & engineering roles across the tech ecosystem.',
+    desc: '[Software](/capabilities/software-engineering), hardware, [cloud](/capabilities/cloud-devops) & engineering roles across the tech ecosystem.',
     color: '#7A1F5C',
     image: '/industries/technology.png',
   },
@@ -28,7 +29,7 @@ const INDUSTRIES = [
     label: 'Healthcare',
     icon: HeartPulse,
     keywords: ['health', 'medical', 'clinical', 'nurse', 'pharma', 'biotech', 'doctor'],
-    desc: 'Clinical, pharmaceutical, and health-tech positions.',
+    desc: 'Clinical, pharmaceutical, and [health-tech positions](/industries/healthcare-life-sciences).',
     color: '#C2185B',
     image: '/industries/healthcare.png',
   },
@@ -37,7 +38,7 @@ const INDUSTRIES = [
     label: 'Finance',
     icon: Landmark,
     keywords: ['finance', 'banking', 'accounting', 'investment', 'insurance', 'fintech', 'audit'],
-    desc: 'Banking, fintech, investment, and accounting opportunities.',
+    desc: '[Banking, fintech](/industries/banking-finance), investment, and accounting opportunities.',
     color: '#7A1F5C',
     image: '/industries/finance.png',
   },
@@ -55,7 +56,7 @@ const INDUSTRIES = [
     label: 'Retail',
     icon: ShoppingCart,
     keywords: ['retail', 'ecommerce', 'sales', 'merchandising', 'supply chain', 'logistics'],
-    desc: 'Retail, e-commerce, and supply chain positions.',
+    desc: '[Retail, e-commerce](/industries/retail-ecommerce), and supply chain positions.',
     color: '#7A1F5C',
     image: '/industries/retail.png',
   },
@@ -64,7 +65,7 @@ const INDUSTRIES = [
     label: 'Manufacturing',
     icon: Factory,
     keywords: ['manufacturing', 'production', 'quality', 'operations', 'plant', 'engineering'],
-    desc: 'Production, quality, and operations engineering roles.',
+    desc: '[Production](/industries/manufacturing), [quality](/capabilities/quality-engineering), and operations engineering roles.',
     color: '#C2185B',
     image: '/industries/manufacturing.png',
   },
@@ -72,10 +73,10 @@ const INDUSTRIES = [
 
 // ── Employment types ─────────────────────────────────────────────────────────
 const EMP_TYPES = [
-  { label: 'Contract', icon: Clock, desc: 'Project-based agile roles', filter: 'Contract' },
-  { label: 'Permanent', icon: Briefcase, desc: 'Long-term career moves', filter: 'Full-time' },
-  { label: 'Temporary', icon: LayoutGrid, desc: 'Short-term assignments', filter: 'Part-time' },
-  { label: 'Remote', icon: Globe, desc: 'Work from anywhere', filter: 'Remote' },
+  { label: 'Contract', icon: Clock, desc: '[Project-based agile roles](/services/contract-recruitment-services)', filter: 'Contract' },
+  { label: 'Permanent', icon: Briefcase, desc: '[Long-term career moves](/services/permanent-recruitment-services)', filter: 'Full-time' },
+  { label: 'Temporary', icon: LayoutGrid, desc: '[Short-term assignments](/services/temporary-recruitment-services)', filter: 'Part-time' },
+  { label: 'Remote', icon: Globe, desc: '[Work from anywhere](/services/remote-hiring-services)', filter: 'Remote' },
   { label: 'Hybrid', icon: MonitorSmartphone, desc: 'Balanced work models', filter: 'Hybrid' },
   { label: 'Full-Time', icon: Users, desc: 'Standard 40h/week', filter: 'Full-time' },
 ];
@@ -324,8 +325,8 @@ export function BrowseIndustries() {
             <span className="text-[#1A1A1A]">By Industry</span>
           </h2>
           <p className="text-gray-500 text-base leading-relaxed">
-            Select an industry to explore open roles tailored to your expertise. Chalky Infotech places
-            top talent across the world's fastest-growing sectors.
+            Select an <InlineLink href="/industries">industry</InlineLink> to explore open roles tailored to your <InlineLink href="/capabilities">expertise</InlineLink>. Chalky Infotech places{' '}
+            <InlineLink href="/services">top talent</InlineLink> across the world's fastest-growing sectors.
           </p>
         </div>
 
@@ -421,7 +422,7 @@ export function BrowseIndustries() {
             className="text-center mb-10"
           >
             <h3 className="text-xl font-semibold text-[#1A1A1A] mb-1">{activeIndustry.label}</h3>
-            <p className="text-sm text-gray-500 max-w-sm mx-auto">{activeIndustry.desc}</p>
+            <p className="text-sm text-gray-500 max-w-sm mx-auto"><RichText text={activeIndustry.desc} /></p>
           </motion.div>
         </AnimatePresence>
 
@@ -604,7 +605,7 @@ export function EmploymentTypes() {
             <span className="text-[#1A1A1A]">By Employment Type</span>
           </h2>
           <p className="text-gray-500 text-base leading-relaxed">
-            Find the perfect work model for your lifestyle. Select an employment type to
+            Find the perfect <InlineLink href="/services">work model</InlineLink> for your lifestyle. Select an employment type to
             discover roles that match your preferred way of working.
           </p>
         </div>
@@ -695,7 +696,7 @@ export function EmploymentTypes() {
             className="text-center mb-10"
           >
             <h3 className="text-xl font-semibold text-[#1A1A1A] mb-1">{activeType.label}</h3>
-            <p className="text-sm text-gray-500 max-w-sm mx-auto">{activeType.desc}</p>
+            <p className="text-sm text-gray-500 max-w-sm mx-auto"><RichText text={activeType.desc} /></p>
           </motion.div>
         </AnimatePresence>
 

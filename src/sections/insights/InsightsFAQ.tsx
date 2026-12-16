@@ -1,35 +1,38 @@
 'use client';
 
 import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
 import { Plus, Minus } from 'lucide-react';
 import FAQSchema from '@/components/FAQSchema';
+import FAQAnswer from '@/components/FAQAnswer';
+import { RichText } from '@/components/InlineLink';
 
 interface FAQ {
   q: string;
   a: string;
 }
 
+// Answers may contain internal links as [label](/path). This FAQ also renders on /insights/* category
+// pages, so answers don't link to /insights or its categories (no self-links).
 const INSIGHTS_FAQS: FAQ[] = [
   {
     q: "How often are Chalky Infotech's industry insights updated?",
-    a: "Our recruitment consultants and market analysts publish new articles, thought leadership reviews, and specialized sector reports weekly. We monitor changing tech trends, compliance benchmarks, and talent pipelines in real-time."
+    a: "Our [recruitment consultants](/about) and market analysts publish new articles, thought leadership reviews, and specialized [sector reports](/industries) weekly. We monitor changing [tech trends](/capabilities), compliance benchmarks, and talent pipelines in real-time."
   },
   {
-    q: "Can I download your quarterly salary guides and market surveys?",
-    a: "Yes! All our comprehensive reports, including the Global Tech Salary Guide and the AI Workforce report, are completely free to access. Simply register via our resource links or sign up for our newsletter to receive direct PDF download keys."
+    q: "Can I download Chalky Infotech's quarterly salary guides and market surveys?",
+    a: "Yes! All our comprehensive reports, including the Global Tech Salary Guide and the [AI Workforce report](/capabilities/ai-machine-learning), are completely free to access. Simply register via our resource links or [sign up for our newsletter](/contact) to receive direct PDF download keys."
   },
   {
-    q: "Are the authors of these articles real recruitment practitioners?",
-    a: "Absolutely. Every piece of content is written or thoroughly vetted by our active sector leads, lead technical consultants, and executive recruiters. This ensures our insights reflect real-world market experiences rather than simple high-level theories."
+    q: "Are the authors of Chalky Infotech's insights articles real recruitment practitioners?",
+    a: "Absolutely. Every piece of content is written or thoroughly vetted by our active [sector leads](/industries), lead [technical consultants](/services/it-recruitment-services), and [executive recruiters](/services/executive-recruitment-services). This ensures our insights reflect real-world market experiences rather than simple high-level theories."
   },
   {
-    q: "How can I collaborate or submit a case study transformation?",
-    a: "We welcome strategic partnership co-authoring! If you are a client partner and would like to share your scaling success or digital transformation journey with our 10,000+ enterprise readers, please get in touch with our editorial desk via the contact form."
+    q: "How can I collaborate with Chalky Infotech or submit a case study transformation?",
+    a: "We welcome strategic partnership co-authoring! If you are a client partner and would like to share your [scaling success](/services/managed-recruitment-services) or [digital transformation journey](/capabilities/enterprise-technology) with our 10,000+ enterprise readers, please get in touch with our editorial desk via the [contact form](/contact)."
   },
   {
-    q: "Can I customize my newsletter subscription to get specific sector alerts only?",
-    a: "Yes, you can. When subscribing to our monthly briefings, our newsletter preferences page allows you to select only the industries (e.g., AI & Data Science, Healthcare, Finance) that are directly relevant to your operations."
+    q: "Can I customize my Chalky Infotech newsletter subscription to get specific sector alerts only?",
+    a: "Yes, you can. When subscribing to our monthly briefings, our newsletter preferences page allows you to select only the industries (e.g., [AI & Data Science](/capabilities/data-analytics), [Healthcare](/industries/healthcare-life-sciences), [Finance](/industries/banking-finance)) that are directly relevant to your operations."
   }
 ];
 
@@ -59,8 +62,12 @@ export default function InsightsFAQ() {
               key={i}
               className={`bg-white rounded-2xl border transition-all duration-300 ${openIndex === i ? 'border-[#7A1F5C]/30 shadow-xl shadow-[#7A1F5C]/5' : 'border-[#EFE7DD] hover:border-[#7A1F5C]/20'}`}
             >
+              <h3 className="m-0">
               <button
+                type="button"
                 onClick={() => setOpenIndex(openIndex === i ? null : i)}
+                aria-expanded={openIndex === i}
+                aria-controls={`insights-faq-${i}`}
                 className="w-full flex items-center justify-between p-6 text-left"
               >
                 <span className={`font-bold transition-colors text-sm sm:text-base ${openIndex === i ? 'text-[#7A1F5C]' : 'text-[#1A1A1A]'}`}>
@@ -70,21 +77,12 @@ export default function InsightsFAQ() {
                   {openIndex === i ? <Minus size={16} /> : <Plus size={16} />}
                 </div>
               </button>
-              <AnimatePresence>
-                {openIndex === i && (
-                  <motion.div
-                    initial={{ height: 0, opacity: 0 }}
-                    animate={{ height: 'auto', opacity: 1 }}
-                    exit={{ height: 0, opacity: 0 }}
-                    transition={{ duration: 0.3, ease: 'easeInOut' }}
-                    className="overflow-hidden"
-                  >
-                    <div className="px-6 pb-6 text-[#8A8A8A] text-sm leading-relaxed pt-4">
-                      {faq.a}
-                    </div>
-                  </motion.div>
-                )}
-              </AnimatePresence>
+              </h3>
+              <FAQAnswer open={openIndex === i} id={`insights-faq-${i}`}>
+                <div className="px-6 pb-6 text-[#8A8A8A] text-sm leading-relaxed pt-4">
+                  <RichText text={faq.a} />
+                </div>
+              </FAQAnswer>
             </div>
           ))}
         </div>

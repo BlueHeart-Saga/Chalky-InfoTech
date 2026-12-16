@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import api from '@/services/api';
 import PageHero from '@/components/PageHero';
+import { InlineLink } from '@/components/InlineLink';
 import CTASection from '@/components/CTASection';
 import SectionNavbar from '@/components/SectionNavbar';
 import FeaturedHighlight from '@/sections/insights/FeaturedHighlight';
@@ -174,7 +175,7 @@ async function CategoryPageContent({ params }: { params: Promise<{ categorySlug:
           badge={parentSection ? parentSection.name : "Category Focus"}
           title={title}
           titleHighlight="Perspectives"
-          subtitle={currentCategory?.description || `Explore expert research, B2B whitepapers, and dynamic workforce guidelines in our specialized ${title.toLowerCase()} repository.`}
+          subtitle={currentCategory?.description || `Explore [expert research](/insights), B2B whitepapers, and [dynamic workforce guidelines](/services) in our specialized ${title.toLowerCase()} repository.`}
           ctaLabel="Browse Publications"
           ctaHref="#grid"
           secondaryLabel="Insights Center"
@@ -196,7 +197,7 @@ async function CategoryPageContent({ params }: { params: Promise<{ categorySlug:
                 Featured <span className="text-[#7A1F5C]">Highlight</span>
               </h2>
               <p className="text-gray-500 leading-relaxed max-w-xl mx-auto">
-                Discover our most impactful and popular stories curated just for you.
+                Discover our most <InlineLink href="/insights">impactful and popular stories</InlineLink> curated just for you.
               </p>
             </div>
             <FeaturedHighlight posts={categoryPosts} loading={false} />
@@ -216,7 +217,10 @@ async function CategoryPageContent({ params }: { params: Promise<{ categorySlug:
               Explore <span className="text-[#7A1F5C]">{title}</span> Publications
             </h3>
             <p className="text-gray-500 mt-4 max-w-2xl mx-auto leading-relaxed text-sm md:text-base">
-              Discover industry audits and talent solutions compiled directly by Chalky's technical consultants and managing directors.
+              Discover <InlineLink href="/industries">industry audits</InlineLink> and{' '}
+              <InlineLink href="/services">talent solutions</InlineLink> compiled directly by Chalky's{' '}
+              <InlineLink href="/capabilities">technical consultants</InlineLink> and{' '}
+              <InlineLink href="/about">managing directors</InlineLink>.
             </p>
           </div>
 
@@ -237,7 +241,8 @@ async function CategoryPageContent({ params }: { params: Promise<{ categorySlug:
               Explore Other <span className="text-[#7A1F5C]">Sectors & Channels</span>
             </h3>
             <p className="text-gray-500 mt-4 max-w-2xl mx-auto leading-relaxed text-sm md:text-base">
-              Navigate directly to strategic perspectives curated specifically for adjacent organizational verticals.
+              Navigate directly to <InlineLink href="/insights">strategic perspectives</InlineLink> curated specifically for adjacent{' '}
+              <InlineLink href="/industries">organizational verticals</InlineLink>.
             </p>
           </div>
 
@@ -255,7 +260,7 @@ async function CategoryPageContent({ params }: { params: Promise<{ categorySlug:
       <section id="cta">
         <CTASection 
           title="Get Custom Market Intelligence"
-          subtitle={`Subscribe to receive real-time talent analytics and recruitment benchmarks tailored for the ${title.toLowerCase()} sector.`}
+          subtitle={`Subscribe to receive real-time [talent analytics](/capabilities/data-analytics) and [recruitment benchmarks](/services) tailored for the ${title.toLowerCase()} sector.`}
           primaryLabel="Subscribe to Sector Alerts"
           primaryHref="/contact"
           secondaryLabel="Consult a Talent Lead"

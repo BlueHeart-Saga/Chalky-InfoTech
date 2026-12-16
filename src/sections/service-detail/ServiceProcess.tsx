@@ -4,6 +4,8 @@ import { motion } from 'framer-motion';
 
 import { RECRUITMENT_STEPS } from '@/constants';
 import * as LucideIcons from 'lucide-react';
+import { RichText } from '@/components/InlineLink';
+import { LinkedHtml, getServiceFieldLinks } from './ServiceOverview';
 
 interface Props {
   steps: {
@@ -12,6 +14,7 @@ interface Props {
     icon?: string;
   }[];
   serviceLabel?: string;
+  serviceSlug?: string;
   processHeadingLabel: string;
   processTitle: string;
   processDescription: string;
@@ -22,6 +25,7 @@ const DEFAULT_ICONS = ['Search', 'ShieldCheck', 'UserCheck', 'Rocket', 'Activity
 export default function ServiceProcess({
   steps,
   serviceLabel,
+  serviceSlug,
   processHeadingLabel,
   processTitle,
   processDescription,
@@ -50,9 +54,11 @@ export default function ServiceProcess({
   }}
 />
 
-<p
+<LinkedHtml
+  as="p"
   className="text-[#8A8A8A] text-lg leading-relaxed"
-  dangerouslySetInnerHTML={{ __html: processDescription }}
+  html={processDescription}
+  links={getServiceFieldLinks(serviceSlug, 'processDescription')}
 />       </div>
 
         <div className="relative">
@@ -84,7 +90,7 @@ export default function ServiceProcess({
                       <Icon size={24} />
                     </div>
                     <h4 className="font-bold text-xl text-[#1A1A1A] mb-4 group-hover:text-[#7A1F5C] transition-colors">{step.title}</h4>
-                    <p className="text-[#8A8A8A] text-[15px] leading-relaxed">{step.desc}</p>
+                    <p className="text-[#8A8A8A] text-[15px] leading-relaxed"><RichText text={step.desc} /></p>
                   </div>
 
                   {/* The Timeline Node (Desktop) */}

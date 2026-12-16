@@ -2,6 +2,7 @@
 
 import { motion } from 'framer-motion';
 import Link from 'next/link';
+import { InlineLink } from '@/components/InlineLink';
 import { ArrowUpRight } from 'lucide-react';
 import RotatingText from '@/components/RotatingText';
 
@@ -61,7 +62,7 @@ export default function AboutHero() {
           </motion.h1>
 
           <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.2 }} className="text-[#8A8A8A] text-sm sm:text-base md:text-xl leading-relaxed mb-12 max-w-3xl mx-auto font-medium px-4">
-            Chalky Infotech is a specialist <Link href="/services" className="text-[#7A1F5C] hover:underline transition-all">technology recruitment</Link> and workforce solutions company helping organizations scale through strategic hiring, <Link href="/services/contract-recruitment-services" className="text-[#7A1F5C] hover:underline transition-all">digital talent acquisition</Link>, and <Link href="/services/managed-recruitment-services" className="text-[#7A1F5C] hover:underline transition-all">enterprise workforce transformation</Link>.
+            Chalky Infotech is a specialist <InlineLink href="/services">technology recruitment</InlineLink> and workforce solutions company helping organizations scale through <InlineLink href="/services/permanent-recruitment-services">strategic hiring</InlineLink>, <InlineLink href="/services/contract-recruitment-services">digital talent acquisition</InlineLink>, and <InlineLink href="/services/managed-recruitment-services">enterprise workforce transformation</InlineLink>.
           </motion.p>
 
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.3 }} className="flex flex-col sm:flex-row justify-center gap-4 sm:gap-6 w-full sm:w-auto px-4">

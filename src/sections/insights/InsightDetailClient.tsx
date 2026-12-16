@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { Calendar, Clock, ChevronLeft, ArrowRight, BookOpen, Download, ExternalLink, FileText, Maximize2, Share2 } from 'lucide-react';
 import CTASection from '@/components/CTASection';
 import PageHero from '@/components/PageHero';
+import { InlineLink } from '@/components/InlineLink';
 import EngagementHub from '@/sections/insights/EngagementHub';
 import { PdfReaderModal } from '@/components/PdfReaderModal';
 import { getPostSlug } from '@/lib/seo-slug';
@@ -217,8 +218,9 @@ export default function InsightDetailClient({
         ]}
         badge="Chalky Thought Leadership"
         title="Research & Insights"
+        titleAsParagraph
         titleHighlight={post.category?.name || 'Featured Publication'}
-        subtitle="Exploring global B2B recruitment audits, technology frameworks, and strategic organizational design."
+        subtitle="Exploring [global B2B recruitment audits](/services), [technology frameworks](/capabilities), and [strategic organizational design](/insights/client-transformations)."
         imageSrc={postHeroImg}
         imageAlt="Chalky Research Banner"
         ctaLabel="Explore Publications"
@@ -254,7 +256,13 @@ export default function InsightDetailClient({
                 {post.title}
               </h1>
               <p className="text-gray-500 italic text-lg leading-relaxed pl-4 border-l-4 border-[#7A1F5C]/40">
-                {post.excerpt || 'Expert perspective on strategic developments, hiring frameworks, and corporate transitions.'}
+                {post.excerpt || (
+                  <>
+                    Expert perspective on strategic developments,{' '}
+                    <InlineLink href="/services">hiring frameworks</InlineLink>, and{' '}
+                    <InlineLink href="/insights/client-transformations">corporate transitions</InlineLink>.
+                  </>
+                )}
               </p>
             </div>
 
@@ -380,7 +388,10 @@ export default function InsightDetailClient({
               </div>
 
               <p className="text-sm text-gray-600 leading-relaxed italic border-l-2 border-[#7A1F5C]/20 pl-3 mb-6">
-                "We synthesize global talent parameters, providing key recruitment audits and corporate placement advice to accelerate enterprise transitions."
+                "We synthesize <InlineLink href="/services/remote-hiring-services">global talent parameters</InlineLink>, providing key{' '}
+                <InlineLink href="/services/managed-recruitment-services">recruitment audits</InlineLink> and{' '}
+                <InlineLink href="/services/executive-recruitment-services">corporate placement advice</InlineLink> to accelerate{' '}
+                <InlineLink href="/insights/case-studies">enterprise transitions</InlineLink>."
               </p>
 
               <div className="flex items-center gap-2.5 pt-2">
@@ -438,7 +449,7 @@ export default function InsightDetailClient({
       <section id="cta">
         <CTASection
           title="Stay Ahead of the Curve"
-          subtitle="Get our latest insights and sector trends delivered to your inbox every month."
+          subtitle="Get our latest [insights](/insights) and [sector trends](/industries) delivered to your inbox every month."
           primaryLabel="Subscribe Now"
           primaryHref="/contact"
           secondaryLabel="View More Insights"

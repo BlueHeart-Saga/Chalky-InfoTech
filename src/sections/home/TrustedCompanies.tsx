@@ -2,6 +2,7 @@
 
 import { motion } from 'framer-motion';
 import Image from 'next/image';
+import { InlineLink } from '@/components/InlineLink';
 
 const CLIENT_LOGOS = [
   { src: '/clients/c30.png', name: 'Mphasis' },
@@ -56,7 +57,7 @@ export default function TrustedCompanies() {
             Trusted by Industry Leaders
           </h2>
           <p className="text-[#666] max-w-3xl mx-auto text-base md:text-lg leading-relaxed font-normal">
-            We partner with ambitious companies across global technology, finance, healthcare, and engineering sectors to deliver high-impact workforce solutions.
+            We partner with ambitious companies across global <InlineLink href="/industries/it-technology">technology</InlineLink>, <InlineLink href="/industries/banking-finance">finance</InlineLink>, <InlineLink href="/industries/healthcare-life-sciences">healthcare</InlineLink>, and <InlineLink href="/industries/engineering-infrastructure">engineering</InlineLink> sectors to deliver high-impact <InlineLink href="/services">workforce solutions</InlineLink>.
           </p>
         </div>
 

@@ -3,6 +3,7 @@
 import { motion } from 'framer-motion';
 import { ShieldCheck, Clock, Users, Briefcase, Globe2, MonitorSmartphone, Building2, Settings, ArrowRight } from 'lucide-react';
 import Link from 'next/link';
+import { InlineLink } from '@/components/InlineLink';
 import '@/styles/IndustryFlipCards.css';
 
 const RECRUITMENT_SOLUTIONS = [
@@ -46,7 +47,7 @@ export default function IndustryRecruitmentSolutions() {
             Industry-Tailored <span className="text-[#7A1F5C]">Hiring Solutions</span>
           </h2>
           <p className="text-[#8A8A8A] max-w-2xl mx-auto text-lg leading-relaxed">
-            We provide a versatile suite of <Link href="/services" className="text-[#7A1F5C] hover:underline font-semibold">recruitment models</Link> designed to adapt to the unique operational cadences of different business sectors, supporting everything from local teams to <Link href="/contact" className="text-[#7A1F5C] hover:underline font-semibold">global enterprise headquarters</Link>.
+            We provide a versatile suite of <InlineLink href="/services">recruitment models</InlineLink> designed to adapt to the unique operational cadences of different business sectors, supporting everything from <InlineLink href="/services/onsite-recruitment-services">local teams</InlineLink> to <InlineLink href="/contact">global enterprise headquarters</InlineLink>.
           </p>
         </div>
 

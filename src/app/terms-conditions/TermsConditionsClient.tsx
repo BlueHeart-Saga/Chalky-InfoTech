@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useMemo, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { 
   Plus, 
   Minus, 
@@ -19,6 +19,8 @@ import {
 } from 'lucide-react';
 import DownloadPdfButton from '@/components/DownloadPdfButton';
 import { TERMS_CONDITIONS_DATA } from '@/constants/legalData';
+import FAQAnswer from '@/components/FAQAnswer';
+import { InlineLink, RichText, stripLinks } from '@/components/InlineLink';
 
 const CATEGORY_ICONS: Record<string, any> = {
   "Agreement Fundamentals": Scale,
@@ -42,7 +44,7 @@ export default function TermsConditionsPage() {
       ...cat,
       items: cat.items.filter(item => 
         item.q.toLowerCase().includes(searchQuery.toLowerCase()) || 
-        item.a.toLowerCase().includes(searchQuery.toLowerCase())
+        stripLinks(item.a).toLowerCase().includes(searchQuery.toLowerCase())
       )
     })).filter(cat => cat.items.length > 0);
   }, [searchQuery]);
@@ -67,7 +69,7 @@ export default function TermsConditionsPage() {
       },
       { rootMargin: '-50% 0px -50% 0px' }
     );
-    const sections = document.querySelectorAll<HTMLElement>('[id]');
+    const sections = Array.from(document.querySelectorAll<HTMLElement>('[id]')).filter(el => !el.id.startsWith('legal-faq-'));
     sections.forEach((el) => observer.observe(el));
     return () => observer.disconnect();
   }, []);
@@ -107,7 +109,7 @@ export default function TermsConditionsPage() {
             transition={{ delay: 0.2 }}
             className="text-white/70 text-lg max-w-2xl mx-auto mb-12"
           >
-            Understand your rights and responsibilities when using Chalky Infotech's global recruitment services.
+            Understand your rights and responsibilities when using Chalky Infotech's <InlineLink tone="light" href="/services">global recruitment services</InlineLink>.
           </motion.p>
 
           <motion.div 
@@ -184,8 +186,12 @@ export default function TermsConditionsPage() {
                                 key={itemIdx}
                                 className={`bg-white rounded-2xl border transition-all duration-300 ${isOpen ? 'border-[#7A1F5C]/30 shadow-xl shadow-[#7A1F5C]/5' : 'border-white hover:border-[#7A1F5C]/20 shadow-sm'}`}
                               >
+                                <h3 className="m-0">
                                 <button
+                                  type="button"
                                   onClick={() => toggleItem(cat.category, itemIdx)}
+                                  aria-expanded={!!isOpen}
+                                  aria-controls={`legal-faq-${catIdx}-${itemIdx}`}
                                   className="w-full flex items-center justify-between p-6 text-left"
                                 >
                                   <span className={`font-bold transition-colors ${isOpen ? 'text-[#7A1F5C]' : 'text-[#1A1A1A]'}`}>
@@ -195,21 +201,12 @@ export default function TermsConditionsPage() {
                                     {isOpen ? <Minus size={16} /> : <Plus size={16} />}
                                   </div>
                                 </button>
-                                <AnimatePresence>
-                                  {isOpen && (
-                                    <motion.div
-                                      initial={{ height: 0, opacity: 0 }}
-                                      animate={{ height: 'auto', opacity: 1 }}
-                                      exit={{ height: 0, opacity: 0 }}
-                                      transition={{ duration: 0.3 }}
-                                      className="overflow-hidden"
-                                    >
-                                      <div className="px-6 pb-6 text-[#8A8A8A] text-sm leading-relaxed border-t border-[#F5F0E8] pt-4">
-                                        {item.a}
-                                      </div>
-                                    </motion.div>
-                                  )}
-                                </AnimatePresence>
+                                </h3>
+                                <FAQAnswer open={!!isOpen} id={`legal-faq-${catIdx}-${itemIdx}`}>
+                                  <div className="px-6 pb-6 text-[#8A8A8A] text-sm leading-relaxed border-t border-[#F5F0E8] pt-4">
+                                    <RichText text={item.a} />
+                                  </div>
+                                </FAQAnswer>
                               </motion.div>
                             );
                           })}
@@ -234,7 +231,7 @@ export default function TermsConditionsPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="bg-[#1A1A1A] rounded-[40px] p-8 md:p-16 text-center text-white relative overflow-hidden">
             <h2 className="text-3xl md:text-4xl font-semibold mb-6">Need legal clarity?</h2>
-            <p className="text-white/60 mb-10 max-w-lg mx-auto">Our legal team is available to clarify any aspect of our service agreements.</p>
+            <p className="text-white/60 mb-10 max-w-lg mx-auto">Our <InlineLink tone="light" href="/contact">legal team</InlineLink> is available to clarify any aspect of our service agreements.</p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <a href="/contact" className="bg-[#7A1F5C] px-8 py-4 rounded-full font-bold hover:bg-[#9D2877] transition-all flex items-center gap-2">
                 Consult Legal <ChevronRight size={18} />

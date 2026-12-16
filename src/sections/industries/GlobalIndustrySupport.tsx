@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { MapPin, ExternalLink, Mail, Repeat } from 'lucide-react';
-import Link from 'next/link';
+import { InlineLink } from '@/components/InlineLink';
 
 const offices = [
   {
@@ -94,7 +94,7 @@ export default function GlobalIndustrySupport() {
             transition={{ delay: 0.1 }}
             className="text-[#8A8A8A] text-lg leading-relaxed max-w-3xl mx-auto"
           >
-            We provide seamless cross-border <Link href="/services" className="text-[#7A1F5C] hover:underline font-semibold">recruitment models</Link> and workforce management, connecting specialized <Link href="/industries" className="text-[#7A1F5C] hover:underline font-semibold">sector hubs</Link> with international talent opportunities.
+            We provide seamless cross-border <InlineLink href="/services">recruitment models</InlineLink> and <InlineLink href="/services/managed-recruitment-services">workforce management</InlineLink>, connecting specialized <InlineLink href="/capabilities">sector hubs</InlineLink> with <InlineLink href="/jobs">international talent opportunities</InlineLink>.
           </motion.p>
         </div>
 

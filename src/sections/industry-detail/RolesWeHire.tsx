@@ -4,6 +4,9 @@ import { motion } from 'framer-motion';
 import * as LucideIcons from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { RichText } from '@/components/InlineLink';
+import { dedupeLinks } from './dedupeLinks';
 
 interface Props {
   industryLabel: string;
@@ -46,37 +49,37 @@ function getRoleDetail(role: string, index: number) {
   const normalized = role.toLowerCase();
   
   let icon = 'UserCheck';
-  let desc = 'Top-tier candidates with proven industry experience and rigorous technical vetting.';
+  let desc = 'Top-tier candidates with [proven industry experience](/industries) and rigorous technical vetting.';
   
   if (normalized.includes('developer') || normalized.includes('programmer') || normalized.includes('engineer') || normalized.includes('coder')) {
     icon = 'Code';
-    desc = 'Specialists in clean architecture, agile workflows, and modern technology frameworks.';
+    desc = 'Specialists in clean architecture, agile workflows, and [modern technology frameworks](/capabilities/software-engineering).';
   } else if (normalized.includes('architect') || normalized.includes('cloud') || normalized.includes('devops')) {
     icon = 'Cloud';
-    desc = 'Architecting secure, highly-scalable cloud infrastructure and seamless CI/CD automation pipelines.';
+    desc = 'Architecting secure, highly-scalable [cloud infrastructure](/capabilities/cloud-devops) and seamless CI/CD automation pipelines.';
   } else if (normalized.includes('data') || normalized.includes('scientist') || normalized.includes('analyst') || normalized.includes('ai')) {
     icon = 'Database';
-    desc = 'Leveraging machine learning models, big data processing, and predictive analytics.';
+    desc = 'Leveraging machine learning models, big data processing, and [predictive analytics](/capabilities/data-analytics).';
   } else if (normalized.includes('product') || normalized.includes('manager') || normalized.includes('lead') || normalized.includes('director')) {
     icon = 'Briefcase';
-    desc = 'Domain-expert leaders delivering cross-functional alignment and strategic project outcomes.';
+    desc = '[Domain-expert leaders](/capabilities/product-technology-leadership) delivering cross-functional alignment and strategic project outcomes.';
   } else if (normalized.includes('security') || normalized.includes('cyber') || normalized.includes('penetration')) {
     icon = 'Shield';
-    desc = 'Vetted threat hunters safeguarding enterprise architectures and compliance protocols.';
+    desc = '[Vetted threat hunters](/capabilities/cybersecurity) safeguarding enterprise architectures and compliance protocols.';
   } else if (normalized.includes('telecom') || normalized.includes('network') || normalized.includes('rf')) {
     icon = 'Radio';
-    desc = 'Specialists in 5G core network architecture and large-scale fiber infrastructures.';
+    desc = 'Specialists in 5G core network architecture and [large-scale fiber infrastructures](/industries/engineering-infrastructure).';
   } else if (normalized.includes('finance') || normalized.includes('risk') || normalized.includes('compliance') || normalized.includes('quant')) {
     icon = 'Coins';
-    desc = 'Professionals experienced in regulatory requirements, financial crime prevention, AML, KYC, and compliance monitoring.';
+    desc = 'Professionals experienced in regulatory requirements, [financial crime prevention](/industries/banking-finance), AML, KYC, and compliance monitoring.';
   } else if (normalized.includes('clinical') || normalized.includes('pharma') || normalized.includes('research') || normalized.includes('trial')) {
     icon = 'HeartPulse';
-    desc = 'Certified researchers and scientists navigating clinical trials and regulatory drug discovery.';
+    desc = 'Certified researchers and scientists navigating [clinical trials](/industries/healthcare-life-sciences) and regulatory drug discovery.';
   } else {
     const fallbacks = [
-      { icon: 'UserCheck', desc: 'Pre-screened professionals with domain-specific certifications.' },
-      { icon: 'Target', desc: 'Experts driving operational optimization and digital transformation goals.' },
-      { icon: 'Zap', desc: 'Dynamic, agile specialists ready to accelerate product delivery timelines.' }
+      { icon: 'UserCheck', desc: '[Pre-screened professionals](/services/permanent-recruitment-services) with domain-specific certifications.' },
+      { icon: 'Target', desc: 'Experts driving operational optimization and [digital transformation goals](/insights/client-transformations).' },
+      { icon: 'Zap', desc: 'Dynamic, [agile specialists](/services/contract-recruitment-services) ready to accelerate product delivery timelines.' }
     ];
     const fb = fallbacks[index % fallbacks.length];
     icon = fb.icon;
@@ -109,6 +112,13 @@ const getSerratedPath = (points = 36, rOuter = 48, rInner = 44) => {
 const SERRATED_PATH = getSerratedPath(36, 48, 44);
 
 export default function RolesWeHire({ industryLabel, roles, roleDescriptions }: Props) {
+  const pathname = usePathname();
+  // One link per target in this section: later repeats of a target render as plain text.
+  const descriptions = dedupeLinks(
+    roles.map((role, i) => roleDescriptions?.[i] ?? getRoleDetail(role, i).desc),
+    pathname
+  );
+
   return (
     <section className="py-24 bg-white overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -288,8 +298,8 @@ export default function RolesWeHire({ industryLabel, roles, roleDescriptions }: 
             
             <div className="space-y-6 max-h-[500px] overflow-y-auto pr-4 scrollbar-thin scrollbar-thumb-gray-200">
               {roles.map((role, i) => {
-                const { icon, desc } = getRoleDetail(role, i);
-                const description = roleDescriptions?.[i] ?? desc;
+                const { icon } = getRoleDetail(role, i);
+                const description = descriptions[i];
                 const IconComponent = (LucideIcons as any)[icon] || LucideIcons.UserCheck;
                 const style = CARD_STYLES[i % CARD_STYLES.length];
 
@@ -311,7 +321,7 @@ export default function RolesWeHire({ industryLabel, roles, roleDescriptions }: 
                         {role}
                       </h4>
                       <p className="text-[#8A8A8A] text-sm leading-relaxed max-w-xl">
-                        {description}
+                        <RichText text={description} />
                       </p>
                     </div>
                   </motion.div>

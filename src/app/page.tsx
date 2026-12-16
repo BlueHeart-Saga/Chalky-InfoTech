@@ -32,23 +32,23 @@ export const metadata = buildPageMetadataWithImage({
 const HOME_FAQS = [
   {
     q: "What recruitment and workforce solutions does Chalky Infotech provide?",
-    a: "Chalky Infotech offers comprehensive technology recruitment services, including contract staffing, permanent recruitment, executive search, temporary staffing, on-site embedded recruiter support, and managed services (MSP). We help global businesses scale by matching them with pre-vetted professionals."
+    a: "Chalky Infotech offers comprehensive technology recruitment services, including [contract staffing](/services/contract-recruitment-services), permanent recruitment, [executive search](/services/executive-recruitment-services), temporary staffing, on-site embedded recruiter support, and [managed services (MSP)](/services/managed-recruitment-services). We help global businesses scale by matching them with pre-vetted professionals."
   },
   {
     q: "Which industries and job functions does Chalky Infotech support?",
-    a: "We specialize in technology recruitment (including software development, cloud computing, cybersecurity, and data science), healthcare staffing, financial services hiring, retail, education, and manufacturing recruitment. Our global network connects employers with sector-specific experts."
+    a: "We specialize in technology recruitment (including [software development](/capabilities/software-engineering), cloud computing, [cybersecurity](/capabilities/cybersecurity), and data science), healthcare staffing, [financial services hiring](/industries/banking-finance), retail, education, and manufacturing recruitment. Our global network connects employers with sector-specific experts."
   },
   {
     q: "How does Chalky Infotech help businesses hire faster?",
-    a: "We utilize a pre-screened talent pool and a three-layer vetting process to match candidates with open roles in under 48 hours for contract staffing. This eliminates hiring bottlenecks, reduces time-to-hire, and ensures high-tenure placements."
+    a: "We utilize a pre-screened talent pool and a [three-layer vetting process](/about) to match candidates with open roles in under 48 hours for [contract staffing](/services/contract-recruitment-services). This eliminates hiring bottlenecks, reduces time-to-hire, and ensures high-tenure placements."
   },
   {
     q: "Why choose Chalky Infotech for global recruitment and remote hiring?",
-    a: "With registered entities and operations in both the UK and India, we provide cross-border compliance navigation, Employer of Record (EOR) payroll services, and remote-first candidate evaluation. We enable you to hire borderless engineering teams compliantly."
+    a: "With registered entities and [operations in both the UK and India](/contact), we provide cross-border compliance navigation, Employer of Record (EOR) payroll services, and [remote-first candidate evaluation](/services/remote-hiring-services). We enable you to hire borderless engineering teams compliantly."
   },
   {
     q: "How can candidates find jobs and apply through Chalky Infotech?",
-    a: "Candidates can search our active vacancies page, select roles aligned with their expertise, and apply directly. Our recruitment specialists provide resume feedback, interview preparation, and compliance vetting to guide you into strategic career moves."
+    a: "Candidates can search our [active vacancies page](/jobs), select roles aligned with their expertise, and apply directly. Our recruitment specialists provide resume feedback, interview preparation, and [compliance vetting](/right-to-work) to guide you into strategic career moves."
   }
 ];
 

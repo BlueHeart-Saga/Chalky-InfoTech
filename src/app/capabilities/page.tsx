@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import PageHero from '@/components/PageHero';
 import CTASection from '@/components/CTASection';
+import { InlineLink, RichText, stripLinks } from '@/components/InlineLink';
 import { CAPABILITIES_DATA } from '@/constants/capabilitiesData';
 import { buildPageMetadataWithImage } from '@/lib/seo-images';
 import { ArrowRight, Cpu, Code2, Cloud, Database, ShieldCheck, Building2, CheckCircle2, Award, Sparkles, Check, Users, Clock, Globe, TrendingUp, Search, UserCheck } from 'lucide-react';
@@ -51,7 +52,7 @@ export default function CapabilitiesOverviewPage() {
           badge="Specialized AI & IT Talent"
           title="IT Recruitment Services in UK  for the"
           titleHighlight="Future of Technology"
-          subtitle="We deliver IT recruitment services in UK, connecting organizations with skilled professionals across AI, software engineering, cloud, data, cybersecurity, and technology leadership to support evolving technical and business needs."
+          subtitle="We deliver [IT recruitment services in UK](/services/it-recruitment-services), connecting organizations with skilled professionals across AI, [software engineering](/capabilities/software-engineering), [cloud](/capabilities/cloud-devops), [data](/capabilities/data-analytics), [cybersecurity](/capabilities/cybersecurity), and technology leadership to support evolving technical and business needs."
           ctaLabel="Find Talent"
           ctaHref="/contact"
           secondaryLabel="Explore Our Capabilities"
@@ -72,7 +73,7 @@ export default function CapabilitiesOverviewPage() {
               Expertise Across the Technology Landscape
             </h2>
             <p className="text-gray-600 text-base sm:text-lg mt-4 leading-relaxed">
-             Our specialist IT recruitment expertise spans critical technology domains, enabling us to identify, assess, and connect organizations with the right professionals for evolving technical requirements and digital initiatives.
+             Our <InlineLink href="/services/it-recruitment-services">specialist IT recruitment</InlineLink> expertise spans critical <InlineLink href="/industries/it-technology">technology domains</InlineLink>, enabling us to identify, assess, and connect organizations with the <InlineLink href="/jobs">right professionals</InlineLink> for evolving technical requirements and <InlineLink href="/insights/client-transformations">digital initiatives</InlineLink>.
             </p>
           </div>
 
@@ -102,7 +103,7 @@ export default function CapabilitiesOverviewPage() {
                     </h3>
 
                     <p className="text-sm text-gray-600 leading-relaxed mb-6">
-                      {cap.heroDesc}
+                      {stripLinks(cap.heroDesc)}
                     </p>
                   </div>
 
@@ -160,7 +161,7 @@ export default function CapabilitiesOverviewPage() {
               Talent Aligned with Tomorrow's Technologies
             </h2>
             <p className="text-gray-600 text-base sm:text-lg mt-4 leading-relaxed max-w-2xl mx-auto">
-              Technology continues to evolve rapidly. Our IT recruitment services in UK focus on emerging skills and specialized technology roles, connecting organizations with talent equipped for today’s requirements and tomorrow’s opportunities.
+              Technology continues to evolve rapidly. Our <InlineLink href="/services">IT recruitment services in UK</InlineLink> focus on <InlineLink href="/capabilities/ai-machine-learning">emerging skills</InlineLink> and <InlineLink href="/jobs">specialized technology roles</InlineLink>, connecting organizations with talent equipped for today’s requirements and tomorrow’s <InlineLink href="/insights/blogs">opportunities</InlineLink>.
             </p>
           </div>
 
@@ -242,16 +243,16 @@ export default function CapabilitiesOverviewPage() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {[
-              { step: '01', title: 'Understand', desc: 'We understand your business, technology environment, role requirements, and team objectives to define the right IT hiring needs.' },
-              { step: '02', title: 'Source', desc: 'We identify skilled IT professionals through targeted IT recruitment services, specialist networks, and relevant talent channels.' },
-              { step: '03', title: 'Assess', desc: 'Candidates are carefully evaluated against the technical, professional, and business requirements of each role.' },
-              { step: '04', title: 'Match', desc: 'We connect organizations with qualified technology talent aligned with their technical requirements, team structure, and long-term objectives.' }
+              { step: '01', title: 'Understand', desc: 'We understand your business, technology environment, role requirements, and team objectives to define the right [IT hiring needs](/services).' },
+              { step: '02', title: 'Source', desc: 'We identify skilled IT professionals through targeted [IT recruitment services](/services/it-recruitment-services), specialist networks, and relevant talent channels.' },
+              { step: '03', title: 'Assess', desc: 'Candidates are carefully evaluated against the technical, professional, and [business requirements](/industries) of each role.' },
+              { step: '04', title: 'Match', desc: 'We connect organizations with qualified technology talent aligned with their technical requirements, team structure, and [long-term objectives](/services/permanent-recruitment-services).' }
             ].map((stepItem) => (
               <div key={stepItem.step} className="bg-white p-8 rounded-3xl border border-[#EFE7DD] shadow-sm flex flex-col justify-between">
                 <div>
                   <span className="text-3xl font-bold text-[#7A1F5C] block mb-3">{stepItem.step}</span>
                   <h3 className="font-semibold text-xl text-[#1A1A1A] mb-2">{stepItem.title}</h3>
-                  <p className="text-sm text-gray-600 leading-relaxed">{stepItem.desc}</p>
+                  <p className="text-sm text-gray-600 leading-relaxed"><RichText text={stepItem.desc} /></p>
                 </div>
               </div>
             ))}
@@ -270,7 +271,7 @@ export default function CapabilitiesOverviewPage() {
               Built Around Your Hiring Needs
             </h2>
             <p className="text-gray-600 text-base sm:text-lg mt-3">
-              Pair our technology talent capabilities with our flexible recruitment services.
+              Pair our technology talent capabilities with our <InlineLink href="/services">flexible recruitment services</InlineLink>.
             </p>
           </div>
 
@@ -322,7 +323,7 @@ export default function CapabilitiesOverviewPage() {
                 Your Technology Talent Partner
               </h2>
               <p className="text-base text-gray-600 mt-4 leading-relaxed">
-                We combine deep technical expertise with specialist IT recruitment services in UK to connect organizations with skilled technology professionals across critical and emerging domains.
+                We combine <InlineLink href="/about">deep technical expertise</InlineLink> with <InlineLink href="/services/it-recruitment-services">specialist IT recruitment services in UK</InlineLink> to connect organizations with <InlineLink href="/jobs">skilled technology professionals</InlineLink> across critical and emerging domains.
               </p>
             </div>
 
@@ -332,8 +333,8 @@ export default function CapabilitiesOverviewPage() {
                 'Technology-focused talent sourcing',
                 'Skilled and experienced professionals',
                 'Role-specific candidate assessment',
-                'Flexible hiring models',
-                'Global talent access',
+                '[Flexible hiring models](/services)',
+                '[Global talent access](/services/remote-hiring-services)',
                 'Fast and focused recruitment',
                 'Long-term hiring partnerships'
               ].map((bullet, idx) => (
@@ -341,7 +342,7 @@ export default function CapabilitiesOverviewPage() {
                   <div className="w-7 h-7 rounded-full bg-[#7A1F5C]/10 text-[#7A1F5C] flex items-center justify-center shrink-0 text-sm font-bold">
                     ✓
                   </div>
-                  <span className="text-sm font-semibold text-[#1A1A1A]">{bullet}</span>
+                  <span className="text-sm font-semibold text-[#1A1A1A]"><RichText text={bullet} /></span>
                 </div>
               ))}
             </div>
@@ -353,7 +354,7 @@ export default function CapabilitiesOverviewPage() {
       <section id="cta">
         <CTASection
           title="Build Your Next Technology Team"
-          subtitle="Whether you're hiring AI specialists, software engineers, cloud experts, data professionals, or technology leaders, we help you find the talent you need to move forward."
+          subtitle="Whether you're hiring [AI specialists](/capabilities/ai-machine-learning), [software engineers](/capabilities/software-engineering), [cloud experts](/capabilities/cloud-devops), [data professionals](/capabilities/data-analytics), or [technology leaders](/capabilities/product-technology-leadership), we help you find the talent you need to move forward."
           primaryLabel="Hire Technology Talent"
           primaryHref="/contact"
           secondaryLabel="Talk to Our Team"

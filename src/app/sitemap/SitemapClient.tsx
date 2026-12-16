@@ -3,6 +3,7 @@
 import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
+import { InlineLink } from '@/components/InlineLink';
 import { motion } from 'framer-motion';
 import { 
   Globe, ArrowRight, FileText, Briefcase, Building2, 
@@ -291,7 +292,7 @@ export default function SitemapPage() {
               Chalky InfoTech <span className="text-[#7A1F5C]">Ecosystem Guide</span>
             </h2>
             <p className="text-gray-500 text-base md:text-lg font-medium max-w-4xl">
-              This detailed directory provides an exhaustive overview of the services, industries, resources, and compliance frameworks that form the core of Chalky InfoTech's digital presence and recruitment operations. Use this reference guide to navigate our specialized divisions.
+              This detailed directory provides an exhaustive overview of the <InlineLink href="/services">services</InlineLink>, <InlineLink href="/industries">industries</InlineLink>, <InlineLink href="/insights">resources</InlineLink>, and <InlineLink href="/gdpr">compliance frameworks</InlineLink> that form the core of Chalky InfoTech's digital presence and recruitment operations. Use this reference guide to navigate our specialized divisions.
             </p>
           </div>
 
@@ -304,13 +305,13 @@ export default function SitemapPage() {
                 Corporate Infrastructure & Global Talent Strategy
               </h3>
               <p>
-                Chalky InfoTech operates at the intersection of human resource intelligence and technology execution. As a global recruitment partner, our corporate structure is designed to support high-growth startups, mid-market leaders, and Fortune 500 enterprises with agile workforce scaling. Our primary operational headquarters in London directs our European client relations, executive placement, and compliance verification frameworks.
+                Chalky InfoTech operates at the intersection of human resource intelligence and technology execution. As a <InlineLink href="/about">global recruitment partner</InlineLink>, our corporate structure is designed to support high-growth startups, mid-market leaders, and Fortune 500 enterprises with agile workforce scaling. Our primary operational headquarters in London directs our European client relations, <InlineLink href="/services/executive-recruitment-services">executive placement</InlineLink>, and compliance verification frameworks.
               </p>
               <p>
-                Complementing our UK operations, our specialized offshore delivery centers in Chennai and other major tech hubs in India manage high-volume technical screening, sourcing pipelines, and 24/7 candidate coordination. This twin-shore delivery capability allows us to offer continuous project support and sourcing depth, particularly for clients seeking offshore development talent or specialized remote teams.
+                Complementing our UK operations, our specialized offshore delivery centers in Chennai and other major tech hubs in India manage high-volume technical screening, sourcing pipelines, and 24/7 candidate coordination. This twin-shore delivery capability allows us to offer continuous project support and sourcing depth, particularly for clients seeking offshore development talent or <InlineLink href="/services/remote-hiring-services">specialized remote teams</InlineLink>.
               </p>
               <p>
-                Our core values focus on transparency, domain expertise, and velocity. By employing senior-led recruitment consultants who specialize strictly in specific technical sub-verticals (such as cloud platform engineering, cybersecurity, and data architecture), we speak the language of both our hiring managers and candidates. Our Global Workforce and Leadership Team pages outline our governance structure and our dedication to maintaining a premium, ethical, and high-performance talent ecosystem.
+                Our core values focus on transparency, domain expertise, and velocity. By employing senior-led recruitment consultants who specialize strictly in specific technical sub-verticals (such as cloud platform engineering, <InlineLink href="/capabilities/cybersecurity">cybersecurity</InlineLink>, and <InlineLink href="/capabilities/data-analytics">data architecture</InlineLink>), we speak the language of both our hiring managers and candidates. Our Global Workforce and Leadership Team pages outline our governance structure and our dedication to maintaining a premium, ethical, and high-performance talent ecosystem.
               </p>
             </div>
 
@@ -321,20 +322,20 @@ export default function SitemapPage() {
                 Strategic Recruitment Services & Custom Staffing Models
               </h3>
               <p>
-                We recognize that talent acquisition is not a one-size-fits-all endeavor. Our service portfolio is mapped directly to our clients' financial timelines, operational models, and scaling speed requirements:
+                We recognize that <InlineLink href="/services">talent acquisition</InlineLink> is not a one-size-fits-all endeavor. Our service portfolio is mapped directly to our clients' financial timelines, operational models, and scaling speed requirements:
               </p>
               <ul className="list-disc pl-5 space-y-2 text-gray-500">
                 <li>
-                  <strong className="text-[#1A1A1A]">IT Recruitment Services & Contract Placement:</strong> Rapid provisioning of vetted contractors to manage project spikes, system integrations, or temporary skill gaps, ensuring seamless operational continuity without long-term overhead.
+                  <strong className="text-[#1A1A1A]">IT Recruitment Services & Contract Placement:</strong> Rapid provisioning of <InlineLink href="/services/contract-recruitment-services">vetted contractors</InlineLink> to manage project spikes, system integrations, or temporary skill gaps, ensuring seamless operational continuity without long-term overhead.
                 </li>
                 <li>
-                  <strong className="text-[#1A1A1A]">Executive Search & Leadership Acquisition:</strong> Retained and contingent search frameworks targeting C-suite leaders, VP-level engineering directors, and principal technologists who possess the vision to drive corporate transformation.
+                  <strong className="text-[#1A1A1A]">Executive Search & Leadership Acquisition:</strong> Retained and contingent search frameworks targeting <InlineLink href="/services/executive-recruitment-services">C-suite leaders</InlineLink>, VP-level engineering directors, and principal technologists who possess the vision to drive corporate transformation.
                 </li>
                 <li>
-                  <strong className="text-[#1A1A1A]">Permanent Recruitment:</strong> Standardized end-to-end talent sourcing, screening, background checks, and offer negotiations designed to integrate high-retention personnel directly into your local culture.
+                  <strong className="text-[#1A1A1A]">Permanent Recruitment:</strong> Standardized <InlineLink href="/services/permanent-recruitment-services">end-to-end talent sourcing</InlineLink>, screening, background checks, and offer negotiations designed to integrate high-retention personnel directly into your local culture.
                 </li>
                 <li>
-                  <strong className="text-[#1A1A1A]">Managed Services & Offshore Centers (ODC):</strong> Setup and management of dedicated engineering cells, handling payroll, infrastructure, and compliance, allowing you to focus on product direction while we manage operations.
+                  <strong className="text-[#1A1A1A]">Managed Services & Offshore Centers (ODC):</strong> Setup and management of <InlineLink href="/services/managed-recruitment-services">dedicated engineering cells</InlineLink>, handling payroll, infrastructure, and compliance, allowing you to focus on product direction while we manage operations.
                 </li>
               </ul>
             </div>
@@ -350,19 +351,19 @@ export default function SitemapPage() {
               </p>
               <ul className="list-disc pl-5 space-y-2 text-gray-500">
                 <li>
-                  <strong className="text-[#1A1A1A]">IT, Cloud & DevOps Engineering:</strong> Sourcing world-class experts in AWS, Azure, Google Cloud Platform, Kubernetes containerization, Terraform infrastructure-as-code, and automated CI/CD pipelines.
+                  <strong className="text-[#1A1A1A]">IT, Cloud & DevOps Engineering:</strong> Sourcing world-class experts in AWS, Azure, Google Cloud Platform, Kubernetes containerization, Terraform infrastructure-as-code, and <InlineLink href="/capabilities/cloud-devops">automated CI/CD pipelines</InlineLink>.
                 </li>
                 <li>
-                  <strong className="text-[#1A1A1A]">Financial Services & Banking Tech:</strong> Placements in secure transactions, payment orchestrations, algorithmic trading systems, core banking modernization, and fintech integrations requiring PCI-DSS adherence.
+                  <strong className="text-[#1A1A1A]">Financial Services & Banking Tech:</strong> Placements in secure transactions, payment orchestrations, algorithmic trading systems, <InlineLink href="/industries/banking-finance">core banking modernization</InlineLink>, and fintech integrations requiring PCI-DSS adherence.
                 </li>
                 <li>
-                  <strong className="text-[#1A1A1A]">Healthcare & Biotech (Life Sciences):</strong> Sourcing software developers and data scientists experienced in HIPAA compliance, EMR/EHR system integrations, remote telehealth platforms, and clinical trials databases.
+                  <strong className="text-[#1A1A1A]">Healthcare & Biotech (Life Sciences):</strong> Sourcing software developers and data scientists experienced in HIPAA compliance, EMR/EHR system integrations, remote telehealth platforms, and <InlineLink href="/industries/healthcare-life-sciences">clinical trials databases</InlineLink>.
                 </li>
                 <li>
-                  <strong className="text-[#1A1A1A]">Telecommunications:</strong> Sourcing experts for 5G network rollouts, cloud-native telecom orchestrations, OSS/BSS system engineering, and high-throughput real-time communication architectures.
+                  <strong className="text-[#1A1A1A]">Telecommunications:</strong> Sourcing experts for <InlineLink href="/industries/telecommunications">5G network rollouts</InlineLink>, cloud-native telecom orchestrations, OSS/BSS system engineering, and high-throughput real-time communication architectures.
                 </li>
                 <li>
-                  <strong className="text-[#1A1A1A]">Retail, E-Commerce & Logistics:</strong> Connecting teams with specialists in supply chain automation, inventory management systems, omni-channel headless commerce platforms, and personalized analytics.
+                  <strong className="text-[#1A1A1A]">Retail, E-Commerce & Logistics:</strong> Connecting teams with specialists in <InlineLink href="/industries/retail-ecommerce">supply chain automation</InlineLink>, inventory management systems, omni-channel headless commerce platforms, and personalized analytics.
                 </li>
               </ul>
             </div>
@@ -377,10 +378,10 @@ export default function SitemapPage() {
                 Compliance is the cornerstone of trust in international recruiting. Chalky InfoTech adheres to strict legal standards to protect clients and candidates alike. Our dedicated Verification portal provides an secure channel to validate credentials, employment histories, and eligibility documents.
               </p>
               <p>
-                Our operational frameworks comply fully with the General Data Protection Regulation (GDPR), ensuring candidate data privacy rights are maintained, and details are stored securely. We maintain a clear policy outline on our Privacy Policy and Cookie Policy pages.
+                Our operational frameworks comply fully with the <InlineLink href="/gdpr">General Data Protection Regulation (GDPR)</InlineLink>, ensuring candidate data privacy rights are maintained, and details are stored securely. We maintain a clear policy outline on our <InlineLink href="/privacy-policy">Privacy Policy</InlineLink> and <InlineLink href="/cookie-policy">Cookie Policy</InlineLink> pages.
               </p>
               <p>
-                Furthermore, we are fully committed to ethical recruiting practices. Our Modern Slavery Statement and Right to Work validation guidelines reflect our strict anti-exploitation measures. We follow all local and international labor laws, including UK visa verification and India employment regulations, to guarantee our talent pools are ethically and legally compliant.
+                Furthermore, we are fully committed to ethical recruiting practices. Our <InlineLink href="/modern-slavery-statement">Modern Slavery Statement</InlineLink> and <InlineLink href="/right-to-work">Right to Work</InlineLink> validation guidelines reflect our strict anti-exploitation measures. We follow all local and international labor laws, including UK visa verification and India employment regulations, to guarantee our talent pools are ethically and legally compliant.
               </p>
             </div>
 
@@ -390,10 +391,10 @@ export default function SitemapPage() {
           <div className="mt-12 bg-[#FDFCFB] p-8 rounded-3xl border border-[#7A1F5C]/10 space-y-6 text-sm text-gray-500">
             <h4 className="text-base font-bold text-[#1A1A1A]">Navigating the Chalky InfoTech Digital Portal</h4>
             <p>
-              The Sitemap serves as a unified index of all publicly indexable assets, resources, and pathways across the Chalky InfoTech ecosystem. If you are an enterprise client seeking contract talent, you can quickly navigate to our specific Services branches to identify the engagement model that matches your current budget and velocity parameters. For engineers, architects, and developers seeking new challenges, the Jobs division houses our active roles, searchable by location, tech stack, and experience tier.
+              The Sitemap serves as a unified index of all publicly indexable assets, resources, and pathways across the Chalky InfoTech ecosystem. If you are an enterprise client seeking contract talent, you can quickly navigate to our specific <InlineLink href="/services">Services branches</InlineLink> to identify the engagement model that matches your current budget and velocity parameters. For engineers, architects, and developers seeking new challenges, the <InlineLink href="/jobs">Jobs division</InlineLink> houses our active roles, searchable by location, tech stack, and experience tier.
             </p>
             <p>
-              Our Insights Hub is an educational resource containing technical articles, industry newsletters, podcasts, and deep dives into the changing dynamics of the global tech workforce. We regularly publish studies on distributed team dynamics, technical interview best practices, and the integration of offshore development centers with local teams. By providing structured navigation alongside deep compliance resources, we ensure that every visitor—human or search crawler—can access the information they need efficiently.
+              Our <InlineLink href="/insights">Insights Hub</InlineLink> is an educational resource containing technical articles, industry newsletters, podcasts, and deep dives into the changing dynamics of the global tech workforce. We regularly publish studies on distributed team dynamics, technical interview best practices, and the integration of <InlineLink href="/services/managed-recruitment-services">offshore development centers</InlineLink> with local teams. By providing structured navigation alongside deep compliance resources, we ensure that every visitor—human or search crawler—can access the information they need efficiently.
             </p>
           </div>
         </div>

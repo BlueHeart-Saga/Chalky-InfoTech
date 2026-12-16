@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
+import { InlineLink } from '@/components/InlineLink';
 
 import adv1 from '@/assets/Industries/Advantage/1.png';
 import adv2 from '@/assets/Industries/Advantage/2.png';
@@ -72,7 +73,7 @@ export default function WhyBusinessesTrustUs() {
             Why Businesses <span className="text-[#7A1F5C]">Trust Our Team</span>
           </h2>
           <p className="text-[#8A8A8A] max-w-2xl mx-auto text-lg leading-relaxed">
-            We combine high-tech <Link href="/services" className="text-[#7A1F5C] hover:underline font-semibold">recruitment capabilities</Link> with high-touch human expertise to deliver <Link href="/contact" className="text-[#7A1F5C] hover:underline font-semibold">exceptional talent matches</Link> across global industry hubs.
+            We combine high-tech <InlineLink href="/services">recruitment capabilities</InlineLink> with <InlineLink href="/about">high-touch human expertise</InlineLink> to deliver <InlineLink href="/contact">exceptional talent matches</InlineLink> across global industry hubs.
           </p>
         </div>
 

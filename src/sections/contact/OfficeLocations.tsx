@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { MapPin, ExternalLink, Repeat } from 'lucide-react';
 import Image from 'next/image';
+import { InlineLink } from '@/components/InlineLink';
 
 const offices = [
   {
@@ -75,7 +76,7 @@ export default function OfficeLocations() {
             Global <span className="text-[#7A1F5C]">Offices</span>
           </h2>
           <p className="text-[#8A8A8A] text-base mt-4 max-w-xl mx-auto leading-relaxed">
-            We operate across the UK and India to connect the right talent with the right opportunities.
+            We operate across the UK and India to connect the <InlineLink href="/capabilities">right talent</InlineLink> with the <InlineLink href="/jobs">right opportunities</InlineLink>.
           </p>
         </motion.div>
 
@@ -181,7 +182,7 @@ export default function OfficeLocations() {
                       </span>
                       <h4 className="text-3xl font-bold mb-2">{office.city} Office</h4>
                       <p className="text-white/80 text-sm leading-relaxed">
-                        Our state-of-the-art facility located in {office.city}, featuring premium infrastructure and a dynamic workspace environment for our specialized recruitment and technology teams.
+                        Our state-of-the-art facility located in {office.city}, featuring premium infrastructure and a dynamic workspace environment for our specialized <InlineLink href="/about" tone="light">recruitment and technology teams</InlineLink>.
                       </p>
                     </div>
                   </div>

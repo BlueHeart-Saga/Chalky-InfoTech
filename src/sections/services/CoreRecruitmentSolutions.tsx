@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import Link from 'next/link';
 import { ArrowUpRight, CheckCircle2, Zap, Users, Target, Clock, ShieldCheck, Briefcase } from 'lucide-react';
 import Image from 'next/image';
+import { InlineLink, RichText } from '@/components/InlineLink';
 
 import core1 from '@/assets/Services/our-services/1.png';
 import core2 from '@/assets/Services/our-services/2.png';
@@ -19,7 +20,7 @@ const SOLUTIONS = [
     id: 'it-staffing',
     title: 'IT Recruitment Services',
     slug: 'it-recruitment-services',
-    intro: 'Specialized IT recruitment services connecting businesses with skilled software, cloud, DevOps, and data engineering professionals..',
+    intro: 'Specialized IT recruitment services connecting businesses with skilled software, [cloud, DevOps](/capabilities/cloud-devops), and [data engineering](/capabilities/data-analytics) professionals..',
     image: core1,
     benefits: ['Elite software talent network', 'Domain-specific vetting', 'Accelerated hiring timelines', 'Cloud & DevOps specialization'],
     process: ['Software Engineering', 'Cloud Operations', 'Data Infrastructure'],
@@ -29,7 +30,7 @@ const SOLUTIONS = [
     id: 'executive',
     title: 'Executive Search',
     slug: 'executive-recruitment-services',
-    intro: 'Discreet, high-impact executive recruitment services for identifying and attracting exceptional C-suite and senior leadership talent',
+    intro: 'Discreet, high-impact executive recruitment services for identifying and attracting exceptional C-suite and [senior leadership talent](/capabilities/product-technology-leadership)',
     image: core2,
     benefits: ['Absolute confidentiality', 'Global talent mapping', 'Board-level consulting', 'Thorough executive screening'],
     process: ['Direct Headhunting', 'Cultural Alignment', 'Strategic Selection'],
@@ -89,7 +90,7 @@ const SOLUTIONS = [
     id: 'remote',
     title: 'Remote Hiring',
     slug: 'remote-hiring-services',
-    intro: 'Global remote hiring services enabling you to build borderless teams with top-tier international professionals.',
+    intro: 'Global remote hiring services enabling you to build borderless teams with top-tier [international professionals](/jobs).',
     image: core8,
     benefits: ['Unrestricted global talent pool', 'Compliant international onboarding', 'Distributed team support', 'Cultural diversity integration'],
     process: ['Borderless Search', 'Cross-Cultural Vetting', 'Onboarding Support'],
@@ -111,7 +112,7 @@ export default function CoreRecruitmentSolutions() {
             End-to-End <span className="text-[#7A1F5C]">Recruitment Solutions</span>
           </h2>
           <p className="text-gray-600 max-w-2xl mx-auto text-base md:text-lg leading-relaxed font-medium">
-            We provide flexible recruitment solutions tailored to the operational and strategic hiring needs of businesses across the UK and global markets.
+            We provide flexible recruitment solutions tailored to the operational and strategic hiring needs of <InlineLink href="/industries">businesses across the UK</InlineLink> and global markets.
           </p>
         </div>
 
@@ -156,7 +157,7 @@ export default function CoreRecruitmentSolutions() {
                     {solution.title}
                   </h3>
                   <p className="text-gray-600 text-sm sm:text-base leading-relaxed mb-6 font-medium">
-                    {solution.intro}
+                    <RichText text={solution.intro} />
                   </p>
                   
                   {/* Benefits & Our Focus Grid */}

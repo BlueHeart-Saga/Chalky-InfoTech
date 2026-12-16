@@ -50,19 +50,19 @@ const CSR_JUMP_LINKS = [
 const CSR_FAQS = [
   {
     q: "What are Chalky Infotech's core ESG and CSR values?",
-    a: "Chalky Infotech operates under a Triple Bottom Line philosophy: People, Planet, and Purpose. We prioritize green recruitment practices, active carbon-offsetting projects, community tech mentoring initiatives, and strict ethical governance across all recruitment sectors."
+    a: "Chalky Infotech operates under a Triple Bottom Line philosophy: People, Planet, and Purpose. We prioritize [green recruitment practices](/services), active carbon-offsetting projects, community tech mentoring initiatives, and strict [ethical governance](/modern-slavery-statement) across all [recruitment sectors](/industries)."
   },
   {
     q: "How does Chalky Infotech support Diversity, Equity, and Inclusion (DEI)?",
-    a: "We employ blinded resume screening, bias-reduction recruitment training, and diverse candidate sourcing matrices. This ensures all partner companies receive equitable and inclusive talent shortlists, promoting equal representation in tech."
+    a: "We employ blinded resume screening, bias-reduction recruitment training, and diverse candidate sourcing matrices. This ensures all partner companies receive equitable and [inclusive talent shortlists](/services), promoting [equal representation in tech](/industries/it-technology)."
   },
   {
     q: "Is Chalky Infotech committed to environmental sustainability?",
-    a: "Yes, we are targeting Net Zero operations. We reduce corporate travel, support paperless hiring pipelines, run zero-waste events, and invest in verified reforestation projects to offset our operational carbon footprint annually."
+    a: "Yes, we are targeting Net Zero operations. We reduce corporate travel, support [paperless hiring pipelines](/services/remote-hiring-services), run zero-waste events, and invest in verified reforestation projects to offset our operational carbon footprint annually."
   },
   {
     q: "How does Chalky Infotech align with the UN Sustainable Development Goals (SDGs)?",
-    a: "We actively align our CSR programs with UN SDG 4 (Quality Education), SDG 5 (Gender Equality), SDG 8 (Decent Work & Economic Growth), and SDG 13 (Climate Action) through community grants, tech training, and transparent placement standards."
+    a: "We actively align our CSR programs with UN SDG 4 (Quality Education), SDG 5 (Gender Equality), [SDG 8 (Decent Work & Economic Growth)](/jobs), and SDG 13 (Climate Action) through community grants, [tech training](/capabilities), and [transparent placement standards](/right-to-work)."
   }
 ];
 

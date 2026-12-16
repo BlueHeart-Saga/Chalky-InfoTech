@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { InlineLink } from '@/components/InlineLink';
 import {
   Search, MapPin, Briefcase, Clock, ChevronDown, Star,
   Calendar, DollarSign, Building2, Hourglass, X, Eye,
@@ -374,8 +375,8 @@ export default function JobBoard() {
               <div className="w-20 h-1.5 bg-[#7A1F5C] rounded-full" />
             </div>
             <p className="text-lg text-black leading-relaxed max-w-xl">
-              Connect with roles that align your passion for impact with your professional expertise.
-              Explore exclusive opportunities across technology, healthcare, and finance.
+              Connect with roles that align your passion for impact with your <InlineLink href="/capabilities">professional expertise</InlineLink>.
+              Explore exclusive opportunities across <InlineLink href="/industries/it-technology">technology</InlineLink>, <InlineLink href="/industries/healthcare-life-sciences">healthcare</InlineLink>, and <InlineLink href="/industries/banking-finance">finance</InlineLink>.
             </p>
           </div>
 

@@ -2,7 +2,7 @@
 
 import { useState, useMemo, useEffect } from 'react';
 import Link from 'next/link';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { 
   Plus, 
   Minus, 
@@ -20,6 +20,8 @@ import {
   FileText
 } from 'lucide-react';
 import { PRIVACY_POLICY_DATA } from '@/constants/legalData';
+import FAQAnswer from '@/components/FAQAnswer';
+import { InlineLink, RichText, stripLinks } from '@/components/InlineLink';
 import DownloadPdfButton from '@/components/DownloadPdfButton';
 
 const CATEGORY_ICONS: Record<string, any> = {
@@ -53,7 +55,7 @@ export default function PrivacyPolicyPage() {
       ...cat,
       items: cat.items.filter(item => 
         item.q.toLowerCase().includes(searchQuery.toLowerCase()) || 
-        item.a.toLowerCase().includes(searchQuery.toLowerCase())
+        stripLinks(item.a).toLowerCase().includes(searchQuery.toLowerCase())
       )
     })).filter(cat => cat.items.length > 0);
   }, [searchQuery]);
@@ -78,7 +80,7 @@ export default function PrivacyPolicyPage() {
       },
       { rootMargin: '-50% 0px -50% 0px' }
     );
-    const sections = document.querySelectorAll<HTMLElement>('[id]');
+    const sections = Array.from(document.querySelectorAll<HTMLElement>('[id]')).filter(el => !el.id.startsWith('legal-faq-'));
     sections.forEach((el) => observer.observe(el));
     return () => observer.disconnect();
   }, []);
@@ -119,7 +121,7 @@ export default function PrivacyPolicyPage() {
             transition={{ delay: 0.2 }}
             className="text-white/70 text-lg max-w-2xl mx-auto mb-12"
           >
-            Learn how Chalky Infotech protects your data and maintains global privacy standards. Search our comprehensive policy documentation below.
+            Learn how Chalky Infotech protects your data and maintains <InlineLink tone="light" href="/gdpr">global privacy standards</InlineLink>. Search our comprehensive policy documentation below.
           </motion.p>
 
           <motion.div 
@@ -209,8 +211,12 @@ export default function PrivacyPolicyPage() {
                                 key={itemIdx}
                                 className={`bg-white rounded-2xl border transition-all duration-300 ${isOpen ? 'border-[#7A1F5C]/30 shadow-xl shadow-[#7A1F5C]/5' : 'border-white hover:border-[#7A1F5C]/20 shadow-sm'}`}
                               >
+                                <h3 className="m-0">
                                 <button
+                                  type="button"
                                   onClick={() => toggleItem(cat.category, itemIdx)}
+                                  aria-expanded={!!isOpen}
+                                  aria-controls={`legal-faq-${catIdx}-${itemIdx}`}
                                   className="w-full flex items-center justify-between p-6 text-left"
                                 >
                                   <span className={`font-bold transition-colors ${isOpen ? 'text-[#7A1F5C]' : 'text-[#1A1A1A]'}`}>
@@ -220,21 +226,12 @@ export default function PrivacyPolicyPage() {
                                     {isOpen ? <Minus size={16} /> : <Plus size={16} />}
                                   </div>
                                 </button>
-                                <AnimatePresence>
-                                  {isOpen && (
-                                    <motion.div
-                                      initial={{ height: 0, opacity: 0 }}
-                                      animate={{ height: 'auto', opacity: 1 }}
-                                      exit={{ height: 0, opacity: 0 }}
-                                      transition={{ duration: 0.3 }}
-                                      className="overflow-hidden"
-                                    >
-                                      <div className="px-6 pb-6 text-[#8A8A8A] text-sm leading-relaxed border-t border-[#F5F0E8] pt-4">
-                                        {item.a}
-                                      </div>
-                                    </motion.div>
-                                  )}
-                                </AnimatePresence>
+                                </h3>
+                                <FAQAnswer open={!!isOpen} id={`legal-faq-${catIdx}-${itemIdx}`}>
+                                  <div className="px-6 pb-6 text-[#8A8A8A] text-sm leading-relaxed border-t border-[#F5F0E8] pt-4">
+                                    <RichText text={item.a} />
+                                  </div>
+                                </FAQAnswer>
                               </motion.div>
                             );
                           })}
@@ -259,7 +256,7 @@ export default function PrivacyPolicyPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="bg-white rounded-[32px] p-8 md:p-12 border border-white shadow-sm">
             <h3 className="text-xl md:text-2xl font-bold text-[#1A1A1A] mb-2">Related Compliance & Policies</h3>
-            <p className="text-[#8A8A8A] text-sm mb-8">Review our other structural policies regarding worker rights, verification, and data protection.</p>
+            <p className="text-[#8A8A8A] text-sm mb-8">Review our other structural policies regarding <InlineLink href="/modern-slavery-statement">worker rights</InlineLink>, verification, and data protection.</p>
             <div className="grid sm:grid-cols-3 gap-6">
               <Link href="/gdpr" className="group flex items-center justify-between p-6 rounded-2xl bg-[#F5F0E8]/40 border border-transparent hover:border-[#7A1F5C]/20 hover:bg-white transition-all shadow-sm">
                 <div>
@@ -298,7 +295,7 @@ export default function PrivacyPolicyPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="bg-[#1A1A1A] rounded-[40px] p-8 md:p-16 text-center text-white relative overflow-hidden">
             <h2 className="text-3xl md:text-4xl font-semibold mb-6">Need legal assistance?</h2>
-            <p className="text-white/60 mb-10 max-w-lg mx-auto">Our compliance specialists are here to answer your questions regarding data protection and privacy.</p>
+            <p className="text-white/60 mb-10 max-w-lg mx-auto">Our <InlineLink tone="light" href="/contact">compliance specialists</InlineLink> are here to answer your questions regarding data protection and privacy.</p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <a href="/contact" className="bg-[#7A1F5C] px-8 py-4 rounded-full font-bold hover:bg-[#9D2877] transition-all flex items-center gap-2">
                 Talk to Compliance <ChevronRight size={18} />

@@ -4,262 +4,51 @@ import React from 'react';
 import Link from 'next/link';
 import PageHero from '@/components/PageHero';
 import CTASection from '@/components/CTASection';
+import { RichText } from '@/components/InlineLink';
 import { CapabilityData } from '@/constants/capabilitiesData';
 import { ArrowRight, CheckCircle2, Cpu, Code2, Cloud, Database, ShieldCheck, Building2, Award, Sparkles, Layers, Search, UserCheck, Check, Users, Clock, Globe, TrendingUp } from 'lucide-react';
 import heroImg from '@/assets/Services/Hero/2.png';
-const renderIntroContent = (content: string, capabilitySlug: string) => {
-  const boldTerms = [
-    'AI & Machine Learning recruitment services UK',
-    'Artificial Intelligence',
-    'Machine Learning',
-    'Generative AI',
-    'Large Language Models',
-    'Natural Language Processing',
-    'Computer Vision',
-  ];
+const INTRO_BOLD_TERMS = [
+  'AI & Machine Learning recruitment services UK',
+  'Artificial Intelligence',
+  'Machine Learning',
+  'Generative AI',
+  'Large Language Models',
+  'Natural Language Processing',
+  'Computer Vision',
+];
+const INTRO_BOLD_REGEX = new RegExp(
+  `(${INTRO_BOLD_TERMS.map((term) => term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})`,
+  'g'
+);
+const MARKDOWN_LINK_SPLIT = /(\[[^\]]+\]\(\/[^)\s]*\))/g;
 
-  const slugIntroLinkTerms: Record<string, string[]> = {
-    'data-analytics': ['Data Analytics Recruitment Services UK'],
-    cybersecurity: ['Cybersecurity Recruitment Services UK'],
-    'enterprise-technology': ['Enterprise Technology Recruitment Services UK'],
-    'quality-engineering': ['qualified quality engineering and testing professionals'],
-    'product-technology-leadership': ['experienced product management professionals'],
-  };
-  const linkTerms = [
-    'qualified professionals',
-    'qualified software developers',
-    'specialist technical team',
-    'recruitment requirements',
-    'technical capabilities',
-    'cloud engineers and DevOps specialists',
-    'Cloud Engineering Recruitment Services UK',
-    'digital products',
-    ...(slugIntroLinkTerms[capabilitySlug] || []),
-  ];
-  const aiIntroLinkTargets: Record<string, string> = {
-    'qualified professionals': '/services/it-recruitment-services',
-    'specialist technical team': '/services',
-    'recruitment requirements': '/services',
-  };
-  const softwareIntroLinkTargets: Record<string, string> = {
-    'qualified software developers': '/services/it-recruitment-services',
-    'technical capabilities': '/services/it-recruitment-services',
-    'digital products': '/services',
-  };
-  const cloudIntroLinkTargets: Record<string, string> = {
-    'cloud engineers and DevOps specialists': '/services/it-recruitment-services',
-    'Cloud Engineering Recruitment Services UK': '/services',
-  };
-  const dataAnalyticsIntroLinkTargets: Record<string, string> = {
-    'Data Analytics Recruitment Services UK': '/services',
-    'qualified professionals': '/industries/it-technology',
-  };
-  const cybersecurityIntroLinkTargets: Record<string, string> = {
-    'Cybersecurity Recruitment Services UK': '/services',
-    'qualified professionals': '/industries/it-technology',
-  };
-  const enterpriseTechnologyIntroLinkTargets: Record<string, string> = {
-    'Enterprise Technology Recruitment Services UK': '/services',
-    'qualified professionals': '/industries/it-technology',
-  };
-  const qualityEngineeringIntroLinkTargets: Record<string, string> = {
-    'qualified quality engineering and testing professionals': '/industries/it-technology',
-  };
-  const productTechnologyLeadershipIntroLinkTargets: Record<string, string> = {
-    'experienced product management professionals': '/industries/it-technology',
-  };
-
-  const escapedTerms = [...boldTerms, ...linkTerms].map(term =>
-    term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
-  );
-
-  const regex = new RegExp(`(${escapedTerms.join('|')})`, 'g');
-
-  return content.split(/\n\n+/).map((paragraph, index) => (
+/** Intro paragraphs: inline links written as [label](/path) in the data, plus bold key terms. */
+const renderIntroContent = (content: string) =>
+  content.split(/\n\n+/).map((paragraph, index) => (
     <p
       key={index}
       className={`text-base sm:text-lg text-gray-600 leading-relaxed max-w-4xl ${
         index > 0 ? 'mt-4' : ''
       }`}
     >
-      {paragraph.split(regex).map((part, i) => {
-        if (boldTerms.includes(part)) {
-          return (
-            <strong key={i} className="text-[#1A1A1A]">
-              {part}
-            </strong>
-          );
-        }
-        if (capabilitySlug === 'ai-machine-learning' && aiIntroLinkTargets[part]) {
-          return (
-            <Link
-              key={i}
-              href={aiIntroLinkTargets[part]}
-              className="text-[#7A1F5C] font-semibold hover:underline transition-all"
-            >
-              {part}
-            </Link>
-          );
-        }
-        if (capabilitySlug === 'software-engineering' && softwareIntroLinkTargets[part]) {
-          return (
-            <Link
-              key={i}
-              href={softwareIntroLinkTargets[part]}
-              className="text-[#7A1F5C] font-semibold hover:underline transition-all"
-            >
-              {part}
-            </Link>
-          );
-        }
-        if (capabilitySlug === 'cloud-devops' && cloudIntroLinkTargets[part]) {
-          return (
-            <Link
-              key={i}
-              href={cloudIntroLinkTargets[part]}
-              className="text-[#7A1F5C] font-semibold hover:underline transition-all"
-            >
-              {part}
-            </Link>
-          );
-        }
-        const pageIntroLinkTargets =
-          capabilitySlug === 'data-analytics'
-            ? dataAnalyticsIntroLinkTargets
-            : capabilitySlug === 'cybersecurity'
-              ? cybersecurityIntroLinkTargets
-              : capabilitySlug === 'enterprise-technology'
-                ? enterpriseTechnologyIntroLinkTargets
-                : capabilitySlug === 'quality-engineering'
-                  ? qualityEngineeringIntroLinkTargets
-                  : capabilitySlug === 'product-technology-leadership'
-                    ? productTechnologyLeadershipIntroLinkTargets
-                : null;
-        if (pageIntroLinkTargets && pageIntroLinkTargets[part]) {
-          return (
-            <Link
-              key={i}
-              href={pageIntroLinkTargets[part]}
-              className="text-[#7A1F5C] font-semibold hover:underline transition-all"
-            >
-              {part}
-            </Link>
-          );
-        }
-        return part;
-      })}
+      {paragraph.split(MARKDOWN_LINK_SPLIT).map((segment, i) =>
+        i % 2 === 1 ? (
+          <RichText key={i} text={segment} />
+        ) : (
+          segment.split(INTRO_BOLD_REGEX).map((part, j) =>
+            INTRO_BOLD_TERMS.includes(part) ? (
+              <strong key={`${i}-${j}`} className="text-[#1A1A1A]">
+                {part}
+              </strong>
+            ) : (
+              part
+            )
+          )
+        )
+      )}
     </p>
   ));
-};
-
-const renderAiCapabilityLinks = (text: string, capabilitySlug: string) => {
-  const aiLinkTargets: Record<string, string> = {
-    'permanent opportunities': '/services/permanent-recruitment-services',
-    'contract-based requirements': '/services/contract-recruitment-services',
-    'programming languages, frameworks, platforms, and tools': '/services/it-recruitment-services',
-    'AI and machine learning applications': '/services',
-    'candidate sourcing approach': '/services',
-  };
-  const softwareLinkTargets: Record<string, string> = {
-    'technical requirements': '/services/it-recruitment-services',
-    'development tools': '/services/it-recruitment-services',
-    'software applications': '/services',
-    'structured recruitment process': '/services',
-    'business requirements': '/services',
-  };
-  const cloudLinkTargets: Record<string, string> = {
-    'long-term positions': '/services/permanent-recruitment-services',
-    'short-term technical requirements': '/services/contract-recruitment-services',
-    'flexible remote working arrangements': '/services/remote-hiring-services',
-    'senior technology leaders': '/services/executive-recruitment-services',
-  };
-  const dataAnalyticsLinkTargets: Record<string, string> = {
-    'targeted recruitment and talent sourcing': '/services/it-recruitment-services',
-    'long-term positions': '/services/permanent-recruitment-services',
-    'short-term technical requirements': '/services/contract-recruitment-services',
-    'flexible remote hiring': '/services/remote-hiring-services',
-    'senior technology professionals': '/services/executive-recruitment-services',
-  };
-  const cybersecurityLinkTargets: Record<string, string> = {
-    'targeted recruitment and talent sourcing': '/services/it-recruitment-services',
-    'long-term positions': '/services/permanent-recruitment-services',
-    'urgent technical requirements': '/services/contract-recruitment-services',
-    'flexible remote hiring': '/services/remote-hiring-services',
-    'senior information security leaders': '/services/executive-recruitment-services',
-  };
-  const enterpriseTechnologyLinkTargets: Record<string, string> = {
-    'targeted recruitment and talent sourcing': '/services/it-recruitment-services',
-    'long-term positions': '/services/permanent-recruitment-services',
-    'short-term technical assignments': '/services/contract-recruitment-services',
-    'flexible remote hiring': '/services/remote-hiring-services',
-    'senior technology leaders': '/services/executive-recruitment-services',
-  };
-  const qualityEngineeringLinkTargets: Record<string, string> = {
-    'Quality Engineering Recruitment Services UK': '/services',
-    'targeted candidate sourcing': '/services/it-recruitment-services',
-    'long-term technology team': '/services/permanent-recruitment-services',
-    'specialist testing requirements': '/services/contract-recruitment-services',
-    'flexible remote hiring arrangements': '/services/remote-hiring-services',
-    'senior technology professionals': '/services/executive-recruitment-services',
-  };
-  const productTechnologyLeadershipLinkTargets: Record<string, string> = {
-    'Product Management Recruitment Services UK': '/services',
-    'targeted candidate sourcing': '/services/it-recruitment-services',
-    'long-term product team': '/services/permanent-recruitment-services',
-    'temporary resource requirements': '/services/temporary-recruitment-services',
-    'flexible remote hiring arrangements': '/services/remote-hiring-services',
-    'senior leaders': '/services/executive-recruitment-services',
-  };
-  const linkTargets =
-    capabilitySlug === 'ai-machine-learning'
-      ? aiLinkTargets
-      : capabilitySlug === 'software-engineering'
-        ? softwareLinkTargets
-        : capabilitySlug === 'cloud-devops'
-          ? cloudLinkTargets
-          : capabilitySlug === 'data-analytics'
-            ? dataAnalyticsLinkTargets
-            : capabilitySlug === 'cybersecurity'
-              ? cybersecurityLinkTargets
-              : capabilitySlug === 'enterprise-technology'
-                ? enterpriseTechnologyLinkTargets
-                : capabilitySlug === 'quality-engineering'
-                  ? qualityEngineeringLinkTargets
-                  : capabilitySlug === 'product-technology-leadership'
-                    ? productTechnologyLeadershipLinkTargets
-                    : null;
-  if (!linkTargets) return text;
-
-  const terms = Object.keys(linkTargets).map(term =>
-    term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
-  );
-  const regex = new RegExp(`(${terms.join('|')})`, 'g');
-
-  return text.split(regex).map((part, index) =>
-    linkTargets[part] ? (
-      <Link
-        key={index}
-        href={linkTargets[part]}
-        className={
-          capabilitySlug === 'ai-machine-learning' ||
-          capabilitySlug === 'software-engineering' ||
-          capabilitySlug === 'cloud-devops' ||
-          capabilitySlug === 'data-analytics' ||
-          capabilitySlug === 'cybersecurity' ||
-          capabilitySlug === 'enterprise-technology' ||
-          capabilitySlug === 'quality-engineering' ||
-          capabilitySlug === 'product-technology-leadership'
-            ? 'text-[#7A1F5C] font-semibold hover:underline transition-all'
-            : 'font-bold hover:underline'
-        }
-      >
-        {part}
-      </Link>
-    ) : (
-      part
-    )
-  );
-};
 
 interface CapabilityDetailClientProps {
   capability: CapabilityData;
@@ -316,7 +105,7 @@ export default function CapabilityDetailClient({ capability }: CapabilityDetailC
   {capability.intro.heading}
 </h2>
             <div>
-  {renderIntroContent(capability.intro.content, capability.slug)}
+  {renderIntroContent(capability.intro.content)}
 </div>
           </div>
         </div>
@@ -333,7 +122,7 @@ export default function CapabilityDetailClient({ capability }: CapabilityDetailC
               {capability.roles.heading}
             </h2>
             <p className="text-gray-600 text-base sm:text-lg mt-3">
-              {renderAiCapabilityLinks(capability.roles.description, capability.slug)}
+              <RichText text={capability.roles.description} />
             </p>
           </div>
 
@@ -354,7 +143,7 @@ export default function CapabilityDetailClient({ capability }: CapabilityDetailC
                     {role.title}
                   </h3>
                   <p className="text-sm text-gray-600 leading-relaxed font-medium">
-                    {role.focus}
+                    <RichText text={role.focus} />
                   </p>
                 </div>
               </div>
@@ -376,7 +165,7 @@ export default function CapabilityDetailClient({ capability }: CapabilityDetailC
 </h2>
 
 <p className="text-gray-600 text-base sm:text-lg mt-3">
-  {capability.domainCompetencies.description}
+  <RichText text={capability.domainCompetencies.description} />
 </p>
           </div>
 
@@ -407,9 +196,7 @@ export default function CapabilityDetailClient({ capability }: CapabilityDetailC
 </h2>
 
 <p className="text-gray-600 text-base sm:text-lg mt-3">
-  {capability.slug === 'ai-machine-learning' || capability.slug === 'software-engineering'
-    ? renderAiCapabilityLinks(capability.technologyStack.description, capability.slug)
-    : capability.technologyStack.description}
+  <RichText text={capability.technologyStack.description} />
 </p>
           </div>
 
@@ -455,9 +242,7 @@ export default function CapabilityDetailClient({ capability }: CapabilityDetailC
   {capability.businessImpact.heading}
 </h2>
 <p className="mt-4 text-gray-600 max-w-3xl mx-auto">
-  {capability.slug === 'ai-machine-learning' || capability.slug === 'software-engineering'
-    ? renderAiCapabilityLinks(capability.businessImpact.description, capability.slug)
-    : capability.businessImpact.description}
+  <RichText text={capability.businessImpact.description} />
 </p>
           </div>
 
@@ -477,7 +262,7 @@ export default function CapabilityDetailClient({ capability }: CapabilityDetailC
       </h4>
 
       <p className="text-sm text-gray-600">
-        {renderAiCapabilityLinks(item.description, capability.slug)}
+        <RichText text={item.description} />
       </p>
     </div>
   </div>
@@ -498,7 +283,7 @@ export default function CapabilityDetailClient({ capability }: CapabilityDetailC
 </h2>
 
 <p className="text-base text-gray-600 mt-4 leading-relaxed">
-  {renderAiCapabilityLinks(capability.recruitmentProcess.description, capability.slug)}
+  <RichText text={capability.recruitmentProcess.description} />
 </p>
           </div>
 
@@ -509,13 +294,7 @@ export default function CapabilityDetailClient({ capability }: CapabilityDetailC
                   <span className="text-3xl font-bold text-[#7A1F5C] block mb-2">{p.step}</span>
                   <h3 className="font-semibold text-lg text-[#1A1A1A] mb-2">{p.name}</h3>
                   <p className="text-sm text-gray-600 leading-relaxed">
-                    {capability.slug === 'data-analytics' ||
-                    capability.slug === 'cybersecurity' ||
-                    capability.slug === 'enterprise-technology' ||
-                    capability.slug === 'quality-engineering' ||
-                    capability.slug === 'product-technology-leadership'
-                      ? renderAiCapabilityLinks(p.desc, capability.slug)
-                      : p.desc}
+                    <RichText text={p.desc} />
                   </p>
                 </div>
               </div>
@@ -538,9 +317,7 @@ export default function CapabilityDetailClient({ capability }: CapabilityDetailC
 </h2>
 
 <p className="text-base text-gray-600 mt-4 leading-relaxed">
-  {capability.slug === 'ai-machine-learning' || capability.slug === 'software-engineering'
-    ? renderAiCapabilityLinks(capability.whyChoose.description, capability.slug)
-    : capability.whyChoose.description}
+  <RichText text={capability.whyChoose.description} />
 </p>
             </div>
 
@@ -551,7 +328,7 @@ export default function CapabilityDetailClient({ capability }: CapabilityDetailC
                     ✓
                   </div>
                   <span className="text-sm font-semibold text-[#1A1A1A]">
-                    {renderAiCapabilityLinks(item, capability.slug)}
+                    <RichText text={item} />
                   </span>
                 </div>
               ))}
@@ -574,7 +351,7 @@ export default function CapabilityDetailClient({ capability }: CapabilityDetailC
       </h2>
 
       <p className="text-gray-600 text-base sm:text-lg mt-3">
-        {capability.hiringSection.description}
+        <RichText text={capability.hiringSection.description} />
       </p>
     </div>
 
@@ -595,7 +372,7 @@ export default function CapabilityDetailClient({ capability }: CapabilityDetailC
               </h3>
 
               <p className="text-sm text-gray-600 leading-relaxed mb-6">
-                {renderAiCapabilityLinks(model.description, capability.slug)}
+                <RichText text={model.description} />
               </p>
             </div>
 

@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import RotatingText from '@/components/RotatingText';
+import { InlineLink } from '@/components/InlineLink';
 
 export default function Hero() {
   return (
@@ -68,7 +69,7 @@ export default function Hero() {
           </motion.h1>
 
           <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.2 }} className="text-[#8A8A8A] text-sm sm:text-base md:text-xl leading-relaxed mb-12 max-w-3xl mx-auto font-medium px-4">
-            <Link href="/services" className="text-[#7A1F5C] hover:underline transition-all">IT Recruitment</Link>, Contract Staffing, Executive Search & Workforce Solutions for <Link href="/industries" className="text-[#7A1F5C] hover:underline transition-all">Global Businesses</Link>. Connecting you with elite tech talent faster.
+            <InlineLink href="/services/it-recruitment-services">IT Recruitment</InlineLink>, <InlineLink href="/services/contract-recruitment-services">Contract Staffing</InlineLink>, <InlineLink href="/services/executive-recruitment-services">Executive Search</InlineLink> & Workforce Solutions for <InlineLink href="/industries">Global Businesses</InlineLink>. Connecting you with elite <InlineLink href="/capabilities">tech talent</InlineLink> faster.
           </motion.p>
 
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.3 }} className="flex flex-col sm:flex-row justify-center gap-4 sm:gap-6 w-full sm:w-auto px-4">

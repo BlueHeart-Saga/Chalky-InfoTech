@@ -2,28 +2,29 @@
 
 import { motion } from 'framer-motion';
 import Link from 'next/link';
+import { InlineLink, RichText } from '@/components/InlineLink';
 import { ArrowRight, Mail, Download, MessageSquare } from 'lucide-react';
 
 const FAQS = [
   {
     q: 'Does Chalky Infotech publish a formal CSR report?',
-    a: 'Yes. We publish an annual CSR & Sustainability Report covering our four impact pillars: Environment, Diversity & Inclusion, Community, and Governance. Contact us to request a copy.',
+    a: 'Yes. We publish an annual CSR & Sustainability Report covering our four impact pillars: Environment, Diversity & Inclusion, Community, and Governance. [Contact us](/contact) to request a copy.',
   },
   {
     q: 'How does Chalky Infotech measure its carbon footprint?',
-    a: 'We conduct an annual Scope 1 & 2 emissions audit using a certified third-party provider, with the results informing our offset commitments and reduction roadmap toward Net Zero by 2030.',
+    a: 'We conduct an annual Scope 1 & 2 emissions audit using a certified third-party provider, with the results informing our [offset commitments](/about) and reduction roadmap toward Net Zero by 2030.',
   },
   {
-    q: 'What diversity commitments apply to executive searches?',
-    a: 'All leadership mandates are subject to our gender-balanced shortlisting policy, requiring at least 40% representation from underrepresented groups. Consultants are trained on structured, bias-mitigated interviewing.',
+    q: 'What diversity commitments does Chalky Infotech apply to executive searches?',
+    a: 'All [leadership mandates](/services/executive-recruitment-services) are subject to our gender-balanced shortlisting policy, requiring at least 40% representation from underrepresented groups. Consultants are trained on structured, bias-mitigated interviewing.',
   },
   {
-    q: 'Can our organisation partner with Chalky on community programmes?',
-    a: 'Absolutely. We actively seek partnerships with further education colleges, NGOs, and social enterprises for mentorship, pro-bono placements, and digital skills programmes. Reach out via our contact page.',
+    q: 'Can our organisation partner with Chalky Infotech on community programmes?',
+    a: 'Absolutely. We actively seek partnerships with further education colleges, NGOs, and social enterprises for mentorship, [pro-bono placements](/services), and [digital skills programmes](/capabilities). Reach out via our contact page.',
   },
   {
-    q: 'What ethical standards govern your use of AI in recruitment?',
-    a: 'We operate a strict Ethical AI Use Policy governing all automated screening tools. No candidate is rejected solely by algorithm  human review is mandatory at every stage.',
+    q: "What ethical standards govern Chalky Infotech's use of AI in recruitment?",
+    a: 'We operate a strict Ethical AI Use Policy governing all [automated screening tools](/capabilities/ai-machine-learning). No candidate is rejected solely by algorithm  human review is mandatory at every stage.',
   },
 ];
 
@@ -64,7 +65,7 @@ export default function CSRCTA() {
                 <h4 className="font-bold text-[#1A1A1A] text-base mb-3 group-hover:text-[#7A1F5C] transition-colors duration-300">
                   {faq.q}
                 </h4>
-                <p className="text-gray-500 text-sm leading-relaxed">{faq.a}</p>
+                <p className="text-gray-500 text-sm leading-relaxed"><RichText text={faq.a} /></p>
               </motion.div>
             ))}
           </div>
@@ -95,7 +96,7 @@ export default function CSRCTA() {
                 Partner With Us on Responsible Recruitment
               </h2>
               <p className="text-white/75 leading-relaxed text-base max-w-md">
-                Whether you are a supplier seeking ESG collaboration, an NGO looking for pro-bono support, or a business aligning hiring with sustainability goals  we would love to connect.
+                Whether you are a supplier seeking <InlineLink href="/modern-slavery-statement" tone="light">ESG collaboration</InlineLink>, an NGO looking for pro-bono support, or a business aligning <InlineLink href="/services/permanent-recruitment-services" tone="light">hiring</InlineLink> with sustainability goals  we would love to connect.
               </p>
             </div>
 

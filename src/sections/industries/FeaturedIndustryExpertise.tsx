@@ -2,6 +2,7 @@
 
 import { motion } from 'framer-motion';
 import Link from 'next/link';
+import { InlineLink, RichText } from '@/components/InlineLink';
 import { ArrowUpRight, CheckCircle2 } from 'lucide-react';
 import Image from 'next/image';
 
@@ -18,7 +19,7 @@ const INDUSTRIES_LIST = [
   {
     id: 'it-technology',
     title: 'IT & Technology',
-    desc: 'Driving digital transformation with elite software engineers and full-stack technical specialists.',
+    desc: 'Driving digital transformation with [elite software engineers](/capabilities/software-engineering) and full-stack technical specialists.',
     areas: ['Software Engineering', 'Cloud & DevOps', 'Cybersecurity Ops', 'Data & AI Systems'],
     challenges: ['Severe senior talent scarcity', 'Rapidly evolving frameworks'],
     image: itTechImg,
@@ -27,7 +28,7 @@ const INDUSTRIES_LIST = [
   {
     id: 'telecommunications',
     title: 'Telecommunications',
-    desc: 'Scaling global connectivity with expert engineers for 5G, network, and satellite infrastructure.',
+    desc: 'Scaling global connectivity with [expert engineers](/services/contract-recruitment-services) for 5G, network, and satellite infrastructure.',
     areas: ['5G Rollouts', 'Network Security', 'Satellite Comms', 'Wireless Infrastructure'],
     challenges: ['High capital investment risk', 'Complex global standard shifts'],
     image: telecomImg,
@@ -36,7 +37,7 @@ const INDUSTRIES_LIST = [
   {
     id: 'engineering-infrastructure',
     title: 'Engineering & Infrastructure',
-    desc: 'Supporting large-scale engineering, civil, industrial, and technical workforce requirements.',
+    desc: 'Supporting large-scale engineering, civil, industrial, and [technical workforce requirements](/services/onsite-recruitment-services).',
     areas: ['Civil Engineering', 'Industrial Operations', 'Project Management', 'Structural Design'],
     challenges: ['Complex safety regulations', 'Cross-border logistics'],
     image: engineeringImg,
@@ -45,7 +46,7 @@ const INDUSTRIES_LIST = [
   {
     id: 'media-digital-services',
     title: 'Media & Digital Services',
-    desc: 'Connecting businesses with talent across digital platforms, content, and technology ecosystems.',
+    desc: 'Connecting businesses with talent across [digital platforms](/capabilities/product-technology-leadership), content, and technology ecosystems.',
     areas: ['Digital Platforms', 'Content Production', 'Broadcast Systems', 'Creative Design'],
     challenges: ['Monetization complexity', 'Rapid content scaling needs'],
     image: mediaImg,
@@ -54,7 +55,7 @@ const INDUSTRIES_LIST = [
   {
     id: 'banking-finance',
     title: 'Banking & Finance',
-    desc: 'Strategic talent acquisition for global financial institutions, fintech, and regulatory compliance.',
+    desc: '[Strategic talent acquisition](/services/permanent-recruitment-services) for global financial institutions, fintech, and regulatory compliance.',
     areas: ['Fintech Engineering', 'Risk & Compliance', 'Investment Operations', 'Core Banking Tech'],
     challenges: ['Severe security vulnerabilities', 'Complex regulatory audit checks'],
     image: bankingImg,
@@ -63,7 +64,7 @@ const INDUSTRIES_LIST = [
   {
     id: 'healthcare-life-sciences',
     title: 'Healthcare & Life Sciences',
-    desc: 'Providing critical expertise for clinical research, pharmaceutical development, and healthcare admin.',
+    desc: 'Providing critical expertise for clinical research, pharmaceutical development, and [healthcare admin](/services/temporary-recruitment-services).',
     areas: ['Clinical Research', 'Pharma Operations', 'Biotech Development', 'Healthcare Admin'],
     challenges: ['High-risk medical compliance', 'Extremely long vetting cycles'],
     image: healthcareImg,
@@ -72,7 +73,7 @@ const INDUSTRIES_LIST = [
   {
     id: 'retail-ecommerce',
     title: 'Retail & E-Commerce',
-    desc: 'Optimizing the consumer journey with specialists in omnichannel retail and e-commerce platforms.',
+    desc: 'Optimizing the consumer journey with specialists in omnichannel retail and [e-commerce platforms](/capabilities/enterprise-technology).',
     areas: ['Omnichannel Strategy', 'E-commerce Architecture', 'Logistics & Distribution', 'Digital Marketing'],
     challenges: ['Severe demand volatility', 'Fierce platform competition'],
     image: retailImg,
@@ -81,7 +82,7 @@ const INDUSTRIES_LIST = [
   {
     id: 'manufacturing',
     title: 'Manufacturing',
-    desc: 'Delivering engineering excellence and operational leadership for Industry 4.0 ecosystems.',
+    desc: 'Delivering engineering excellence and [operational leadership](/services/executive-recruitment-services) for Industry 4.0 ecosystems.',
     areas: ['Industry 4.0 Systems', 'Process Engineering', 'Operational Leadership', 'Automation & Robotics'],
     challenges: ['Legacy systems bottleneck', 'Technical engineering skill gaps'],
     image: manufacturingImg,
@@ -101,7 +102,7 @@ export default function FeaturedIndustryExpertise() {
             Global <span className="text-[#7A1F5C]">Industry Blocks</span>
           </h2>
           <p className="text-[#8A8A8A] max-w-2xl mx-auto text-lg leading-relaxed">
-            We operate through specialized industry units that speak your language, understand your specific <Link href="/about" className="text-[#7A1F5C] hover:underline font-semibold">workforce challenges</Link>, and deliver <Link href="/contact" className="text-[#7A1F5C] hover:underline font-semibold">compliant staffing solutions</Link>.
+            We operate through specialized industry units that speak your language, understand your specific <InlineLink href="/about">workforce challenges</InlineLink>, and deliver <InlineLink href="/contact">compliant staffing solutions</InlineLink>.
           </p>
         </div>
 
@@ -135,7 +136,7 @@ export default function FeaturedIndustryExpertise() {
                 className="w-full lg:w-1/2"
               >
                 <h3 className="text-3xl lg:text-3xl md:text-4xl font-semibold text-[#1A1A1A] mb-6">{ind.title}</h3>
-                <p className="text-[#8A8A8A] text-lg leading-relaxed mb-10">{ind.desc}</p>
+                <p className="text-[#8A8A8A] text-lg leading-relaxed mb-10"><RichText text={ind.desc} /></p>
                 
                 <div className="grid sm:grid-cols-2 gap-8 mb-12">
                   <div className="space-y-4">

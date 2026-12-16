@@ -2,6 +2,7 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
+import { InlineLink } from '@/components/InlineLink';
 
 import VisionImg from '@/assets/about/mission-vision/vision.png';
 import MissionImg from '@/assets/about/mission-vision/mission.png';
@@ -23,7 +24,7 @@ const blocks: Block[] = [
   {
     title: 'Our Vision',
     tag: '01',
-    desc: <>At Chalky Infotech, we envision becoming a globally trusted <Link href="/services" className="font-semibold underline underline-offset-2" style={{ color: '#7A1F5C' }}>technology recruitment</Link> and workforce solutions partner — supporting organizations through continuous innovation and long-term <Link href="/services/permanent-recruitment-services" className="font-semibold underline underline-offset-2" style={{ color: '#7A1F5C' }}>talent acquisition</Link> methodologies that bridge the gap between human potential and enterprise success.</>,
+    desc: <>At Chalky Infotech, we envision becoming a globally trusted <InlineLink href="/services">technology recruitment</InlineLink> and workforce solutions partner — supporting organizations through continuous innovation and long-term <InlineLink href="/services/permanent-recruitment-services">talent acquisition</InlineLink> methodologies that bridge the gap between human potential and enterprise success.</>,
     image: VisionImg,
     accent: '#7A1F5C',
     accentLight: '#f8f2fb',
@@ -33,7 +34,7 @@ const blocks: Block[] = [
   {
     title: 'Our Mission',
     tag: '02',
-    desc: <>Our mission is to empower businesses by connecting them with exceptional technology professionals. Through our consultative approach and <Link href="/services/managed-recruitment-services" className="font-semibold underline underline-offset-2" style={{ color: '#C2185B' }}>scalable workforce solutions</Link>, we drive measurable, long-lasting business impact for every partner we serve.</>,
+    desc: <>Our mission is to empower businesses by connecting them with exceptional technology professionals. Through our consultative approach and <InlineLink href="/services/managed-recruitment-services">scalable workforce solutions</InlineLink>, we drive measurable, long-lasting business impact for every partner we serve.</>,
     image: MissionImg,
     accent: '#C2185B',
     accentLight: '#fceef4',
@@ -43,7 +44,7 @@ const blocks: Block[] = [
   {
     title: 'Client Relationship',
     tag: '03',
-    desc: <>We build trusted, strategic partnerships by deeply understanding your organizational goals and unique workforce challenges, delivering tailored <Link href="/services/contract-recruitment-services" className="font-semibold underline underline-offset-2" style={{ color: '#7A1F5C' }}>hiring outcomes</Link> that align with your culture and long-term growth objectives.</>,
+    desc: <>We build trusted, strategic partnerships by deeply understanding your organizational goals and unique workforce challenges, delivering tailored <InlineLink href="/services/contract-recruitment-services">hiring outcomes</InlineLink> that align with your culture and long-term growth objectives.</>,
     image: ClientRelationImg,
     accent: '#7A1F5C',
     accentLight: '#f8f2fb',
@@ -53,7 +54,7 @@ const blocks: Block[] = [
   {
     title: 'Skilled Workforce',
     tag: '04',
-    desc: <>We specialize in assembling future-ready technical teams across <Link href="/industries/it-technology" className="font-semibold underline underline-offset-2" style={{ color: '#C2185B' }}>cloud computing, DevOps</Link>, AI, and software engineering. Our specialist-led selection process ensures every candidate thrives in modern digital environments.</>,
+    desc: <>We specialize in assembling future-ready technical teams across <InlineLink href="/capabilities/cloud-devops">cloud computing, DevOps</InlineLink>, AI, and software engineering. Our specialist-led selection process ensures every candidate thrives in modern digital environments.</>,
     image: SkilledWorkforceImg,
     accent: '#C2185B',
     accentLight: '#fceef4',

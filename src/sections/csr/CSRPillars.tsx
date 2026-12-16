@@ -1,6 +1,7 @@
 'use client';
 
 import { motion } from 'framer-motion';
+import { InlineLink, RichText } from '@/components/InlineLink';
 import { Leaf, Users2, HeartHandshake, Globe2, Recycle, Wind, Sprout } from 'lucide-react';
 
 const PILLARS = [
@@ -13,8 +14,8 @@ const PILLARS = [
     points: [
       'Fully paperless, digitised recruitment workflows across all offices',
       'Annual certified carbon-offset partnerships to neutralise operational emissions',
-      'Remote-first work policy reducing commute and travel footprint by over 60%',
-      'Green hosting and cloud infrastructure with renewable energy providers',
+      '[Remote-first work policy](/services/remote-hiring-services) reducing commute and travel footprint by over 60%',
+      'Green hosting and [cloud infrastructure](/capabilities/cloud-devops) with renewable energy providers',
       'Annual environmental impact reviews shared with all stakeholders',
     ],
     stats: [
@@ -30,9 +31,9 @@ const PILLARS = [
     headline: 'Equitable Access to Opportunity  Without Exception',
     accent: '#C2185B',
     points: [
-      'Mandatory diversity targets embedded in every executive search mandate',
+      'Mandatory diversity targets embedded in every [executive search mandate](/services/executive-recruitment-services)',
       'Structured bias-mitigation training for all recruitment consultants',
-      'Gender-balanced shortlisting policies for senior leadership pipelines',
+      'Gender-balanced shortlisting policies for [senior leadership pipelines](/capabilities/product-technology-leadership)',
       'Active promotion of candidates from underrepresented backgrounds',
       'Transparent DEI metrics published in our annual stakeholder report',
     ],
@@ -49,8 +50,8 @@ const PILLARS = [
     headline: 'Investing in People Beyond Placements',
     accent: '#7A1F5C',
     points: [
-      'Graduate mentorship programme supporting 50+ students annually',
-      'Partnerships with local colleges to bridge the digital skills gap',
+      '[Graduate mentorship programme](/jobs) supporting 50+ students annually',
+      'Partnerships with local colleges to bridge the [digital skills gap](/capabilities)',
       'Pro-bono recruitment support for registered charities and non-profits',
       'Quarterly volunteer days for staff in community-driven initiatives',
       'Funding for digital upskilling in underserved communities',
@@ -68,7 +69,7 @@ const PILLARS = [
     headline: 'Transparency, Fairness & Compliance at Every Step',
     accent: '#C2185B',
     points: [
-      'Strict adherence to GDPR, IR35, and international labour standards',
+      'Strict adherence to [GDPR](/gdpr), IR35, and [international labour standards](/right-to-work)',
       'Ethical AI policy governing all candidate-screening and matching tools',
       'Transparent supply-chain audits with all partner agencies annually',
       'Clear whistleblower protections and a zero-tolerance anti-bribery policy',
@@ -87,11 +88,11 @@ const PILLARS = [
     headline: 'Responsible Partnerships Throughout Our Ecosystem',
     accent: '#7A1F5C',
     points: [
-      'ESG screening of all preferred supplier and partner agencies',
+      'ESG screening of all preferred supplier and [partner agencies](/services/managed-recruitment-services)',
       'Preference given to minority-owned and social-enterprise suppliers',
       'Fair payment terms  all suppliers paid within 30 days, always',
       'Collaborative supplier development through shared sustainability targets',
-      'Annual sustainability self-assessment shared with the full supply chain',
+      'Annual sustainability self-assessment shared with the [full supply chain](/modern-slavery-statement)',
     ],
     stats: [
       { value: '30', label: 'Day Max Payment Terms' },
@@ -119,7 +120,7 @@ export default function CSRPillars() {
             The Foundations of Our <span className="text-[#7A1F5C]">Responsibility</span>
           </h2>
           <p className="text-gray-500 max-w-2xl mx-auto text-lg leading-relaxed">
-            Five interconnected commitments that define how Chalky Infotech creates sustainable, inclusive, and ethical value for every stakeholder.
+            Five interconnected commitments that define how <InlineLink href="/about">Chalky Infotech</InlineLink> creates sustainable, inclusive, and ethical value for every stakeholder.
           </p>
         </motion.div>
 
@@ -164,7 +165,7 @@ export default function CSRPillars() {
                         className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0"
                         style={{ background: pillar.accent }}
                       />
-                      {pt}
+                      <span><RichText text={pt} /></span>
                     </li>
                   ))}
                 </ul>

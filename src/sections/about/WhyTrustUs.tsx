@@ -1,6 +1,6 @@
 'use client';
 import Image from 'next/image';
-import Link from 'next/link';
+import { InlineLink } from '@/components/InlineLink';
 import { motion, Variants } from 'framer-motion';
 import { ShieldCheck, Globe, BadgeCheck, Handshake, CheckCircle2 } from 'lucide-react';
 import trustImg from '@/assets/about/Why-Enterprises-Trust-Us/Why-Enterprises-Trust-Us.png';
@@ -86,7 +86,7 @@ export default function WhyTrustUs() {
               variants={fadeUp}
               className="text-lg leading-relaxed text-[#6A6A6A]"
             >
-              Chalky Infotech combines <Link href="/about" className="text-[#7A1F5C] hover:underline font-semibold">industry expertise</Link>, scalable <Link href="/services" className="text-[#7A1F5C] hover:underline font-semibold">recruitment strategies</Link>, and client-focused <Link href="/services/managed-recruitment-services" className="text-[#7A1F5C] hover:underline font-semibold">workforce solutions</Link> to support organizations across evolving business environments.
+              Chalky Infotech combines <InlineLink href="/industries">industry expertise</InlineLink>, scalable <InlineLink href="/services/it-recruitment-services">recruitment strategies</InlineLink>, and client-focused <InlineLink href="/services/managed-recruitment-services">workforce solutions</InlineLink> to support organizations across evolving business environments.
             </motion.p>
           </motion.div>
 
@@ -118,10 +118,10 @@ export default function WhyTrustUs() {
             variants={containerVariants}
           >
             <motion.p variants={fadeUp} className="text-[#4A4A4A] text-base md:text-lg leading-relaxed mb-6">
-              We believe successful <Link href="/services" className="text-[#7A1F5C] hover:underline font-medium">recruitment</Link> goes beyond filling positions. Our approach focuses on understanding organizational goals, workforce challenges, and long-term business growth to deliver <Link href="/services/permanent-recruitment-services" className="text-[#7A1F5C] hover:underline font-medium">recruitment solutions</Link> that create measurable value.
+              We believe successful <InlineLink href="/services">recruitment</InlineLink> goes beyond filling positions. Our approach focuses on understanding organizational goals, workforce challenges, and long-term business growth to deliver <InlineLink href="/services/permanent-recruitment-services">recruitment solutions</InlineLink> that create measurable value.
             </motion.p>
             <motion.p variants={fadeUp} className="text-[#4A4A4A] text-base md:text-lg leading-relaxed mb-10">
-              By combining <Link href="/services/onsite-recruitment-services" className="text-[#7A1F5C] hover:underline font-medium">consultative hiring strategies</Link> with industry insight and scalable <Link href="/services/temporary-recruitment-services" className="text-[#7A1F5C] hover:underline font-medium">workforce support</Link>, we help businesses build reliable, future-ready teams across multiple sectors and operational environments.
+              By combining <InlineLink href="/services/onsite-recruitment-services">consultative hiring strategies</InlineLink> with industry insight and scalable <InlineLink href="/services/temporary-recruitment-services">workforce support</InlineLink>, we help businesses build reliable, future-ready teams across multiple sectors and operational environments.
             </motion.p>
 
             {/* Trust Highlights */}

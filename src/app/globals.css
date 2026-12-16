@@ -76,3 +76,25 @@
     will-change: transform;
   }
 }
+
+/* Internal inline links in body copy (see src/components/InlineLink.tsx) */
+.inline-link {
+  color: #0f766e;
+  font-weight: 600;
+  text-decoration: none;
+  text-underline-offset: 3px;
+  transition: color 0.2s ease;
+}
+.inline-link:hover,
+.inline-link:focus-visible {
+  color: #0d9488;
+  text-decoration: underline;
+}
+/* On dark backgrounds */
+.inline-link-light {
+  color: #5eead4;
+}
+.inline-link-light:hover,
+.inline-link-light:focus-visible {
+  color: #99f6e4;
+}

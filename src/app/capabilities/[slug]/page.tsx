@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import { CAPABILITIES_DATA } from '@/constants/capabilitiesData';
 import { buildPageMetadataWithImage } from '@/lib/seo-images';
 import CapabilityDetailClient from '@/sections/capabilities/CapabilityDetailClient';
+import { stripLinks } from '@/components/InlineLink';
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -24,7 +25,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 return buildPageMetadataWithImage({
   title: capability.seoTitle || `${capability.title} Recruitment`,
-  description: capability.seoDescription || capability.heroDesc,
+  description: capability.seoDescription || stripLinks(capability.heroDesc),
   keywords: capability.seoKeywords || [
     capability.title,
     `${capability.title} recruitment`,

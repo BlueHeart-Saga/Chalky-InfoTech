@@ -5,6 +5,8 @@ import * as LucideIcons from 'lucide-react';
 import { CheckCircle2, ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
+import { RichText } from '@/components/InlineLink';
+import { LinkedHtml, getServiceFieldLinks } from './ServiceOverview';
 
 interface Feature {
   title: string;
@@ -14,6 +16,7 @@ interface Feature {
 
 interface Props {
   serviceLabel: string;
+  serviceSlug?: string;
   features: Feature[];
   advantageHeadingLabel: string;
  advantageTitle: string;
@@ -43,6 +46,7 @@ const DEFAULT_FEATURE_IMAGES = [
 
 export default function WhyChooseService({
   serviceLabel,
+  serviceSlug,
   features,
   advantageHeadingLabel,
   advantageTitle,
@@ -73,9 +77,10 @@ export default function WhyChooseService({
   <span className="text-[#7A1F5C]"> {advantageTitleHighlight}</span>
 </h2>
 
-<div
+<LinkedHtml
   className="text-[#555] text-sm leading-relaxed space-y-4"
-  dangerouslySetInnerHTML={{ __html: advantageDescription }}
+  html={advantageDescription}
+  links={getServiceFieldLinks(serviceSlug, 'advantageDescription')}
 />
 
 <div className="grid sm:grid-cols-2 gap-y-4 gap-x-8 mt-6">
@@ -111,9 +116,11 @@ export default function WhyChooseService({
   )}
 </h3>
 
-<p
+<LinkedHtml
+  as="p"
   className="text-gray-600 mb-10 leading-relaxed text-sm"
-  dangerouslySetInnerHTML={{ __html: partnerDescription }}
+  html={partnerDescription}
+  links={getServiceFieldLinks(serviceSlug, 'partnerDescription')}
 />
                 <div className="flex flex-col sm:flex-row gap-4">
                   <Link href="/contact" className="bg-[#7A1F5C] text-white px-10 py-5 rounded-2xl font-bold text-sm hover:bg-[#C2185B] transition-all text-center shadow-lg shadow-[#7A1F5C]/20">
@@ -196,7 +203,7 @@ export default function WhyChooseService({
 
                     {/* Hidden content that fades in on hover */}
                     <div className="opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-100 flex-grow pt-2 flex flex-col">
-                      <p className="text-[#4A4A4A] text-sm leading-relaxed mb-6">{feature.desc}</p>
+                      <p className="text-[#4A4A4A] text-sm leading-relaxed mb-6"><RichText text={feature.desc} /></p>
                       <span className="inline-flex items-center gap-2 text-[#7A1F5C] font-extrabold text-[10px] uppercase tracking-widest mt-auto border-b border-[#7A1F5C]/20 pb-1 w-fit">
                         Explore Advantage <ArrowRight size={14} />
                       </span>

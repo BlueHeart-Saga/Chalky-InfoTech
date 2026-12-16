@@ -3,6 +3,7 @@
 import { motion } from 'framer-motion';
 import Image from 'next/image';
 import { Star, Zap, ShieldCheck, Target, Award, Users } from 'lucide-react';
+import { RichText } from '@/components/InlineLink';
 
 interface Props {
   benefits: {
@@ -57,7 +58,7 @@ export default function ServiceBenefits({
   </h2>
 
   <p className="text-[#8A8A8A] max-w-2xl mx-auto text-lg leading-relaxed">
-    {headingDescription}
+    {headingDescription && <RichText text={headingDescription} />}
   </p>
 </div>
 
@@ -100,7 +101,7 @@ export default function ServiceBenefits({
 </h3>
 
 <p className={`${isDark ? 'text-white/70' : 'text-gray-600'} text-sm leading-relaxed max-w-sm`}>
-  {benefit.description}
+  <RichText text={benefit.description} tone={isDark ? 'light' : 'default'} />
 </p>
 
                   <div className="mt-auto flex items-center gap-2 opacity-60 group-hover:opacity-100 transition-opacity">

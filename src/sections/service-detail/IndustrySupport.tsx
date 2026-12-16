@@ -3,6 +3,8 @@
 import { motion } from 'framer-motion';
 import Image from 'next/image';
 import TrustImg from '@/assets/Services-details-page/Globalsector.png';
+import { RichText } from '@/components/InlineLink';
+import { LinkedHtml, getServiceFieldLinks } from './ServiceOverview';
 import { 
   Globe2, 
   MapPin, 
@@ -20,6 +22,7 @@ import {
 interface Props {
   industries: string[];
   serviceLabel?: string;
+  serviceSlug?: string;
 
   supportHeadingLabel: string;
   supportTitle: string;
@@ -80,6 +83,7 @@ const CLIENT_LOGOS = [
 export default function IndustrySupport({
   industries,
   serviceLabel,
+  serviceSlug,
   supportHeadingLabel,
   supportTitle,
   supportDescription,
@@ -107,12 +111,14 @@ export default function IndustrySupport({
             <h2 className="text-3xl md:text-5xl font-semibold text-[#1A1A1A] mb-8 leading-[1.1]">
              {supportTitle}
             </h2>
-         <p
+         <LinkedHtml
+  as="p"
   className="text-base font-normal leading-relaxed text-[#707070]"
-  dangerouslySetInnerHTML={{ __html: supportDescription }}
+  html={supportDescription}
+  links={getServiceFieldLinks(serviceSlug, 'supportDescription')}
 />
             <p className="text-[#8A8A8A] text-lg leading-relaxed mb-10">
-  {supportSecondDescription}
+  <RichText text={supportSecondDescription} />
 </p>
             <div className="flex flex-wrap gap-2">
               {industries.map((ind, i) => (
@@ -145,9 +151,11 @@ export default function IndustrySupport({
   {supportClientTitle}
 </h2>
 
-<p
+<LinkedHtml
+  as="p"
   className="text-[#666] max-w-4xl mx-auto text-lg leading-relaxed"
-  dangerouslySetInnerHTML={{ __html: supportClientDescription }}
+  html={supportClientDescription}
+  links={getServiceFieldLinks(serviceSlug, 'supportClientDescription')}
 />
           </div>
 

@@ -3,6 +3,7 @@
 import { motion } from 'framer-motion';
 import { TrendingUp, AlertCircle, Layers, Zap, MapPin, Target } from 'lucide-react';
 import Link from 'next/link';
+import { InlineLink } from '@/components/InlineLink';
 
 const CHALLENGES = [
   { title: 'Rapid Scaling', icon: TrendingUp, desc: 'Quickly expanding your workforce to meet explosive project demands.', link: '/services/contract-recruitment-services' },
@@ -25,7 +26,7 @@ export default function WorkforceChallenges() {
             Workforce Challenges <span className="text-[#7A1F5C]">We Solve</span>
           </h2>
           <p className="text-[#8A8A8A] max-w-2xl mx-auto text-lg leading-relaxed">
-            We provide strategic <Link href="/services" className="text-[#7A1F5C] hover:underline font-semibold">talent solutions</Link> for the most pressing recruitment obstacles facing modern global organizations.
+            We provide strategic <InlineLink href="/services">talent solutions</InlineLink> for the most <InlineLink href="/insights/blogs">pressing recruitment obstacles</InlineLink> facing <InlineLink href="/about">modern global organizations</InlineLink>.
           </p>
         </div>
 

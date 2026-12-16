@@ -4,6 +4,19 @@ import { motion } from 'framer-motion';
 import { RECRUITMENT_STEPS } from '@/constants';
 import * as LucideIcons from 'lucide-react';
 import { ChevronRight } from 'lucide-react';
+import { InlineLink, RichText } from '@/components/InlineLink';
+
+// Inline links for the shared RECRUITMENT_STEPS copy: the phrase is wrapped in a link, the text is unchanged.
+const STEP_LINKS: Record<string, { phrase: string; href: string }> = {
+  Sourcing: { phrase: 'global networks', href: '/services/remote-hiring-services' },
+  Screening: { phrase: 'AI-powered', href: '/capabilities/ai-machine-learning' },
+  Interview: { phrase: 'expert-led assessments', href: '/capabilities' },
+};
+
+function linkStep(title: string, desc: string) {
+  const link = STEP_LINKS[title];
+  return link && desc.includes(link.phrase) ? desc.replace(link.phrase, `[${link.phrase}](${link.href})`) : desc;
+}
 
 export default function IndustryHiringProcess() {
   return (
@@ -17,7 +30,7 @@ export default function IndustryHiringProcess() {
             Industry-Specific <span className="text-[#7A1F5C]">Hiring Process</span>
           </h2>
           <p className="text-[#8A8A8A] max-w-2xl mx-auto text-lg leading-relaxed">
-            Our standardized enterprise process ensures quality, speed, and transparency tailored to your sector.
+            Our <InlineLink href="/services/managed-recruitment-services">standardized enterprise process</InlineLink> ensures quality, speed, and <InlineLink href="/about">transparency</InlineLink> tailored to your sector.
           </p>
         </div>
 
@@ -56,7 +69,7 @@ export default function IndustryHiringProcess() {
                   <div className="px-2">
                      <h4 className="font-semibold text-lg text-[#1A1A1A] mb-3">{step.title}</h4>
                      <p className="text-gray-500 text-[13px] leading-relaxed max-w-[160px] mx-auto">
-                       {step.desc}
+                       <RichText text={linkStep(step.title, step.desc)} />
                      </p>
                   </div>
                 </motion.div>

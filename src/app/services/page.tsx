@@ -70,7 +70,7 @@ export default function ServicesPage() {
           badge="What We Do"
           title="Recruitment Company in UK"
           titleHighlight="For Every Sector"
-          subtitle="A specialist recruitment company in UK, connecting businesses with skilled talent across competitive industries with speed, precision, and integrity."
+          subtitle="A specialist recruitment company in UK, connecting businesses with [skilled talent](/jobs) across [competitive industries](/industries) with speed, precision, and [integrity](/about)."
           ctaLabel="Start Hiring Today"
           ctaHref="/contact"
           secondaryLabel="Browse Jobs"
@@ -98,7 +98,7 @@ export default function ServicesPage() {
       <section id="cta">
         <CTASection
           title="Build High-Performance Teams"
-          subtitle="Partner with our recruitment specialists to access scalable workforce solutions and exceptional talent across diverse industries."
+          subtitle="Partner with our [recruitment specialists](/about) to access scalable [workforce solutions](/services/managed-recruitment-services) and exceptional talent across [diverse industries](/industries)."
           primaryLabel="Hire Talent"
           primaryHref="/contact"
           secondaryLabel="Talk To Our Team"

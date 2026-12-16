@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import Link from 'next/link';
+import { InlineLink } from '@/components/InlineLink';
 import Image from 'next/image';
 import { ArrowUpRight, ArrowLeft, ArrowRight } from 'lucide-react';
 import { INDUSTRIES } from '@/constants';
@@ -53,9 +54,9 @@ export default function IndustriesSection() {
             <span className="text-[#1A1A1A]">Specialisations</span>
           </h2>
           <p className="text-gray-600 text-lg leading-relaxed">
-            We recognize that each industry has its own nuances in terms of management style, hiring
-            practices and compensation norms. To provide clients with <Link href="/services" className="text-[#7A1F5C] font-medium hover:underline transition-all">specialized search solutions</Link>,
-            Chalky Infotech has developed expertise in the following <Link href="/industries" className="text-[#7A1F5C] font-medium hover:underline transition-all">industries</Link>.
+            We recognize that each industry has its own nuances in terms of <InlineLink href="/services/executive-recruitment-services">management style</InlineLink>, <InlineLink href="/services/permanent-recruitment-services">hiring
+            practices</InlineLink> and compensation norms. To provide clients with <InlineLink href="/services">specialized search solutions</InlineLink>,
+            Chalky Infotech has developed expertise in the following <InlineLink href="/industries">industries</InlineLink>.
           </p>
         </div>
 
@@ -156,7 +157,7 @@ export default function IndustriesSection() {
             >
               <h3 className="text-xl font-semibold text-[#1A1A1A] mb-2">{activeIndustry.label}</h3>
               <p className="text-sm text-gray-500 mb-5 max-w-sm mx-auto leading-relaxed">
-                {`Delivering specialized technology and talent solutions specifically tailored for the ${activeIndustry.label} sector.`}
+                Delivering specialized <InlineLink href="/capabilities">technology and talent solutions</InlineLink>{` specifically tailored for the ${activeIndustry.label} sector.`}
               </p>
               <Link
                 href={`/industries/${activeIndustry.slug}`}

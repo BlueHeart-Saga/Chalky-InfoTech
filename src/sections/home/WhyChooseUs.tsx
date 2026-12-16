@@ -17,6 +17,7 @@ import {
   ChevronUp
 } from 'lucide-react';
 import Link from 'next/link';
+import { InlineLink } from '@/components/InlineLink';
 import Image from 'next/image';
 
 import DeliveryImg from '@/assets/homepage/Why-Choose/Rapid-Requirement-Delivery.png';
@@ -115,7 +116,7 @@ export default function WhyChooseUs() {
               Built For Modern Workforce Needs
             </h2>
             <p className="text-gray-600 text-lg leading-relaxed mb-10">
-              Chalky Infotech delivers fast, reliable and scalable <Link href="/services" className="text-[#7A1F5C] font-medium hover:underline transition-all">recruitment solutions</Link> helping organizations hire exceptional talent with complete workforce support, <Link href="/industries" className="text-[#7A1F5C] font-medium hover:underline transition-all">industry expertise</Link> and cost-effective hiring strategies.
+              Chalky Infotech delivers fast, reliable and scalable <InlineLink href="/services">recruitment solutions</InlineLink> helping organizations hire exceptional talent with <InlineLink href="/services/managed-recruitment-services">complete workforce support</InlineLink>, <InlineLink href="/industries">industry expertise</InlineLink> and cost-effective hiring strategies.
             </p>
             
             <div className="grid sm:grid-cols-2 gap-y-4 gap-x-8">
@@ -151,7 +152,7 @@ export default function WhyChooseUs() {
                 <div className="text-center lg:text-left">
                    <h3 className="text-3xl font-semibold text-[#1A1A1A] mb-4">Build High-Performance Teams</h3>
                    <p className="text-gray-600 mb-8 leading-relaxed text-sm max-w-lg">
-                     Partner with a recruitment team focused on delivering exceptional <Link href="/services" className="text-[#7A1F5C] font-medium hover:underline transition-all">talent solutions</Link>, rapid hiring support and scalable workforce strategies for modern businesses.
+                     Partner with a <InlineLink href="/about">recruitment team</InlineLink> focused on delivering exceptional <InlineLink href="/capabilities">talent solutions</InlineLink>, rapid hiring support and scalable workforce strategies for modern businesses.
                    </p>
                    <div className="flex flex-col sm:flex-row gap-4">
                       <Link href="/jobs" className="bg-[#7A1F5C] text-white px-8 py-4 rounded-2xl font-bold text-sm hover:bg-[#C2185B] transition-all text-center">

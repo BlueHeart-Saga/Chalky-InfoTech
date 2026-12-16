@@ -1,6 +1,7 @@
 'use client';
 
 import { motion } from 'framer-motion';
+import { InlineLink, RichText } from '@/components/InlineLink';
 import { Award, Check } from 'lucide-react';
 
 const GOALS = [
@@ -8,21 +9,21 @@ const GOALS = [
     sdg: 'SDG 4',
     title: 'Quality Education',
     color: '#C2185B',
-    desc: 'Supporting digital skills development and graduate mentorship programmes to expand access to quality employment pathways.',
+    desc: 'Supporting digital skills development and [graduate mentorship programmes](/jobs) to expand access to quality employment pathways.',
     actions: ['Graduate placement scheme', 'Partnership with further education colleges', 'Digital literacy grants'],
   },
   {
     sdg: 'SDG 5',
     title: 'Gender Equality',
     color: '#7A1F5C',
-    desc: 'Proactively building gender-balanced shortlists and leadership pipelines across every sector we recruit in.',
+    desc: 'Proactively building gender-balanced shortlists and [leadership pipelines](/services/executive-recruitment-services) across every [sector we recruit in](/industries).',
     actions: ['Gender-balanced shortlisting policy', 'Women in Tech advocacy', 'Pay equity monitoring'],
   },
   {
     sdg: 'SDG 8',
     title: 'Decent Work & Economic Growth',
     color: '#C2185B',
-    desc: 'Connecting skilled professionals to meaningful careers while upholding fair labour standards in every engagement.',
+    desc: 'Connecting skilled professionals to meaningful careers while upholding [fair labour standards](/right-to-work) in every engagement.',
     actions: ['Ethical employment standards', 'Living wage advocacy', 'Worker rights compliance'],
   },
   {
@@ -108,7 +109,7 @@ export default function CSRSDGAlignment() {
               </div>
 
               <p className="text-gray-500 text-sm leading-relaxed mb-6 relative z-10">
-                {goal.desc}
+                <RichText text={goal.desc} />
               </p>
 
               {/* Actions */}
@@ -148,7 +149,7 @@ export default function CSRSDGAlignment() {
               UN Global Compact Member  Since 2024
             </p>
             <p className="text-white/75 leading-relaxed text-sm md:text-base max-w-2xl">
-              Chalky Infotech is a committed signatory to the UN Global Compact, aligning our operations with its ten principles on human rights, labour, environment, and anti-corruption.
+              Chalky Infotech is a committed signatory to the UN Global Compact, aligning our operations with its ten principles on <InlineLink href="/modern-slavery-statement" tone="light">human rights</InlineLink>, labour, environment, and anti-corruption.
             </p>
           </div>
         </motion.div>

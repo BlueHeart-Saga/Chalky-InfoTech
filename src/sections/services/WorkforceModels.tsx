@@ -3,6 +3,7 @@
 import { motion } from 'framer-motion';
 import { Clock, Users, Globe, MapPin, Briefcase, LayoutGrid } from 'lucide-react';
 import Link from 'next/link';
+import { InlineLink } from '@/components/InlineLink';
 
 const MODELS = [
   {
@@ -73,7 +74,7 @@ export default function WorkforceModels() {
             Versatile <span className="text-[#7A1F5C]">Workforce Models</span>
           </h2>
           <p className="text-[#8A8A8A] max-w-2xl mx-auto text-lg leading-relaxed">
-            Our <Link href="/about" className="text-[#7A1F5C] hover:underline font-semibold">enterprise-grade hiring frameworks</Link> are designed to support every modern working environment, from remote-first start-ups to <Link href="/contact" className="text-[#7A1F5C] hover:underline font-semibold">established global headquarters</Link>.
+            Our <InlineLink href="/about">enterprise-grade hiring frameworks</InlineLink> are designed to support every modern working environment, from <InlineLink href="/services/remote-hiring-services">remote-first start-ups</InlineLink> to <InlineLink href="/contact">established global headquarters</InlineLink>.
           </p>
         </div>
 

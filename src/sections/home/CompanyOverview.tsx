@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import Image from 'next/image';
 import { CheckCircle2, ArrowUpRight } from 'lucide-react';
 import Link from 'next/link';
+import { InlineLink } from '@/components/InlineLink';
 import AboutChalkyImg from '@/assets/homepage/overview/About-ChalkyInfotech.png';
 
 export default function CompanyOverview() {
@@ -80,7 +81,7 @@ export default function CompanyOverview() {
               
               {/* COMPANY DESCRIPTION */}
               <p className="text-lg sm:text-xl text-gray-700 font-normal leading-relaxed mb-4">
-                Chalky Infotech is a specialist <Link href="/about" className="text-[#7A1F5C] font-semibold hover:underline transition-all">technology and digital recruitment partner</Link> helping organisations scale with exceptional talent across <Link href="/industries" className="text-[#7A1F5C] font-semibold hover:underline transition-all">cloud, AI, data</Link>, software engineering and <Link href="/services" className="text-[#7A1F5C] font-semibold hover:underline transition-all">enterprise transformation</Link>.
+                Chalky Infotech is a specialist <InlineLink href="/about">technology and digital recruitment partner</InlineLink> helping organisations scale with exceptional talent across <InlineLink href="/capabilities">cloud, AI, data</InlineLink>, <InlineLink href="/capabilities/software-engineering">software engineering</InlineLink> and <InlineLink href="/services">enterprise transformation</InlineLink>.
               </p>
               
               {/* HIGHLIGHT FEATURES GRID */}

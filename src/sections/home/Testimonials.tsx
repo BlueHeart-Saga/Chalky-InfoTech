@@ -2,6 +2,7 @@
 
 import { motion } from 'framer-motion';
 import Link from 'next/link';
+import { InlineLink } from '@/components/InlineLink';
 import Image from 'next/image';
 import { Quote, ArrowRight, Star, Globe, Landmark, Cloud, Cpu, Rocket } from 'lucide-react';
 import { useEffect, useState } from 'react';
@@ -238,8 +239,8 @@ export default function Testimonials() {
             transition={{ delay: 0.2 }}
             className="text-[#555555] text-lg md:text-xl leading-relaxed"
           >
-            We partner with businesses across <Link href="/industries" className="text-[#7A1F5C] font-medium hover:underline transition-all">industries</Link> delivering reliable <Link href="/services" className="text-[#7A1F5C] font-medium hover:underline transition-all">recruitment solutions</Link>,
-            exceptional talent support and scalable workforce strategies tailored for long-term success.
+            We partner with businesses across <InlineLink href="/industries">industries</InlineLink> delivering reliable <InlineLink href="/services">recruitment solutions</InlineLink>,
+            exceptional talent support and <InlineLink href="/services/managed-recruitment-services">scalable workforce strategies</InlineLink> tailored for long-term success.
           </motion.p>
         </div>
 
@@ -318,7 +319,7 @@ export default function Testimonials() {
                 Recruitment Solutions?
               </h3>
               <p className="text-white/80 text-lg md:text-xl">
-                Partner with Chalky Infotech to build future-ready teams with
+                Partner with <InlineLink href="/about" tone="light">Chalky Infotech</InlineLink> to build <InlineLink href="/services/permanent-recruitment-services" tone="light">future-ready teams</InlineLink> with
                 scalable workforce support and industry-focused hiring expertise.
               </p>
             </div>
