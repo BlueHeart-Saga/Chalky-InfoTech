@@ -35,6 +35,8 @@ jobs:
       - name: Build Next.js Application
         run: npm run build
         env:
+          # Ties each build to its commit, so browsers on an old version do a full reload instead of crashing
+          NEXT_DEPLOYMENT_ID: ${{ github.sha }}
           NEXT_PUBLIC_COMPANY_ID: ${{ secrets.NEXT_PUBLIC_COMPANY_ID }}
           NEXT_PUBLIC_API_URL: ${{ secrets.NEXT_PUBLIC_API_URL }}
           NEXT_PUBLIC_FORM_SUBMIT_EMAIL: ${{ secrets.NEXT_PUBLIC_FORM_SUBMIT_EMAIL }}
@@ -58,3 +60,7 @@ jobs:
           app-name: ${{ env.AZURE_WEBAPP_NAME }}
           publish-profile: ${{ secrets.AZURE_WEBAPP_PUBLISH_PROFILE }}
           package: ./.next/standalone
+          # Remove the previous build's files, including pages cached at runtime, so no old HTML is served
+          type: ZIP
+          clean: true
+          restart: true

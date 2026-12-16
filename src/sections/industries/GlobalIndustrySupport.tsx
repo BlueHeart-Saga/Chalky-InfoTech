@@ -43,14 +43,14 @@ const team = [
     name: 'Saravana Karthikeyan',
     role: 'CEO & Founder',
     focus: 'Enterprise Strategy',
-    image: '/team/saravana.png',
+    image: '/team/saravana-karthikeyan.png',
     email: 'info@chalkyinfo.com',
   },
   {
     name: 'Manjula Bashkar',
     role: 'Manual Cloud Security Specialist',
     focus: 'Cloud Security & Testing',
-    image: '/team/manjula.png',
+    image: '/team/manjula-bashkar.png',
     email: 'info@chalkyinfo.com',
   },
   {

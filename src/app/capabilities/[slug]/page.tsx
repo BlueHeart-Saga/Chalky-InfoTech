@@ -32,7 +32,7 @@ return buildPageMetadataWithImage({
     ...capability.rolesDetailed.slice(0, 5).map((r) => r.title),
   ],
   url: `/capabilities/${slug}`,
-  path: '/hero-capabilities.png',
+  path: '/hero-services.png',
   alt: `${capability.title} specialized recruitment`
 });
 }

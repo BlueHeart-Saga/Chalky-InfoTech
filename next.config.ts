@@ -44,6 +44,17 @@ const nextConfig: NextConfig = {
         ...rule,
         permanent: true,
       })),
+      // Individual job and location pages were removed; send old links to the listing pages
+      {
+        source: '/jobs/:path+',
+        destination: '/jobs',
+        permanent: true,
+      },
+      {
+        source: '/locations/:path*',
+        destination: '/contact',
+        permanent: true,
+      },
       {
         source: "/insights-knowledge/:path*",
         destination: "/insights/:path*",

@@ -12,7 +12,7 @@ export const metadata = buildPageMetadataWithImage({
   description: 'Chalky Infotech provides IT recruitment services in UK, connecting businesses with skilled AI, software, cloud, data, cybersecurity, and technology talent.',
   keywords: ['AI recruitment', 'IT talent capabilities', 'software engineering staffing', 'cloud devops recruitment', 'data science hiring', 'cybersecurity talent', 'enterprise tech recruitment', 'technology leadership search'],
   url: '/capabilities',
-  path: '/hero-capabilities.png',
+  path: '/hero-services.png',
   alt: 'Chalky Infotech AI and Technology Capabilities Overview'
 });
 

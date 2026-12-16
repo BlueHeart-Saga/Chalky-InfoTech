@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Suspense } from 'react';
-import { unstable_cache } from 'next/cache';
+import { cacheLife, unstable_cache } from 'next/cache';
+import { notFound } from 'next/navigation';
 import api, { isPublishedPost } from '@/services/api';
 import { buildPageMetadataWithImage } from '@/lib/seo-images';
 import { extractPostId, getPostSlug, slugify } from '@/lib/seo-slug';
@@ -201,13 +202,28 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 }
 
-async function InsightDetailPageContent({
-  params,
-}: {
-  params: Promise<{ categorySlug: string; postId: string }>;
-}) {
-  const { categorySlug, postId: rawParam } = await params;
+type PostResult = Awaited<ReturnType<typeof findPostByMultiTier>>;
+
+/**
+ * Looks the post up. Returns undefined when the insights backend could not be reached, so a backend
+ * outage shows the "Article Unavailable" page instead of telling search engines the post is gone.
+ */
+async function lookUpPost(rawParam: string, categorySlug: string): Promise<PostResult | undefined> {
+  'use cache';
+  cacheLife('minutes');
   const result = await findPostByMultiTier(rawParam, categorySlug);
+  if (result) return result;
+  const allPosts = await api.getAllPosts().catch(() => []);
+  return allPosts.length > 0 ? null : undefined;
+}
+
+function InsightDetailPageContent({
+  categorySlug,
+  result,
+}: {
+  categorySlug: string;
+  result: PostResult | undefined;
+}) {
 
   if (!result || !result.post) {
     return (
@@ -251,7 +267,14 @@ async function InsightDetailPageContent({
     );
   }
 
-  const { post, blocks } = result;
+  return (
+    <Suspense fallback={null}>
+      <InsightDetailWithRelated post={result.post} blocks={result.blocks} categorySlug={categorySlug} />
+    </Suspense>
+  );
+}
+
+async function InsightDetailWithRelated({ post, blocks, categorySlug }: { post: any; blocks: any[]; categorySlug: string }) {
   const realPostId = post.id;
 
   let relatedPosts: any[] = [];
@@ -273,10 +296,11 @@ async function InsightDetailPageContent({
   );
 }
 
-export default function InsightDetailPage({ params }: Props) {
-  return (
-    <Suspense fallback={null}>
-      <InsightDetailPageContent params={params} />
-    </Suspense>
-  );
+export default async function InsightDetailPage({ params }: Props) {
+  const { categorySlug, postId: rawParam } = await params;
+  const result = await lookUpPost(rawParam, categorySlug);
+  // A real 404 status needs notFound() before any Suspense boundary starts streaming
+  if (result === null) notFound();
+
+  return <InsightDetailPageContent categorySlug={categorySlug} result={result} />;
 }

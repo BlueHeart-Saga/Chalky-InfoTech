@@ -268,8 +268,21 @@ async function CategoryPageContent({ params }: { params: Promise<{ categorySlug:
 
 import CategoryClientPage from '@/sections/insights/CategoryClientPage';
 
+import { notFound } from 'next/navigation';
+
 export default async function CategoryPage({ params }: Props) {
   const { categorySlug } = await params;
+
+  // Unknown categories get a real 404. Only when the backend answered, so an outage doesn't 404 real pages.
+  const normalizedSlug = categorySlug.toLowerCase().replace(/_/g, '-');
+  const siteStructure = await getCachedSiteStructure();
+  const knownCategory =
+    normalizedSlug in CATEGORY_IMAGES ||
+    siteStructure.some((sec: any) =>
+      (sec.categories || []).some((c: any) => c.slug?.toLowerCase().replace(/_/g, '-') === normalizedSlug)
+    );
+  if (siteStructure.length > 0 && !knownCategory) notFound();
+
   return <CategoryClientPage categorySlug={categorySlug} />;
 }
 
