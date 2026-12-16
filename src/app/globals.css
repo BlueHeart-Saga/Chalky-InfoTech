@@ -77,9 +77,9 @@
   }
 }
 
-/* Internal inline links in body copy (see src/components/InlineLink.tsx) */
+/* Internal inline links in body copy (see src/components/InlineLink.tsx): brand magenta/rose */
 .inline-link {
-  color: #0f766e;
+  color: #c2185b;
   font-weight: 600;
   text-decoration: none;
   text-underline-offset: 3px;
@@ -87,14 +87,14 @@
 }
 .inline-link:hover,
 .inline-link:focus-visible {
-  color: #0d9488;
+  color: #9d2877;
   text-decoration: underline;
 }
-/* On dark backgrounds */
+/* On dark (plum or near-black) backgrounds: light rose */
 .inline-link-light {
-  color: #5eead4;
+  color: #f8a5c2;
 }
 .inline-link-light:hover,
 .inline-link-light:focus-visible {
-  color: #99f6e4;
+  color: #ffd0e0;
 }

@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 
 /**
  * Internal inline links inside body copy, FAQ answers and descriptions.
- * Styling lives in globals.css (.inline-link): teal text, underline on hover.
+ * Styling lives in globals.css (.inline-link): brand magenta/rose text, underline on hover.
  * Use tone="light" on dark backgrounds (plum or near-black sections).
  */
 export function InlineLink({
