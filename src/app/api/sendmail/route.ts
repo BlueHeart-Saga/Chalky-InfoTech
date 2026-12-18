@@ -195,66 +195,122 @@ export async function POST(req: Request) {
     // The recipient comes from server configuration only, never from the request
     const recipient = process.env.NEXT_PUBLIC_FORM_SUBMIT_EMAIL || process.env.SMTP_USER;
 
-    // Check header and partner banner images on server disk
+    // Check header, partner banner, and social icon PNGs on server disk
     const publicDir = path.join(process.cwd(), 'public');
-    const headerImgPath = path.join(publicDir, 'email-tamp', 'Header.png');
-    const partnerImgPath = path.join(publicDir, 'email-tamp', 'chalky-partners.png');
-    const fallbackPartnerImgPath = path.join(publicDir, 'email-tamp', 'Chalky_Client.png');
+    const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://chalkyinfo.com').replace(/\/$/, '');
 
-    const attachments: nodemailer.SendMailOptions['attachments'] = [];
+    const inlineAttachments: NonNullable<nodemailer.SendMailOptions['attachments']> = [];
+    const resolveInlineImage = (
+      candidates: { filePath: string; filename: string }[],
+      cid: string,
+      fallbackUrl: string
+    ) => {
+      const match = candidates.find((c) => fs.existsSync(c.filePath));
+      if (match) {
+        inlineAttachments.push({
+          filename: match.filename,
+          path: match.filePath,
+          cid,
+          contentDisposition: 'inline',
+        });
+        return `cid:${cid}`;
+      }
+      return fallbackUrl;
+    };
 
-    const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://chalkyinfo.com';
+    const headerSrc = resolveInlineImage(
+      [{ filePath: path.join(publicDir, 'email-tamp', 'Header.png'), filename: 'Header.png' }],
+      'headerBanner',
+      `${siteUrl}/email-tamp/Header.png`
+    );
 
-    let headerSrc = `${siteUrl}/email-tamp/Header.png`;
-    if (fs.existsSync(headerImgPath)) {
-      attachments.push({
-        filename: 'Header.png',
-        path: headerImgPath,
-        cid: 'headerBanner',
-      });
-      headerSrc = 'cid:headerBanner';
-    }
+    const partnerSrc = resolveInlineImage(
+      [
+        { filePath: path.join(publicDir, 'email-tamp', 'chalky-partners.png'), filename: 'chalky-partners.png' },
+        { filePath: path.join(publicDir, 'email-tamp', 'Chalky_Client.png'), filename: 'Chalky_Client.png' },
+      ],
+      'partnerBanner',
+      `${siteUrl}/email-tamp/chalky-partners.png`
+    );
 
-    let partnerSrc = `${siteUrl}/email-tamp/chalky-partners.png`;
-    if (fs.existsSync(partnerImgPath)) {
-      attachments.push({
-        filename: 'chalky-partners.png',
-        path: partnerImgPath,
-        cid: 'partnerBanner',
-      });
-      partnerSrc = 'cid:partnerBanner';
-    } else if (fs.existsSync(fallbackPartnerImgPath)) {
-      attachments.push({
-        filename: 'Chalky_Client.png',
-        path: fallbackPartnerImgPath,
-        cid: 'partnerBanner',
-      });
-      partnerSrc = 'cid:partnerBanner';
-    }
-
-    // Check social icons in public/social-icons
+    // Email clients (Gmail, Outlook, Apple Mail) block data:image/svg+xml and SVG URLs,
+    // so social icons must be raster PNGs attached via CID (with PNG URL fallback).
     const socialDir = path.join(publicDir, 'social-icons');
-    const fbSvgPath = path.join(socialDir, 'facebook.svg');
-    const instaSvgPath = path.join(socialDir, 'instagram.svg');
-    const linkedinSvgPath = path.join(socialDir, 'linkedin.svg');
-    const youtubeSvgPath = path.join(socialDir, 'youtube.svg');
+    const fbSrc = resolveInlineImage(
+      [{ filePath: path.join(socialDir, 'facebook.png'), filename: 'facebook.png' }],
+      'facebookIcon',
+      `${siteUrl}/social-icons/facebook.png`
+    );
+    const instaSrc = resolveInlineImage(
+      [{ filePath: path.join(socialDir, 'instagram.png'), filename: 'instagram.png' }],
+      'instagramIcon',
+      `${siteUrl}/social-icons/instagram.png`
+    );
+    const linkedinSrc = resolveInlineImage(
+      [{ filePath: path.join(socialDir, 'linkedin.png'), filename: 'linkedin.png' }],
+      'linkedinIcon',
+      `${siteUrl}/social-icons/linkedin.png`
+    );
 
-    const fbBase64 = fs.existsSync(fbSvgPath)
-      ? `data:image/svg+xml;base64,${fs.readFileSync(fbSvgPath).toString('base64')}`
-      : `${siteUrl}/social-icons/facebook.svg`;
+    const sharedEmailFooterHtml = `
+                  <!-- 3. PARTNER BANNER & WEBSITE CTA BUTTON -->
+                  <tr>
+                    <td align="center" style="padding: 20px 28px 24px 28px; background-color: #ffffff;">
+                      <img src="${partnerSrc}" alt="Chalky InfoTech Clients & Partners" width="540" style="width: 100%; max-width: 540px; height: auto; display: block; margin: 0 auto 20px auto; border: 0; border-radius: 8px;" />
+                      
+                      <!-- Website Navigation CTA Button -->
+                      <div style="text-align: center; margin-top: 8px;">
+                        <a href="${siteUrl}" target="_blank" style="display: inline-block; background-color: #7A1F5C; color: #ffffff; font-size: 14px; font-weight: 700; text-decoration: none; padding: 12px 30px; border-radius: 30px; border: 0; box-shadow: 0 4px 14px rgba(122,31,92,0.3); text-transform: uppercase; letter-spacing: 0.6px;">Explore Chalky InfoTech</a>
+                      </div>
+                    </td>
+                  </tr>
 
-    const instaBase64 = fs.existsSync(instaSvgPath)
-      ? `data:image/svg+xml;base64,${fs.readFileSync(instaSvgPath).toString('base64')}`
-      : `${siteUrl}/social-icons/instagram.svg`;
+                  <!-- 4. FOOTER SECTION -->
+                  <tr>
+                    <td align="center" style="padding: 24px 28px 0 28px; background-color: #ffffff; text-align: center;">
+                      
+                      <!-- Divider Line -->
+                      <div style="border-top: 1px solid #E2E8F0; margin-bottom: 20px; width: 100%;"></div>
 
-    const linkedinBase64 = fs.existsSync(linkedinSvgPath)
-      ? `data:image/svg+xml;base64,${fs.readFileSync(linkedinSvgPath).toString('base64')}`
-      : `${siteUrl}/social-icons/linkedin.svg`;
+                      <!-- Footer Navigation Links (Theme Color & Semi-Bold Premium Font) -->
+                      <div style="margin-bottom: 12px; font-size: 13px; font-weight: 600;">
+                        <a href="${siteUrl}/privacy-policy" style="color: #7A1F5C; text-decoration: none; margin: 0 10px; font-weight: 600;">Privacy Policy</a>
+                        <a href="${siteUrl}/right-to-work" style="color: #7A1F5C; text-decoration: none; margin: 0 10px; font-weight: 600;">Right to Work</a>
+                        <a href="${siteUrl}/services" style="color: #7A1F5C; text-decoration: none; margin: 0 10px; font-weight: 600;">Fair Recruitment</a>
+                      </div>
+                      <div style="margin-bottom: 20px; font-size: 13px; font-weight: 600;">
+                        <a href="${siteUrl}/gdpr" style="color: #7A1F5C; text-decoration: none; font-weight: 600;">GDPR Compliance</a>
+                      </div>
 
-    const youtubeBase64 = fs.existsSync(youtubeSvgPath)
-      ? `data:image/svg+xml;base64,${fs.readFileSync(youtubeSvgPath).toString('base64')}`
-      : `${siteUrl}/social-icons/youtube.svg`;
+                      <!-- Social Media Links (LinkedIn, Instagram, Facebook) -->
+                      <div style="margin-bottom: 22px;">
+                        <a href="https://www.linkedin.com/company/chalky-infotech-recruitment/" target="_blank" style="display: inline-block; margin: 0 10px; text-decoration: none; color: #7A1F5C; font-size: 13px; font-weight: 600;">
+                          <img src="${linkedinSrc}" width="22" height="22" alt="LinkedIn" style="display: inline-block; width: 22px; height: 22px; vertical-align: middle; border: 0; margin-right: 4px;" /> LinkedIn
+                        </a>
+                        <a href="https://www.instagram.com/chalkyinfotech_ltd/" target="_blank" style="display: inline-block; margin: 0 10px; text-decoration: none; color: #7A1F5C; font-size: 13px; font-weight: 600;">
+                          <img src="${instaSrc}" width="22" height="22" alt="Instagram" style="display: inline-block; width: 22px; height: 22px; vertical-align: middle; border: 0; margin-right: 4px;" /> Instagram
+                        </a>
+                        <a href="https://www.facebook.com/people/Chalkyinfotech/61584513646137/" target="_blank" style="display: inline-block; margin: 0 10px; text-decoration: none; color: #7A1F5C; font-size: 13px; font-weight: 600;">
+                          <img src="${fbSrc}" width="22" height="22" alt="Facebook" style="display: inline-block; width: 22px; height: 22px; vertical-align: middle; border: 0; margin-right: 4px;" /> Facebook
+                        </a>
+                      </div>
 
+                      <!-- Address and Copyright Notice -->
+                      <div style="font-size: 12px; color: #555555; line-height: 1.6; margin-bottom: 24px;">
+                        <p style="margin: 0 0 4px 0; font-weight: 600; color: #1A1A1A;">Copyright 2026 Chalky Infotech. All rights reserved.</p>
+                        <p style="margin: 0;">We are located at 128, City Road, London, EC1V 2NX, United Kingdom</p>
+                      </div>
+
+                    </td>
+                  </tr>
+
+                  <!-- Solid Color Bottom Bar -->
+                  <tr>
+                    <td style="background-color: #7A1F5C; height: 16px; font-size: 0; line-height: 0;">&nbsp;</td>
+                  </tr>
+    `;
+
+    const attachments: NonNullable<nodemailer.SendMailOptions['attachments']> = [...inlineAttachments];
     if (attachment) {
       attachments.push({
         filename: attachment.filename,
@@ -347,61 +403,7 @@ export async function POST(req: Request) {
                     </td>
                   </tr>
 
-                  <!-- 3. PARTNER BANNER & WEBSITE CTA BUTTON -->
-                  <tr>
-                    <td align="center" style="padding: 20px 28px 24px 28px; background-color: #ffffff;">
-                      <img src="${partnerSrc}" alt="Chalky InfoTech Clients & Partners" width="540" style="width: 100%; max-width: 540px; height: auto; display: block; margin: 0 auto 20px auto; border: 0; border-radius: 8px;" />
-                      
-                      <!-- Website Navigation CTA Button -->
-                      <div style="text-align: center; margin-top: 8px;">
-                        <a href="${siteUrl}" target="_blank" style="display: inline-block; background-color: #7A1F5C; color: #ffffff; font-size: 14px; font-weight: 700; text-decoration: none; padding: 12px 30px; border-radius: 30px; border: 0; box-shadow: 0 4px 14px rgba(122,31,92,0.3); text-transform: uppercase; letter-spacing: 0.6px;">Explore Chalky InfoTech</a>
-                      </div>
-                    </td>
-                  </tr>
-
-                  <!-- 4. FOOTER SECTION -->
-                  <tr>
-                    <td align="center" style="padding: 24px 28px 0 28px; background-color: #ffffff; text-align: center;">
-                      
-                      <!-- Divider Line -->
-                      <div style="border-top: 1px solid #E2E8F0; margin-bottom: 20px; width: 100%;"></div>
-
-                      <!-- Footer Navigation Links (Theme Color & Semi-Bold Premium Font) -->
-                      <div style="margin-bottom: 12px; font-size: 13px; font-weight: 600;">
-                        <a href="${siteUrl}/privacy-policy" style="color: #7A1F5C; text-decoration: none; margin: 0 10px; font-weight: 600;">Privacy Policy</a>
-                        <a href="${siteUrl}/right-to-work" style="color: #7A1F5C; text-decoration: none; margin: 0 10px; font-weight: 600;">Right to Work</a>
-                        <a href="${siteUrl}/services" style="color: #7A1F5C; text-decoration: none; margin: 0 10px; font-weight: 600;">Fair Recruitment</a>
-                      </div>
-                      <div style="margin-bottom: 20px; font-size: 13px; font-weight: 600;">
-                        <a href="${siteUrl}/gdpr" style="color: #7A1F5C; text-decoration: none; font-weight: 600;">GDPR Compliance</a>
-                      </div>
-
-                      <!-- Social Media Links (LinkedIn, Instagram, Facebook) -->
-                      <div style="margin-bottom: 22px;">
-                        <a href="https://www.linkedin.com/company/chalky-infotech-recruitment/" target="_blank" style="display: inline-block; margin: 0 10px; text-decoration: none; color: #7A1F5C; font-size: 13px; font-weight: 600;">
-                          <img src="${linkedinBase64}" width="22" height="22" alt="LinkedIn" style="display: inline-block; vertical-align: middle; border: 0; margin-right: 4px;" /> LinkedIn
-                        </a>
-                        <a href="https://www.instagram.com/chalkyinfotech_ltd/" target="_blank" style="display: inline-block; margin: 0 10px; text-decoration: none; color: #7A1F5C; font-size: 13px; font-weight: 600;">
-                          <img src="${instaBase64}" width="22" height="22" alt="Instagram" style="display: inline-block; vertical-align: middle; border: 0; margin-right: 4px;" /> Instagram
-                        </a>
-                        <a href="https://www.facebook.com/people/Chalkyinfotech/61584513646137/" target="_blank" style="display: inline-block; margin: 0 10px; text-decoration: none; color: #7A1F5C; font-size: 13px; font-weight: 600;">
-                          <img src="${fbBase64}" width="22" height="22" alt="Facebook" style="display: inline-block; vertical-align: middle; border: 0; margin-right: 4px;" /> Facebook
-                        </a>
-                      </div>
-
-                      <!-- Address and Copyright Notice -->
-                      <div style="font-size: 12px; color: #555555; line-height: 1.6; margin-bottom: 24px;">
-                        <p style="margin: 0 0 4px 0; font-weight: 600; color: #1A1A1A;">Copyright 2026 Chalky Infotech. All rights reserved.</p>
-                        <p style="margin: 0;">We are located at 128, City Road, London, EC1V 2NX, United Kingdom</p>
-                      </div>
-
-                    </td>
-                  </tr>
-
-                  <!-- Solid Color Bottom Bar -->
-                  <tr>
-                    <td style="background-color: #7A1F5C; height: 16px; font-size: 0; line-height: 0;">&nbsp;</td>
-                  </tr>
+                  ${sharedEmailFooterHtml}
 
                 </table>
               </td>
@@ -502,61 +504,7 @@ export async function POST(req: Request) {
                         </td>
                       </tr>
 
-                      <!-- 3. PARTNER BANNER & WEBSITE CTA BUTTON -->
-                      <tr>
-                        <td align="center" style="padding: 20px 28px 24px 28px; background-color: #ffffff;">
-                          <img src="${partnerSrc}" alt="Chalky InfoTech Clients & Partners" width="540" style="width: 100%; max-width: 540px; height: auto; display: block; margin: 0 auto 20px auto; border: 0; border-radius: 8px;" />
-                          
-                          <!-- Website Navigation CTA Button -->
-                          <div style="text-align: center; margin-top: 8px;">
-                            <a href="${siteUrl}" target="_blank" style="display: inline-block; background-color: #7A1F5C; color: #ffffff; font-size: 14px; font-weight: 700; text-decoration: none; padding: 12px 30px; border-radius: 30px; border: 0; box-shadow: 0 4px 14px rgba(122,31,92,0.3); text-transform: uppercase; letter-spacing: 0.6px;">Explore Chalky InfoTech</a>
-                          </div>
-                        </td>
-                      </tr>
-
-                      <!-- 4. FOOTER SECTION -->
-                      <tr>
-                        <td align="center" style="padding: 24px 28px 0 28px; background-color: #ffffff; text-align: center;">
-                          
-                          <!-- Divider Line -->
-                          <div style="border-top: 1px solid #E2E8F0; margin-bottom: 20px; width: 100%;"></div>
-
-                          <!-- Footer Navigation Links (Theme Color & Semi-Bold Premium Font) -->
-                          <div style="margin-bottom: 12px; font-size: 13px; font-weight: 600;">
-                            <a href="${siteUrl}/privacy-policy" style="color: #7A1F5C; text-decoration: none; margin: 0 10px; font-weight: 600;">Privacy Policy</a>
-                            <a href="${siteUrl}/right-to-work" style="color: #7A1F5C; text-decoration: none; margin: 0 10px; font-weight: 600;">Right to Work</a>
-                            <a href="${siteUrl}/services" style="color: #7A1F5C; text-decoration: none; margin: 0 10px; font-weight: 600;">Fair Recruitment</a>
-                          </div>
-                          <div style="margin-bottom: 20px; font-size: 13px; font-weight: 600;">
-                            <a href="${siteUrl}/gdpr" style="color: #7A1F5C; text-decoration: none; font-weight: 600;">GDPR Compliance</a>
-                          </div>
-
-                          <!-- Social Media Links (LinkedIn, Instagram, Facebook) -->
-                          <div style="margin-bottom: 22px;">
-                            <a href="https://www.linkedin.com/company/chalky-infotech-recruitment/" target="_blank" style="display: inline-block; margin: 0 10px; text-decoration: none; color: #7A1F5C; font-size: 13px; font-weight: 600;">
-                              <img src="${linkedinBase64}" width="22" height="22" alt="LinkedIn" style="display: inline-block; vertical-align: middle; border: 0; margin-right: 4px;" /> LinkedIn
-                            </a>
-                            <a href="https://www.instagram.com/chalkyinfotech_ltd/" target="_blank" style="display: inline-block; margin: 0 10px; text-decoration: none; color: #7A1F5C; font-size: 13px; font-weight: 600;">
-                              <img src="${instaBase64}" width="22" height="22" alt="Instagram" style="display: inline-block; vertical-align: middle; border: 0; margin-right: 4px;" /> Instagram
-                            </a>
-                            <a href="https://www.facebook.com/people/Chalkyinfotech/61584513646137/" target="_blank" style="display: inline-block; margin: 0 10px; text-decoration: none; color: #7A1F5C; font-size: 13px; font-weight: 600;">
-                              <img src="${fbBase64}" width="22" height="22" alt="Facebook" style="display: inline-block; vertical-align: middle; border: 0; margin-right: 4px;" /> Facebook
-                            </a>
-                          </div>
-
-                          <!-- Address and Copyright Notice -->
-                          <div style="font-size: 12px; color: #555555; line-height: 1.6; margin-bottom: 24px;">
-                            <p style="margin: 0 0 4px 0; font-weight: 600; color: #1A1A1A;">Copyright 2026 Chalky Infotech. All rights reserved.</p>
-                            <p style="margin: 0;">We are located at 128, City Road, London, EC1V 2NX, United Kingdom</p>
-                          </div>
-
-                        </td>
-                      </tr>
-
-                      <!-- Solid Color Bottom Bar -->
-                      <tr>
-                        <td style="background-color: #7A1F5C; height: 16px; font-size: 0; line-height: 0;">&nbsp;</td>
-                      </tr>
+                      ${sharedEmailFooterHtml}
 
                     </table>
                   </td>
@@ -565,7 +513,7 @@ export async function POST(req: Request) {
             </body>
             </html>
           `,
-          attachments: attachments.filter((a) => a.cid === 'headerBanner' || a.cid === 'partnerBanner'),
+          attachments: inlineAttachments,
         };
 
         await transporter.sendMail(autoReplyMailOptions);
